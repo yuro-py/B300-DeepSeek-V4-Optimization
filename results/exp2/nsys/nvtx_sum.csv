@@ -1,0 +1,96 @@
+
+NOTICE: Existing SQLite export found: /artifacts/exp2/nsys/exp2_deepseek_v4.sqlite
+        It is assumed file was previously exported from: /artifacts/exp2/nsys/exp2_deepseek_v4.nsys-rep
+        Consider using --force-export=true if needed.
+
+Processing [/artifacts/exp2/nsys/exp2_deepseek_v4.sqlite] with [/usr/local/cuda-13.4/NsightSystems-cli-2026.5.1/target-linux-x64/reports/nvtx_sum.py]... 
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Style,Range
+24.9,361744423,4,90436105.8,86266023.5,82250715,106961661,11178946.1,PushPop,TensorRT-LLM:_forward_step
+10.0,145449197,51,2851945.0,3147182.0,56959,6171717,1381089.3,PushPop,TensorRT-LLM:_update_requests
+10.0,145292578,51,2848874.1,3145662.0,53839,6170037,1382288.5,PushPop,TensorRT-LLM:update_requests
+7.6,110804778,1,110804778.0,110804778.0,110804778,110804778,0.0,PushPop,"TensorRT-LLM:[Executor] _forward_step 68: 3 ctx reqs, 4623 ctx tokens, 1 gen reqs"
+6.3,90958656,1,90958656.0,90958656.0,90958656,90958656,0.0,PushPop,"TensorRT-LLM:[Executor] _forward_step 35: 1 ctx reqs, 3336 ctx tokens, 0 gen reqs"
+6.2,90508276,1,90508276.0,90508276.0,90508276,90508276,0.0,PushPop,"TensorRT-LLM:[Executor] _forward_step 67: 1 ctx reqs, 1544 ctx tokens, 0 gen reqs"
+6.2,89503664,51,1754973.8,1473328.0,1076027,4582611,845596.8,PushPop,TensorRT-LLM:_prepare_inputs
+5.9,86009934,1,86009934.0,86009934.0,86009934,86009934,0.0,PushPop,"TensorRT-LLM:[Executor] _forward_step 51: 1 ctx reqs, 3333 ctx tokens, 0 gen reqs"
+4.4,64241432,43,1493986.8,1281942.0,1066307,2729221,512239.2,PushPop,TensorRT-LLM:_apply_steady_gen_fast_prepare
+4.0,57371361,43,1334217.7,1177735.0,977509,2353299,420054.3,PushPop,TensorRT-LLM:steady_gen_metadata_prepare
+2.0,28629313,55,520533.0,38670.0,23030,10708819,2012583.6,PushPop,TensorRT-LLM:_fetch_new_requests
+0.9,12807024,1,12807024.0,12807024.0,12807024,12807024,0.0,PushPop,"TensorRT-LLM:[Executor] _forward_step 69: 0 ctx reqs, 0 ctx tokens, 4 gen reqs"
+0.8,11783458,51,231048.2,154977.0,119137,993718,213295.0,PushPop,TensorRT-LLM:_sample_async
+0.7,10681048,51,209432.3,134437.0,106118,955149,205846.6,PushPop,TensorRT-LLM:sample_async
+0.6,8637954,1,8637954.0,8637954.0,8637954,8637954,0.0,PushPop,"TensorRT-LLM:[Executor] _forward_step 36: 0 ctx reqs, 0 ctx tokens, 1 gen reqs"
+0.5,6735252,51,132063.8,96918.0,79689,426791,85092.4,PushPop,TensorRT-LLM:_process_requests
+0.4,5908096,55,107419.9,63568.0,25660,655955,136798.6,PushPop,TensorRT-LLM:_schedule
+0.3,4417315,1,4417315.0,4417315.0,4417315,4417315,0.0,PushPop,"TensorRT-LLM:[Executor] _forward_step 72: 0 ctx reqs, 0 ctx tokens, 4 gen reqs"
+0.3,4400485,1,4400485.0,4400485.0,4400485,4400485,0.0,PushPop,"TensorRT-LLM:[Executor] _forward_step 70: 0 ctx reqs, 0 ctx tokens, 4 gen reqs"
+0.3,4310327,1,4310327.0,4310327.0,4310327,4310327,0.0,PushPop,"TensorRT-LLM:[Executor] _forward_step 49: 0 ctx reqs, 0 ctx tokens, 1 gen reqs"
+0.3,4305607,1,4305607.0,4305607.0,4305607,4305607,0.0,PushPop,"TensorRT-LLM:[Executor] _forward_step 58: 0 ctx reqs, 0 ctx tokens, 1 gen reqs"
+0.3,4033443,1,4033443.0,4033443.0,4033443,4033443,0.0,PushPop,"TensorRT-LLM:[Executor] _forward_step 82: 0 ctx reqs, 0 ctx tokens, 4 gen reqs"
+0.3,3697410,1,3697410.0,3697410.0,3697410,3697410,0.0,PushPop,"TensorRT-LLM:[Executor] _forward_step 52: 0 ctx reqs, 0 ctx tokens, 1 gen reqs"
+0.2,3558705,51,69778.5,58379.0,51149,276504,38612.4,PushPop,TensorRT-LLM:fast_greedy_sample_kernel
+0.2,3393607,1,3393607.0,3393607.0,3393607,3393607,0.0,PushPop,"TensorRT-LLM:[Executor] _forward_step 75: 0 ctx reqs, 0 ctx tokens, 4 gen reqs"
+0.2,3328111,51,65257.1,31279.0,19759,531509,114270.1,PushPop,TensorRT-LLM:_handle_responses
+0.2,3299149,1,3299149.0,3299149.0,3299149,3299149,0.0,PushPop,"TensorRT-LLM:[Executor] _forward_step 37: 0 ctx reqs, 0 ctx tokens, 1 gen reqs"
+0.2,3232661,1,3232661.0,3232661.0,3232661,3232661,0.0,PushPop,"TensorRT-LLM:[Executor] _forward_step 77: 0 ctx reqs, 0 ctx tokens, 4 gen reqs"
+0.2,2950266,1,2950266.0,2950266.0,2950266,2950266,0.0,PushPop,"TensorRT-LLM:[Executor] _forward_step 74: 0 ctx reqs, 0 ctx tokens, 4 gen reqs"
+0.2,2932837,1,2932837.0,2932837.0,2932837,2932837,0.0,PushPop,"TensorRT-LLM:[Executor] _forward_step 59: 0 ctx reqs, 0 ctx tokens, 1 gen reqs"
+0.2,2813539,1,2813539.0,2813539.0,2813539,2813539,0.0,PushPop,"TensorRT-LLM:[Executor] _forward_step 71: 0 ctx reqs, 0 ctx tokens, 4 gen reqs"
+0.2,2758450,1,2758450.0,2758450.0,2758450,2758450,0.0,PushPop,"TensorRT-LLM:[Executor] _forward_step 79: 0 ctx reqs, 0 ctx tokens, 4 gen reqs"
+0.2,2675842,1,2675842.0,2675842.0,2675842,2675842,0.0,PushPop,"TensorRT-LLM:[Executor] _forward_step 87: 0 ctx reqs, 0 ctx tokens, 3 gen reqs"
+0.2,2646523,1,2646523.0,2646523.0,2646523,2646523,0.0,PushPop,"TensorRT-LLM:[Executor] _forward_step 53: 0 ctx reqs, 0 ctx tokens, 1 gen reqs"
+0.2,2528565,1,2528565.0,2528565.0,2528565,2528565,0.0,PushPop,"TensorRT-LLM:[Executor] _forward_step 80: 0 ctx reqs, 0 ctx tokens, 4 gen reqs"
+0.2,2488067,1,2488067.0,2488067.0,2488067,2488067,0.0,PushPop,"TensorRT-LLM:[Executor] _forward_step 81: 0 ctx reqs, 0 ctx tokens, 4 gen reqs"
+0.2,2465617,1,2465617.0,2465617.0,2465617,2465617,0.0,PushPop,"TensorRT-LLM:[Executor] _forward_step 62: 0 ctx reqs, 0 ctx tokens, 1 gen reqs"
+0.2,2462727,1,2462727.0,2462727.0,2462727,2462727,0.0,PushPop,"TensorRT-LLM:[Executor] _forward_step 43: 0 ctx reqs, 0 ctx tokens, 1 gen reqs"
+0.2,2335010,1,2335010.0,2335010.0,2335010,2335010,0.0,PushPop,"TensorRT-LLM:[Executor] _forward_step 64: 0 ctx reqs, 0 ctx tokens, 1 gen reqs"
+0.2,2304940,1,2304940.0,2304940.0,2304940,2304940,0.0,PushPop,"TensorRT-LLM:[Executor] _forward_step 73: 0 ctx reqs, 0 ctx tokens, 4 gen reqs"
+0.2,2301130,1,2301130.0,2301130.0,2301130,2301130,0.0,PushPop,"TensorRT-LLM:[Executor] _forward_step 86: 0 ctx reqs, 0 ctx tokens, 4 gen reqs"
+0.2,2270331,1,2270331.0,2270331.0,2270331,2270331,0.0,PushPop,"TensorRT-LLM:[Executor] _forward_step 76: 0 ctx reqs, 0 ctx tokens, 4 gen reqs"
+0.1,2041917,1,2041917.0,2041917.0,2041917,2041917,0.0,PushPop,"TensorRT-LLM:[Executor] _forward_step 83: 0 ctx reqs, 0 ctx tokens, 4 gen reqs"
+0.1,2016257,1,2016257.0,2016257.0,2016257,2016257,0.0,PushPop,"TensorRT-LLM:[Executor] _forward_step 78: 0 ctx reqs, 0 ctx tokens, 4 gen reqs"
+0.1,1941388,1,1941388.0,1941388.0,1941388,1941388,0.0,PushPop,"TensorRT-LLM:[Executor] _forward_step 38: 0 ctx reqs, 0 ctx tokens, 1 gen reqs"
+0.1,1939118,1,1939118.0,1939118.0,1939118,1939118,0.0,PushPop,"TensorRT-LLM:[Executor] _forward_step 85: 0 ctx reqs, 0 ctx tokens, 4 gen reqs"
+0.1,1910979,1,1910979.0,1910979.0,1910979,1910979,0.0,PushPop,"TensorRT-LLM:[Executor] _forward_step 54: 0 ctx reqs, 0 ctx tokens, 1 gen reqs"
+0.1,1906679,1,1906679.0,1906679.0,1906679,1906679,0.0,PushPop,"TensorRT-LLM:[Executor] _forward_step 84: 0 ctx reqs, 0 ctx tokens, 4 gen reqs"
+0.1,1835171,1,1835171.0,1835171.0,1835171,1835171,0.0,PushPop,"TensorRT-LLM:[Executor] _forward_step 65: 0 ctx reqs, 0 ctx tokens, 1 gen reqs"
+0.1,1798241,1,1798241.0,1798241.0,1798241,1798241,0.0,PushPop,"TensorRT-LLM:[Executor] _forward_step 60: 0 ctx reqs, 0 ctx tokens, 1 gen reqs"
+0.1,1789691,1,1789691.0,1789691.0,1789691,1789691,0.0,PushPop,"TensorRT-LLM:[Executor] _forward_step 63: 0 ctx reqs, 0 ctx tokens, 1 gen reqs"
+0.1,1785972,1,1785972.0,1785972.0,1785972,1785972,0.0,PushPop,"TensorRT-LLM:[Executor] _forward_step 57: 0 ctx reqs, 0 ctx tokens, 1 gen reqs"
+0.1,1771822,1,1771822.0,1771822.0,1771822,1771822,0.0,PushPop,"TensorRT-LLM:[Executor] _forward_step 45: 0 ctx reqs, 0 ctx tokens, 1 gen reqs"
+0.1,1767971,1,1767971.0,1767971.0,1767971,1767971,0.0,PushPop,"TensorRT-LLM:[Executor] _forward_step 44: 0 ctx reqs, 0 ctx tokens, 1 gen reqs"
+0.1,1766181,1,1766181.0,1766181.0,1766181,1766181,0.0,PushPop,"TensorRT-LLM:[Executor] _forward_step 41: 0 ctx reqs, 0 ctx tokens, 1 gen reqs"
+0.1,1765921,1,1765921.0,1765921.0,1765921,1765921,0.0,PushPop,"TensorRT-LLM:[Executor] _forward_step 39: 0 ctx reqs, 0 ctx tokens, 1 gen reqs"
+0.1,1759052,1,1759052.0,1759052.0,1759052,1759052,0.0,PushPop,"TensorRT-LLM:[Executor] _forward_step 42: 0 ctx reqs, 0 ctx tokens, 1 gen reqs"
+0.1,1751752,1,1751752.0,1751752.0,1751752,1751752,0.0,PushPop,"TensorRT-LLM:[Executor] _forward_step 40: 0 ctx reqs, 0 ctx tokens, 1 gen reqs"
+0.1,1751223,1,1751223.0,1751223.0,1751223,1751223,0.0,PushPop,"TensorRT-LLM:[Executor] _forward_step 47: 0 ctx reqs, 0 ctx tokens, 1 gen reqs"
+0.1,1749742,1,1749742.0,1749742.0,1749742,1749742,0.0,PushPop,"TensorRT-LLM:[Executor] _forward_step 55: 0 ctx reqs, 0 ctx tokens, 1 gen reqs"
+0.1,1748302,1,1748302.0,1748302.0,1748302,1748302,0.0,PushPop,"TensorRT-LLM:[Executor] _forward_step 46: 0 ctx reqs, 0 ctx tokens, 1 gen reqs"
+0.1,1746432,1,1746432.0,1746432.0,1746432,1746432,0.0,PushPop,"TensorRT-LLM:[Executor] _forward_step 48: 0 ctx reqs, 0 ctx tokens, 1 gen reqs"
+0.1,1742783,1,1742783.0,1742783.0,1742783,1742783,0.0,PushPop,"TensorRT-LLM:[Executor] _forward_step 56: 0 ctx reqs, 0 ctx tokens, 1 gen reqs"
+0.1,1600186,1,1600186.0,1600186.0,1600186,1600186,0.0,PushPop,"TensorRT-LLM:[Executor] _forward_step 61: 0 ctx reqs, 0 ctx tokens, 1 gen reqs"
+0.1,1489448,51,29204.9,1800.0,760,407691,95703.9,PushPop,TensorRT-LLM:setup_sampler_step
+0.1,1060889,55,19288.9,17870.0,12609,54279,7366.4,PushPop,TensorRT-LLM:_enqueue_responses
+0.1,809561,55,14719.3,1770.0,1060,213285,46886.8,PushPop,TensorRT-LLM:merge_requests
+0.1,800534,51,15696.7,13890.0,5990,33439,7962.4,PushPop,TensorRT-LLM:prepare_resources
+0.0,617552,47,13139.4,9449.0,6900,70678,10717.4,PushPop,TensorRT-LLM:_update_requests_single_beam_single_step
+0.0,410022,20,20501.1,17799.0,11110,35139,8122.0,PushPop,CCCL:cub::DeviceScan::InclusiveScan
+0.0,272364,4,68091.0,61758.5,57299,91548,15779.2,PushPop,TensorRT-LLM:_write_finish_reasons
+0.0,240542,51,4716.5,3660.0,2870,15990,2612.9,PushPop,TensorRT-LLM:update_resources
+0.0,230094,51,4511.6,3090.0,1130,13889,3425.4,PushPop,TensorRT-LLM:prepare_resources_kv_cache_manager_v2
+0.0,201406,51,3949.1,2620.0,1460,20719,4092.2,PushPop,TensorRT-LLM:_update_request_states
+0.0,195945,55,3562.6,2240.0,1390,11249,2583.5,PushPop,TensorRT-LLM:_can_queue
+0.0,179047,51,3510.7,2970.0,1690,8870,1872.6,PushPop,TensorRT-LLM:handle_logits
+0.0,113050,51,2216.7,1480.0,780,8930,1593.4,PushPop,TensorRT-LLM:_send_kv_async
+0.0,83208,51,1631.5,1300.0,950,4699,723.6,PushPop,TensorRT-LLM:handle_additional_outputs
+0.0,75878,55,1379.6,990.0,380,7759,1373.8,PushPop,TensorRT-LLM:_poll_encoder_steps
+0.0,70519,51,1382.7,1020.0,620,5380,883.7,PushPop,TensorRT-LLM:_prepare_disagg_gen_transmission_complete
+0.0,64889,51,1272.3,910.0,660,2800,620.0,PushPop,TensorRT-LLM:maybe_fit_token_budget
+0.0,60299,51,1182.3,940.0,430,9010,1189.6,PushPop,TensorRT-LLM:_attach_encoder_output_to_execution_stream
+0.0,54080,55,983.3,800.0,330,2860,570.3,PushPop,TensorRT-LLM:_prefetch_for_context_requests
+0.0,50149,55,911.8,800.0,330,1950,505.1,PushPop,TensorRT-LLM:_pad_attention_dp_dummy_request
+0.0,47070,51,922.9,770.0,450,1720,343.4,PushPop,TensorRT-LLM:_handle_canceled_requests
+0.0,37220,4,9305.0,8880.0,8610,10850,1038.6,PushPop,TensorRT-LLM:apply_penalties
+0.0,36327,55,660.5,599.0,280,2740,395.7,PushPop,TensorRT-LLM:_pad_empty_attention_dp_batch
+0.0,8750,5,1750.0,1570.0,960,2600,705.5,PushPop,TensorRT-LLM:broadcast_requests
+

@@ -1,0 +1,37 @@
+
+NOTICE: Existing SQLite export found: /artifacts/exp2/nsys/exp2_deepseek_v4.sqlite
+        It is assumed file was previously exported from: /artifacts/exp2/nsys/exp2_deepseek_v4.nsys-rep
+        Consider using --force-export=true if needed.
+
+Processing [/artifacts/exp2/nsys/exp2_deepseek_v4.sqlite] with [/usr/local/cuda-13.4/NsightSystems-cli-2026.5.1/target-linux-x64/reports/cuda_api_sum.py]... 
+Time (%),Total Time (ns),Num Calls,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+58.9,144555967,310,466309.6,2950.0,1570,6151538,1185331.4,cudaEventSynchronize
+19.9,48753367,47,1037305.7,613957.0,353132,10821147,1596803.5,cudaGraphLaunch
+6.3,15378163,3785,4062.9,3420.0,1900,55948,2445.5,cudaLaunchKernel
+4.4,10705623,2887,3708.2,3430.0,2160,40150,1558.9,cudaLaunchKernelExC
+3.9,9565478,2481,3855.5,3530.0,2350,37259,1450.1,cuLaunchKernelEx
+2.1,5266142,1582,3328.8,2720.0,1680,47139,1883.4,cuLaunchKernel
+1.9,4548920,908,5009.8,3890.0,1770,41289,3721.7,cudaMemcpyAsync
+0.5,1212384,7661,158.3,120.0,70,8350,151.4,cuTensorMapEncodeTiled
+0.3,774428,536,1444.8,1120.0,300,14030,1457.8,cudaEventRecordWithFlags
+0.3,696048,26,26771.1,19199.5,310,98178,30454.8,cuKernelSetAttribute
+0.3,687767,4792,143.5,100.0,60,5970,148.5,cuKernelGetName
+0.2,503524,1617,311.4,190.0,140,10690,606.3,cudaStreamIsCapturing
+0.2,450627,13,34663.6,25909.0,22339,63988,15456.6,cuLibraryLoadData
+0.2,448654,174,2578.5,2310.0,410,23309,2251.5,cudaEventQuery
+0.2,408444,306,1334.8,1045.0,320,8459,1052.0,cudaStreamWaitEvent
+0.1,261515,2,130757.5,130757.5,102618,158897,39795.3,cudaMemGetInfo
+0.1,244407,215,1136.8,1130.0,730,3270,317.8,cudaOccupancyMaxPotentialClusterSize
+0.1,182567,215,849.1,870.0,490,1340,140.3,cudaOccupancyMaxActiveClusters
+0.1,168786,11,15344.2,8640.0,2570,46459,15607.1,cudaHostAlloc
+0.1,133347,1012,131.8,110.0,60,400,62.4,cuStreamGetGreenCtx
+0.0,114572,1016,112.8,90.0,50,610,68.7,cuKernelGetAttribute
+0.0,83918,51,1645.5,1380.0,1190,4209,637.7,cudaEventCreateWithFlags
+0.0,66189,134,493.9,240.0,220,13369,1226.6,cuStreamWaitEvent
+0.0,65965,51,1293.4,920.0,790,10259,1350.1,cudaEventDestroy
+0.0,57839,36,1606.6,1030.0,310,11980,2156.3,cuEventRecord
+0.0,38520,7,5502.9,2880.0,460,19990,6671.2,cuEventQuery
+0.0,37598,344,109.3,100.0,50,370,49.1,cuCtxGetId
+0.0,27039,1,27039.0,27039.0,27039,27039,0.0,cuProfilerStart
+0.0,8470,16,529.4,205.0,170,2030,598.7,cuLibraryGetKernel
+

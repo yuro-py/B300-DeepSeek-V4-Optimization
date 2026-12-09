@@ -1,0 +1,89 @@
+2026-12-08 16:16:59.691 - aiperf.cli_runner._single_run - INFO - Starting AIPerf System
+2026-12-08 16:16:59.698 - aiperf.config.resolution.resolvers - INFO - [OK] Tokenizer /tmp/deepseek_v4_tokenizer detected
+2026-12-08 16:16:59.698 - aiperf.config.resolution.resolvers - INFO - 1 tokenizer validated | 0.0s
+2026-12-08 16:16:59.702 - aiperf.config.resolution.resolvers - INFO - Prefetching 1 tokenizer into HF cache...
+2026-12-08 16:17:07.515 - aiperf.config.resolution.resolvers - INFO -   Cached /tmp/deepseek_v4_tokenizer (7.79s)
+2026-12-08 16:17:07.556 - aiperf.config.resolution.resolvers - INFO - 1 tokenizer cached • 7.9s
+2026-12-08 16:17:07.732 - aiperf - WARNING - Using --osl without ignore_eos or min_tokens in --extra-inputs. Output sequence length cannot be guaranteed unless the server honors these parameters. Consider: --extra-inputs ignore_eos:true (generate until max_tokens) or --extra-inputs min_tokens:<value> (set minimum output length).
+2026-12-08 16:17:07.909 - system_controller - INFO - Server metrics disabled via --no-server-metrics
+2026-12-08 16:17:07.930 - _ServiceRegistry - INFO - Registered: Worker_Manager ('worker_manager') [0/0]
+2026-12-08 16:17:07.930 - system_controller - INFO - Registered Worker Manager (id: 'worker_manager')
+2026-12-08 16:17:07.940 - _ServiceRegistry - INFO - Registered: Dataset_Manager ('dataset_manager') [0/0]
+2026-12-08 16:17:07.940 - system_controller - INFO - Registered Dataset Manager (id: 'dataset_manager')
+2026-12-08 16:17:07.947 - GPUTelemetryJSONLWriter_b9011335 - INFO - GPU telemetry export enabled: /__modal/volumes/vo-1YdvIkOalBbJf3CnPpOR7b/exp1/block256_topk1024_gvr/prefill_isl32768_c1/gpu_telemetry_export.jsonl
+2026-12-08 16:17:07.948 - _ServiceRegistry - INFO - Registered: Gpu_Telemetry_Manager ('gpu_telemetry_manager') [0/0]
+2026-12-08 16:17:07.948 - system_controller - INFO - Registered Gpu Telemetry Manager (id: 'gpu_telemetry_manager')
+2026-12-08 16:17:07.949 - system_controller - INFO - Registered Gpu Telemetry Manager (id: 'gpu_telemetry_manager')
+2026-12-08 16:17:07.958 - OTelMetricsResultsProcessor_cd2fba24 - INFO - Telemetry streaming is disabled (set --otel-url and/or --mlflow-tracking-uri to enable)
+2026-12-08 16:17:07.959 - RecordExportJSONLWriter_d40135d5 - INFO - Record metrics export enabled: /__modal/volumes/vo-1YdvIkOalBbJf3CnPpOR7b/exp1/block256_topk1024_gvr/prefill_isl32768_c1/profile_export.jsonl
+2026-12-08 16:17:07.971 - _ServiceRegistry - INFO - Registered: Records_Manager ('records_manager') [0/0]
+2026-12-08 16:17:07.971 - system_controller - INFO - Registered Records Manager (id: 'records_manager')
+2026-12-08 16:17:07.972 - system_controller - INFO - Registered Records Manager (id: 'records_manager')
+2026-12-08 16:17:08.027 - system_controller - INFO - Registered Worker Manager (id: 'worker_manager')
+2026-12-08 16:17:08.057 - system_controller - INFO - Registered Dataset Manager (id: 'dataset_manager')
+2026-12-08 16:17:08.078 - _ServiceRegistry - INFO - Registered: Timing_Manager ('timing_manager') [0/0]
+2026-12-08 16:17:08.078 - system_controller - INFO - Registered Timing Manager (id: 'timing_manager')
+2026-12-08 16:17:08.108 - _ServiceRegistry - INFO - Registered: Record_Processor ('record_processor_ad1d2963') [0/0]
+2026-12-08 16:17:08.108 - system_controller - INFO - Registered Record Processor (id: 'record_processor_ad1d2963')
+2026-12-08 16:17:08.108 - system_controller - INFO - Registered Record Processor (id: 'record_processor_ad1d2963')
+2026-12-08 16:17:08.177 - system_controller - INFO - Registered Timing Manager (id: 'timing_manager')
+2026-12-08 16:17:08.219 - _ServiceRegistry - INFO - Registered: Worker ('worker_5fcecd8f') [0/0]
+2026-12-08 16:17:08.219 - system_controller - INFO - Registered Worker (id: 'worker_5fcecd8f')
+2026-12-08 16:17:08.219 - system_controller - INFO - Registered Worker (id: 'worker_5fcecd8f')
+2026-12-08 16:17:08.419 - system_controller - INFO - System state: initializing -> configuring
+2026-12-08 16:17:08.420 - system_controller - INFO - AIPerf System is CONFIGURING
+2026-12-08 16:17:08.420 - system_controller - INFO - Configuring all services to start profiling
+2026-12-08 16:17:08.422 - timing_manager - INFO - Waiting for dataset to be configured before configuring timing
+2026-12-08 16:17:08.422 - InferenceResultParser_dd83f22f - INFO - Configuring tokenizers for inference result parser (resolve_alias: True)
+2026-12-08 16:17:08.423 - dataset_manager - INFO - Configuring tokenizer(s) for dataset manager
+2026-12-08 16:17:08.461 - gpu_telemetry_manager - WARNING - GPU Telemetry: http://localhost:9400/metrics is not reachable
+2026-12-08 16:17:08.463 - gpu_telemetry_manager - WARNING - GPU Telemetry: http://localhost:9401/metrics is not reachable
+2026-12-08 16:17:08.464 - system_controller - INFO - DCGM telemetry skipped: no telemetry sources reachable
+2026-12-08 16:17:17.628 - InferenceResultParser_dd83f22f - INFO - Initialized tokenizers: {'DeepSeek-V4-Flash-NVFP4': {'class': 'TokenizersBackend', 'name_or_path': '/tmp/deepseek_v4_tokenizer'}} in 9.20 seconds
+2026-12-08 16:17:17.639 - dataset_manager - INFO - Tokenizer(s) configured in 9.22 seconds
+2026-12-08 16:17:17.639 - dataset_manager - INFO - Configuring dataset for dataset_manager
+2026-12-08 16:17:18.370 - MemoryMapDatasetBackingStore_eefb31c3 - INFO - Memory-mapped backing store initialized (streaming to /tmp/aiperf_mmap_400b721e9260/dataset.dat)
+2026-12-08 16:17:18.375 - MemoryMapDatasetBackingStore_eefb31c3 - INFO - Data file finalized: 6 conversations, 0.81 MB
+2026-12-08 16:17:18.376 - MemoryMapDatasetBackingStore_eefb31c3 - INFO - Index file created: /tmp/aiperf_mmap_400b721e9260/index.dat
+2026-12-08 16:17:18.377 - dataset_manager - INFO - Backing store finalized: client_type=DatasetClientStoreType.MEMORY_MAP format=MemoryMapFormat.CONVERSATION data_file_path=PosixPath('/tmp/aiperf_mmap_400b721e9260/dataset.dat') index_file_path=PosixPath('/tmp/aiperf_mmap_400b721e9260/index.dat') conversation_count=6 total_size_bytes=845014 compressed=False compressed_data_file_path=None compressed_index_file_path=None compressed_size_bytes=0
+2026-12-08 16:17:18.377 - dataset_manager - INFO - sampling strategy: sequential, unique conversations: 6, unique turn count: 6
+2026-12-08 16:17:18.378 - dataset_manager - INFO - Generating inputs.json file at /__modal/volumes/vo-1YdvIkOalBbJf3CnPpOR7b/exp1/block256_topk1024_gvr/prefill_isl32768_c1/inputs.json
+2026-12-08 16:17:18.381 - PhaseOrchestrator_6e4230d7 - INFO - Initialized 2 phase(s): ['Warmup', 'Profiling']
+2026-12-08 16:17:18.384 - dataset_manager - INFO - inputs.json file generated in 0.01 seconds
+2026-12-08 16:17:18.638 - dataset_manager - INFO - Dataset client initialized and freed 6 conversations from memory
+2026-12-08 16:17:18.639 - dataset_manager - INFO - Dataset configured in 1.00 seconds
+2026-12-08 16:17:18.639 - system_controller - INFO - All services configured in 10.22 seconds
+2026-12-08 16:17:18.640 - system_controller - INFO - System state: configuring -> ready
+2026-12-08 16:17:18.640 - system_controller - INFO - AIPerf System is CONFIGURED
+2026-12-08 16:17:18.644 - system_controller - INFO - All services started profiling successfully
+2026-12-08 16:17:18.645 - system_controller - INFO - System state: ready -> profiling
+2026-12-08 16:17:18.645 - system_controller - INFO - AIPerf System is PROFILING
+2026-12-08 16:17:18.645 - system_controller - INFO - Waiting for result domains: profile
+2026-12-08 16:17:18.647 - RateTiming - INFO - Creating interval generator: pattern=concurrency_burst, rate=None, smoothness=None
+2026-12-08 16:17:18.647 - PhaseRunner - NOTICE - Phase warmup (warmup) started | phase_index=0 | target: 2 requests
+2026-12-08 16:17:18.649 - records_manager - INFO - Credit phase start: warmup
+2026-12-08 16:17:18.649 - RateTiming - INFO - Rate loop pacing via timerfd (kernel hrtimer)
+2026-12-08 16:17:19.113 - PhaseRunner - NOTICE - Phase warmup (warmup) sending complete | sent=2, completed=1, in_flight=1 | sessions: sent=2, completed=1
+2026-12-08 16:17:19.557 - PhaseRunner - NOTICE - Phase warmup (warmup) complete | completed=2, cancelled=0, errors=0 | sessions: completed=2, cancelled=0 | elapsed=0.91s
+2026-12-08 16:17:19.558 - RateTiming - INFO - Creating interval generator: pattern=concurrency_burst, rate=None, smoothness=None
+2026-12-08 16:17:19.559 - PhaseRunner - NOTICE - Phase profiling (profiling) started | phase_index=1 | profiling_index=0 | target: 6 requests
+2026-12-08 16:17:19.560 - RateTiming - INFO - Rate loop pacing via timerfd (kernel hrtimer)
+2026-12-08 16:17:19.560 - records_manager - INFO - Credit phase start: profiling
+2026-12-08 16:17:21.380 - PhaseRunner - NOTICE - Phase profiling (profiling) sending complete | sent=6, completed=5, in_flight=1 | sessions: sent=6, completed=5
+2026-12-08 16:17:21.381 - records_manager - INFO - Sent 6 requests. Waiting for all to complete...
+2026-12-08 16:17:21.444 - PhaseRunner - NOTICE - Phase profiling (profiling) complete | completed=6, cancelled=0, errors=0 | sessions: completed=6, cancelled=0 | elapsed=1.89s
+2026-12-08 16:17:21.445 - PhaseOrchestrator_6e4230d7 - NOTICE - All credits completed
+2026-12-08 16:17:21.446 - system_controller - INFO - Received credits complete from 'timing_manager'
+2026-12-08 16:17:21.446 - records_manager - INFO - Received CREDIT_PHASE_COMPLETE message, Phase complete: PhaseRecordsStats(phase=CreditPhase.PROFILING, phase_index=1, profiling_index=0, phase_name='profiling', phase_kind='profiling', start_ns=1796746639559340956, sent_end_ns=1796746641380421417, requests_end_ns=1796746641444613556, baseline_start_ns=1796746639559328237, baseline_end_ns=1796746641444628404, total_expected_requests=6, expected_duration_sec=None, expected_num_sessions=None, expected_grace_period_sec=None, final_requests_sent=None, final_requests_completed=6, final_requests_cancelled=0, final_request_errors=0, final_sent_sessions=None, final_completed_sessions=None, final_cancelled_sessions=None, timeout_triggered=False, grace_period_timeout_triggered=False, was_cancelled=False, sessions_ended_on_truncation=0, turns_skipped_on_truncation=0, records_end_ns=None, success_records=5, error_records=0)
+2026-12-08 16:17:21.446 - system_controller - INFO - System state: profiling -> processing
+2026-12-08 16:17:21.447 - records_manager - NOTICE - All requests have completed, please wait for the results to be processed (currently 5 of 6 records processed)...
+2026-12-08 16:17:21.447 - records_manager - INFO - All credits complete, please wait for the results to be processed...
+2026-12-08 16:17:21.500 - records_manager - INFO - Processed 6 valid requests and 0 errors (6 total).
+2026-12-08 16:17:21.500 - records_manager - INFO - Received all records, processing now...
+2026-12-08 16:17:21.502 - records_manager - INFO - Processing records results...
+2026-12-08 16:17:21.530 - records_manager - INFO - _finalize_and_process_results completed
+2026-12-08 16:17:21.532 - system_controller - INFO - System state: processing -> stopping
+2026-12-08 16:17:21.532 - system_controller - INFO - All results received, initiating shutdown
+2026-12-08 16:17:21.533 - system_controller - INFO - System state: stopping -> shutdown
+2026-12-08 16:17:22.137 - ExporterManager - INFO - Exporting all records
+2026-12-08 16:17:22.199 - ExporterManager - INFO - Exporting console data

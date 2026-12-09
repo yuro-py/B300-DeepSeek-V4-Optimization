@@ -1,0 +1,258 @@
+Skipping import of cpp extensions due to incompatible torch version 2.14.0a0+b2c75dd062.nv26.09 for torchao version 0.15.0             Please see https://github.com/pytorch/ao/issues/2919 for more info
+[TensorRT-LLM] TensorRT LLM version: 1.4.0rc6.dev202612020016
+/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_protocol.py:307: UserWarning: Field name "schema" in "ResponseFormat" shadows an attribute in parent "OpenAIBaseModel"
+  class ResponseFormat(OpenAIBaseModel):
+[12/08/2026-14:44:47] [TRT-LLM] [W] [commands] num_serve_frontends > 1: stateful Responses API storage (store/previous_response_id) is disabled; the per-frontend in-memory store cannot be shared across frontends. Pass --num_serve_frontends 1 to keep it.
+[12/08/2026-14:44:47] [TRT-LLM] [I] [llmapi] Using LLM with PyTorch backend
+`rope_parameters`'s factor field must be a float >= 1, got 16
+`rope_parameters`'s beta_fast field must be a float, got 32
+`rope_parameters`'s beta_slow field must be a float, got 1
+[12/08/2026-14:44:48] [TRT-LLM] [I] [llmapi] neither checkpoint_format nor checkpoint_loader were provided, checkpoint_format will be set to HF.
+[12/08/2026-14:44:48] [TRT-LLM] [I] [llmapi] Found /weights/DeepSeek-V4-Flash-NVFP4/hf_quant_config.json, pre-quantized checkpoint is used.
+[12/08/2026-14:44:48] [TRT-LLM] [I] [llmapi] Setting quant_algo=MIXED_PRECISION from HF quant config.
+[12/08/2026-14:44:48] [TRT-LLM] [I] [llmapi] Setting group_size=16 from HF quant config.
+[12/08/2026-14:44:48] [TRT-LLM] [I] [llmapi] Setting exclude_modules=['*.attn.*', '*.ffn.shared_experts.*', 'head', 'mtp.*'] from HF quant config.
+`rope_parameters`'s factor field must be a float >= 1, got 16
+`rope_parameters`'s beta_fast field must be a float, got 32
+`rope_parameters`'s beta_slow field must be a float, got 1
+`rope_parameters`'s factor field must be a float >= 1, got 16
+`rope_parameters`'s beta_fast field must be a float, got 32
+`rope_parameters`'s beta_slow field must be a float, got 1
+`torch_dtype` is deprecated! Use `dtype` instead!
+[12/08/2026-14:44:51] [TRT-LLM] [I] [_torch] No quant_cfg.json found for layer quant info, using hf_quant_config.json.
+[12/08/2026-14:44:51] [TRT-LLM] [I] [_torch] Detected DeepSeek-V4 routed MoE NVFP4 checkpoint layout; using NVFP4 for routed experts.
+[12/08/2026-14:44:51] [TRT-LLM] [W] [executor] Orchestrator is creating IPC executor
+[12/08/2026-14:44:51] [TRT-LLM] [I] [executor] [startup][pid=163] executor_proxy: start
+[12/08/2026-14:44:51] [TRT-LLM] [I] [_startup] [startup][pid=163] mpi_session_setup: start
+[12/08/2026-14:44:51] [TRT-LLM] [I] [_startup] [startup][pid=163] mpi_session_setup: done, total=0.000s, unattributed=0.000s | 
+[33;20mrank 0 using MpiPoolSession to spawn MPI processes
+[0m[12/08/2026-14:44:51] [TRT-LLM] [I] [executor] Generating a new HMAC key for server worker_init_status_queue
+[12/08/2026-14:44:51] [TRT-LLM] [I] [executor] [startup][pid=163] executor_proxy/pre_worker_setup: done in 0.003s (includes mpi_session_setup)
+[12/08/2026-14:44:51] [TRT-LLM] [I] [_startup] [startup][pid=163] worker_submit_to_ready: start
+[12/08/2026-14:44:51] [TRT-LLM] [I] [_startup] [startup][pid=163] worker_submit_to_ready/worker_submit: start
+[12/08/2026-14:44:51] [TRT-LLM] [I] [_startup] [startup][pid=163] worker_submit_to_ready/worker_submit: done in 0.001s
+[12/08/2026-14:44:51] [TRT-LLM] [I] [_startup] [startup][pid=163] worker_submit_to_ready/worker_initialization_wait: start
+Skipping import of cpp extensions due to incompatible torch version 2.14.0a0+b2c75dd062.nv26.09 for torchao version 0.15.0             Please see https://github.com/pytorch/ao/issues/2919 for more info
+[TensorRT-LLM] TensorRT LLM version: 1.4.0rc6.dev202612020016
+/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_protocol.py:307: UserWarning: Field name "schema" in "ResponseFormat" shadows an attribute in parent "OpenAIBaseModel"
+  class ResponseFormat(OpenAIBaseModel):
+[TRT-LLM] [I] [runtime][RANK 0] Refreshed the MPI local session
+[12/08/2026-14:45:14] [TRT-LLM] [I] [executor] get signal from executor worker
+[12/08/2026-14:45:16] [TRT-LLM] [I] [llmapi] Worker process 241 CPU affinity set to [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23] for optimal NUMA-aware scheduling (40/40 threads).
+[12/08/2026-14:45:16] [TRT-LLM] [I] [_startup] [startup][pid=241] executor_creation: start
+`rope_parameters`'s factor field must be a float >= 1, got 16
+`rope_parameters`'s beta_fast field must be a float, got 32
+`rope_parameters`'s beta_slow field must be a float, got 1
+`torch_dtype` is deprecated! Use `dtype` instead!
+[12/08/2026-14:45:16] [TRT-LLM] [I] [_torch] No quant_cfg.json found for layer quant info, using hf_quant_config.json.
+[12/08/2026-14:45:16] [TRT-LLM] [I] [_torch] Detected DeepSeek-V4 routed MoE NVFP4 checkpoint layout; using NVFP4 for routed experts.
+[12/08/2026-14:45:16] [TRT-LLM] [I] [_torch] Applied model defaults for DeepseekV4ForCausalLM: {'kv_cache_config': {'enable_swa_scratch_reuse': True}, 'use_cute_dsl_blockscaling_mm': False}
+[12/08/2026-14:45:16] [TRT-LLM] [I] [_torch] ATTENTION RUNTIME FEATURES:  AttentionRuntimeFeatures(chunked_prefill=False, cache_reuse=True, has_speculative_draft_tokens=False, chunk_size=8192, chunked_prefill_buffer_batch_size=4)
+[12/08/2026-14:45:16] [TRT-LLM] [I] [_startup] [startup][pid=241] executor_creation/configuration_and_distributed_init: done in 0.324s
+[12/08/2026-14:45:16] [TRT-LLM] [I] [_startup] [startup][pid=241] executor_creation/model: start
+`rope_parameters`'s factor field must be a float >= 1, got 16
+`rope_parameters`'s beta_fast field must be a float, got 32
+`rope_parameters`'s beta_slow field must be a float, got 1
+[12/08/2026-14:45:16] [TRT-LLM] [I] [_torch] No quant_cfg.json found for layer quant info, using hf_quant_config.json.
+[12/08/2026-14:45:17] [TRT-LLM] [I] [_torch] Detected DeepSeek-V4 routed MoE NVFP4 checkpoint layout; using NVFP4 for routed experts.
+`rope_parameters`'s factor field must be a float >= 1, got 16
+`rope_parameters`'s beta_fast field must be a float, got 32
+`rope_parameters`'s beta_slow field must be a float, got 1
+[12/08/2026-14:45:17] [TRT-LLM] [I] [_torch] No quant_cfg.json found for layer quant info, using hf_quant_config.json.
+[12/08/2026-14:45:17] [TRT-LLM] [I] [_torch] Detected DeepSeek-V4 routed MoE NVFP4 checkpoint layout; using NVFP4 for routed experts.
+[12/08/2026-14:45:17] [TRT-LLM] [I] [_torch] modeling_v2: no target fits 'DeepseekV4ForCausalLM' (no route for this architecture; routed architectures: DeepseekV3ForCausalLM, Glm5NextForConditionalGeneration, GlmMoeDsaForCausalLM, GptOssForCausalLM, KimiK31ForConditionalGeneration, KimiK3ForConditionalGeneration, MiniMaxM3SparseForConditionalGeneration, Qwen4ExpForConditionalGeneration); using the built-in implementation
+[12/08/2026-14:45:17] [TRT-LLM] [I] [_torch] Validating KV Cache config against kv_cache_dtype="auto"
+[12/08/2026-14:45:17] [TRT-LLM] [I] [_torch] KV cache quantization set to "auto". Using checkpoint KV quantization.
+[12/08/2026-14:45:23] [TRT-LLM] [I] [_torch] MoE layers run TrtllmTrtllmGenNvfp4Impl, MoE implementation id trtllm.trtllm_gen.fused_moe.nvfp4 (moe_backend TRTLLM). A MoE tactic (moe_config.tactic, speculative_config.moe_tactic) pins it by this id or by a dotted subset of it.
+[12/08/2026-14:45:23] [TRT-LLM] [I] [_torch] MoE communication timeouts: warmup=1800 s, serving=native defaults
+[12/08/2026-14:45:31] [TRT-LLM] [I] [_torch] PrimTS sparse MLA FMHA is unavailable, DeepSeek-V4 generation stays on the TRTLLM-Gen fallback: SM103 is not yet qualified for the PrimTS sparse MLA kernels.
+[12/08/2026-14:45:31] [TRT-LLM] [I] [_torch] PDL enabled
+[12/08/2026-14:45:33] [TRT-LLM] [I] [_torch] Use 153.40 GB on CUDA for model weights.
+[12/08/2026-14:45:33] [TRT-LLM] [I] [_torch] Rank-striped checkpoint read-ahead activated: local_rank=0, local_size=1, workers=16, assigned_bytes=168281985176, checkpoint_bytes=168281985176.
+[12/08/2026-14:45:35] [TRT-LLM] [I] [_torch] Start to load safetensor file /weights/DeepSeek-V4-Flash-NVFP4/model-00001-of-00046.safetensors
+[12/08/2026-14:45:35] [TRT-LLM] [I] [_torch] Start to load safetensor file /weights/DeepSeek-V4-Flash-NVFP4/model-00002-of-00046.safetensors
+[12/08/2026-14:45:35] [TRT-LLM] [I] [_torch] Start to load safetensor file /weights/DeepSeek-V4-Flash-NVFP4/model-00003-of-00046.safetensors
+[12/08/2026-14:45:35] [TRT-LLM] [I] [_torch] Start to load safetensor file /weights/DeepSeek-V4-Flash-NVFP4/model-00004-of-00046.safetensors
+[12/08/2026-14:45:35] [TRT-LLM] [I] [_torch] Start to load safetensor file /weights/DeepSeek-V4-Flash-NVFP4/model-00005-of-00046.safetensors
+[12/08/2026-14:45:36] [TRT-LLM] [I] [_torch] Start to load safetensor file /weights/DeepSeek-V4-Flash-NVFP4/model-00006-of-00046.safetensors
+[12/08/2026-14:45:36] [TRT-LLM] [I] [_torch] Start to load safetensor file /weights/DeepSeek-V4-Flash-NVFP4/model-00007-of-00046.safetensors
+[12/08/2026-14:45:36] [TRT-LLM] [I] [_torch] Start to load safetensor file /weights/DeepSeek-V4-Flash-NVFP4/model-00008-of-00046.safetensors
+[12/08/2026-14:45:36] [TRT-LLM] [I] [_torch] Start to load safetensor file /weights/DeepSeek-V4-Flash-NVFP4/model-00009-of-00046.safetensors
+[12/08/2026-14:45:36] [TRT-LLM] [I] [_torch] Start to load safetensor file /weights/DeepSeek-V4-Flash-NVFP4/model-00010-of-00046.safetensors
+[12/08/2026-14:45:36] [TRT-LLM] [I] [_torch] Start to load safetensor file /weights/DeepSeek-V4-Flash-NVFP4/model-00011-of-00046.safetensors
+[12/08/2026-14:45:36] [TRT-LLM] [I] [_torch] Start to load safetensor file /weights/DeepSeek-V4-Flash-NVFP4/model-00012-of-00046.safetensors
+[12/08/2026-14:45:37] [TRT-LLM] [I] [_torch] Start to load safetensor file /weights/DeepSeek-V4-Flash-NVFP4/model-00013-of-00046.safetensors
+[12/08/2026-14:45:37] [TRT-LLM] [I] [_torch] Start to load safetensor file /weights/DeepSeek-V4-Flash-NVFP4/model-00014-of-00046.safetensors
+[12/08/2026-14:45:37] [TRT-LLM] [I] [_torch] Start to load safetensor file /weights/DeepSeek-V4-Flash-NVFP4/model-00015-of-00046.safetensors
+[12/08/2026-14:45:37] [TRT-LLM] [I] [_torch] Start to load safetensor file /weights/DeepSeek-V4-Flash-NVFP4/model-00016-of-00046.safetensors
+[12/08/2026-14:45:38] [TRT-LLM] [I] [_torch] Start to load safetensor file /weights/DeepSeek-V4-Flash-NVFP4/model-00017-of-00046.safetensors
+[12/08/2026-14:45:38] [TRT-LLM] [I] [_torch] Start to load safetensor file /weights/DeepSeek-V4-Flash-NVFP4/model-00018-of-00046.safetensors
+[12/08/2026-14:45:38] [TRT-LLM] [I] [_torch] Start to load safetensor file /weights/DeepSeek-V4-Flash-NVFP4/model-00019-of-00046.safetensors
+[12/08/2026-14:45:38] [TRT-LLM] [I] [_torch] Start to load safetensor file /weights/DeepSeek-V4-Flash-NVFP4/model-00020-of-00046.safetensors
+[12/08/2026-14:45:39] [TRT-LLM] [I] [_torch] Start to load safetensor file /weights/DeepSeek-V4-Flash-NVFP4/model-00021-of-00046.safetensors
+[12/08/2026-14:45:39] [TRT-LLM] [I] [_torch] Start to load safetensor file /weights/DeepSeek-V4-Flash-NVFP4/model-00022-of-00046.safetensors
+[12/08/2026-14:45:39] [TRT-LLM] [I] [_torch] Start to load safetensor file /weights/DeepSeek-V4-Flash-NVFP4/model-00023-of-00046.safetensors
+[12/08/2026-14:45:39] [TRT-LLM] [I] [_torch] Start to load safetensor file /weights/DeepSeek-V4-Flash-NVFP4/model-00024-of-00046.safetensors
+[12/08/2026-14:45:40] [TRT-LLM] [I] [_torch] Start to load safetensor file /weights/DeepSeek-V4-Flash-NVFP4/model-00025-of-00046.safetensors
+[12/08/2026-14:45:40] [TRT-LLM] [I] [_torch] Start to load safetensor file /weights/DeepSeek-V4-Flash-NVFP4/model-00026-of-00046.safetensors
+[12/08/2026-14:45:40] [TRT-LLM] [I] [_torch] Start to load safetensor file /weights/DeepSeek-V4-Flash-NVFP4/model-00027-of-00046.safetensors
+[12/08/2026-14:45:41] [TRT-LLM] [I] [_torch] Start to load safetensor file /weights/DeepSeek-V4-Flash-NVFP4/model-00028-of-00046.safetensors
+[12/08/2026-14:45:41] [TRT-LLM] [I] [_torch] Start to load safetensor file /weights/DeepSeek-V4-Flash-NVFP4/model-00029-of-00046.safetensors
+[12/08/2026-14:46:19] [TRT-LLM] [I] [_torch] Start to load safetensor file /weights/DeepSeek-V4-Flash-NVFP4/model-00030-of-00046.safetensors
+[12/08/2026-14:46:19] [TRT-LLM] [I] [_torch] Start to load safetensor file /weights/DeepSeek-V4-Flash-NVFP4/model-00031-of-00046.safetensors
+[12/08/2026-14:46:19] [TRT-LLM] [I] [_torch] Start to load safetensor file /weights/DeepSeek-V4-Flash-NVFP4/model-00032-of-00046.safetensors
+[12/08/2026-14:46:19] [TRT-LLM] [I] [_torch] Start to load safetensor file /weights/DeepSeek-V4-Flash-NVFP4/model-00033-of-00046.safetensors
+[12/08/2026-14:46:19] [TRT-LLM] [I] [_torch] Start to load safetensor file /weights/DeepSeek-V4-Flash-NVFP4/model-00034-of-00046.safetensors
+[12/08/2026-14:46:19] [TRT-LLM] [I] [_torch] Start to load safetensor file /weights/DeepSeek-V4-Flash-NVFP4/model-00035-of-00046.safetensors
+[12/08/2026-14:46:19] [TRT-LLM] [I] [_torch] Start to load safetensor file /weights/DeepSeek-V4-Flash-NVFP4/model-00036-of-00046.safetensors
+[12/08/2026-14:46:19] [TRT-LLM] [I] [_torch] Start to load safetensor file /weights/DeepSeek-V4-Flash-NVFP4/model-00037-of-00046.safetensors
+[12/08/2026-14:46:20] [TRT-LLM] [I] [_torch] Start to load safetensor file /weights/DeepSeek-V4-Flash-NVFP4/model-00038-of-00046.safetensors
+[12/08/2026-14:46:20] [TRT-LLM] [I] [_torch] Start to load safetensor file /weights/DeepSeek-V4-Flash-NVFP4/model-00039-of-00046.safetensors
+[12/08/2026-14:46:20] [TRT-LLM] [I] [_torch] Start to load safetensor file /weights/DeepSeek-V4-Flash-NVFP4/model-00040-of-00046.safetensors
+[12/08/2026-14:46:20] [TRT-LLM] [I] [_torch] Start to load safetensor file /weights/DeepSeek-V4-Flash-NVFP4/model-00041-of-00046.safetensors
+[12/08/2026-14:46:20] [TRT-LLM] [I] [_torch] Start to load safetensor file /weights/DeepSeek-V4-Flash-NVFP4/model-00042-of-00046.safetensors
+[12/08/2026-14:46:20] [TRT-LLM] [I] [_torch] Start to load safetensor file /weights/DeepSeek-V4-Flash-NVFP4/model-00043-of-00046.safetensors
+[12/08/2026-14:46:20] [TRT-LLM] [I] [_torch] Start to load safetensor file /weights/DeepSeek-V4-Flash-NVFP4/model-00044-of-00046.safetensors
+[12/08/2026-14:46:20] [TRT-LLM] [I] [_torch] Start to load safetensor file /weights/DeepSeek-V4-Flash-NVFP4/model-00045-of-00046.safetensors
+[12/08/2026-14:46:20] [TRT-LLM] [I] [_torch] Start to load safetensor file /weights/DeepSeek-V4-Flash-NVFP4/model-00046-of-00046.safetensors
+Mapping safetensors weights in parallel:   0%|          | 0/46 [00:00<?, ?it/s]Mapping safetensors weights in parallel:   2%|▏         | 1/46 [00:07<05:42,  7.62s/it]Mapping safetensors weights in parallel:   4%|▍         | 2/46 [00:45<18:32, 25.29s/it]Mapping safetensors weights in parallel:   7%|▋         | 3/46 [00:45<09:55, 13.86s/it]Mapping safetensors weights in parallel:  11%|█         | 5/46 [00:45<04:07,  6.05s/it]Mapping safetensors weights in parallel:  15%|█▌        | 7/46 [00:45<02:11,  3.37s/it]Mapping safetensors weights in parallel:  24%|██▍       | 11/46 [00:45<00:52,  1.51s/it]Mapping safetensors weights in parallel:  30%|███       | 14/46 [00:46<00:30,  1.05it/s]Mapping safetensors weights in parallel:  37%|███▋      | 17/46 [00:46<00:18,  1.58it/s]Mapping safetensors weights in parallel:  48%|████▊     | 22/46 [00:46<00:08,  2.81it/s]Mapping safetensors weights in parallel:  61%|██████    | 28/46 [00:46<00:03,  4.79it/s]Mapping safetensors weights in parallel:  70%|██████▉   | 32/46 [00:48<00:04,  3.42it/s]Mapping safetensors weights in parallel:  76%|███████▌  | 35/46 [00:48<00:02,  4.23it/s]Mapping safetensors weights in parallel:  98%|█████████▊| 45/46 [00:48<00:00,  8.61it/s]Mapping safetensors weights in parallel: 100%|██████████| 46/46 [00:48<00:00,  1.06s/it]
+Loading weights:   0%|          | 0/1647 [00:00<?, ?it/s]Loading weights:   0%|          | 3/1647 [00:00<02:07, 12.91it/s]Loading weights:   1%|          | 16/1647 [00:00<00:30, 52.95it/s]Loading weights:   1%|▏         | 24/1647 [00:01<02:11, 12.34it/s]Loading weights:   2%|▏         | 28/1647 [00:01<01:51, 14.53it/s]Loading weights:   2%|▏         | 39/1647 [00:01<01:05, 24.68it/s]Loading weights:   3%|▎         | 50/1647 [00:02<01:36, 16.60it/s]Loading weights:   3%|▎         | 57/1647 [00:02<01:16, 20.68it/s]Loading weights:   4%|▍         | 68/1647 [00:03<00:53, 29.74it/s]Loading weights:   5%|▍         | 78/1647 [00:03<00:41, 37.98it/s]Loading weights:   5%|▌         | 88/1647 [00:03<00:33, 46.27it/s]Loading weights:   6%|▌         | 96/1647 [00:04<01:15, 20.66it/s]Loading weights:   6%|▋         | 103/1647 [00:04<01:02, 24.79it/s]Loading weights:   7%|▋         | 113/1647 [00:04<00:46, 33.13it/s]Loading weights:   7%|▋         | 120/1647 [00:05<01:21, 18.77it/s]Loading weights:   8%|▊         | 127/1647 [00:06<01:53, 13.39it/s]Loading weights:   8%|▊         | 134/1647 [00:06<01:28, 17.02it/s]Loading weights:   9%|▉         | 145/1647 [00:06<01:00, 25.03it/s]Loading weights:   9%|▉         | 155/1647 [00:06<00:45, 32.78it/s]Loading weights:  10%|█         | 165/1647 [00:06<00:36, 40.86it/s]Loading weights:  11%|█         | 173/1647 [00:07<01:16, 19.39it/s]Loading weights:  11%|█         | 180/1647 [00:07<01:02, 23.54it/s]Loading weights:  12%|█▏        | 191/1647 [00:07<00:45, 32.08it/s]Loading weights:  12%|█▏        | 204/1647 [00:09<01:14, 19.29it/s]Loading weights:  13%|█▎        | 211/1647 [00:09<01:02, 22.90it/s]Loading weights:  13%|█▎        | 222/1647 [00:09<00:45, 31.10it/s]Loading weights:  14%|█▍        | 232/1647 [00:09<00:36, 38.83it/s]Loading weights:  15%|█▍        | 242/1647 [00:09<00:30, 46.61it/s]Loading weights:  15%|█▌        | 250/1647 [00:10<01:07, 20.57it/s]Loading weights:  16%|█▌        | 257/1647 [00:10<00:56, 24.46it/s]Loading weights:  16%|█▌        | 267/1647 [00:10<00:42, 32.41it/s]Loading weights:  17%|█▋        | 278/1647 [00:10<00:33, 41.43it/s]Loading weights:  17%|█▋        | 286/1647 [00:11<01:08, 19.95it/s]Loading weights:  18%|█▊        | 299/1647 [00:12<00:46, 28.88it/s]Loading weights:  19%|█▉        | 309/1647 [00:12<00:36, 36.26it/s]Loading weights:  19%|█▉        | 319/1647 [00:12<00:30, 43.86it/s]Loading weights:  20%|█▉        | 328/1647 [00:13<01:01, 21.43it/s]Loading weights:  20%|██        | 334/1647 [00:13<00:53, 24.64it/s]Loading weights:  21%|██        | 345/1647 [00:13<00:39, 33.28it/s]Loading weights:  22%|██▏       | 358/1647 [00:14<01:01, 21.01it/s]Loading weights:  22%|██▏       | 365/1647 [00:14<00:51, 24.85it/s]Loading weights:  23%|██▎       | 378/1647 [00:14<00:36, 34.93it/s]Loading weights:  24%|██▎       | 388/1647 [00:14<00:29, 42.87it/s]Loading weights:  24%|██▍       | 397/1647 [00:15<00:52, 23.73it/s]Loading weights:  25%|██▍       | 404/1647 [00:16<01:19, 15.71it/s]Loading weights:  25%|██▍       | 411/1647 [00:16<01:03, 19.45it/s]Loading weights:  26%|██▌       | 422/1647 [00:16<00:45, 27.17it/s]Loading weights:  26%|██▋       | 435/1647 [00:17<01:04, 18.89it/s]Loading weights:  27%|██▋       | 443/1647 [00:17<00:52, 23.05it/s]Loading weights:  28%|██▊       | 457/1647 [00:18<00:35, 33.41it/s]Loading weights:  28%|██▊       | 467/1647 [00:18<00:28, 41.08it/s]Loading weights:  29%|██▉       | 478/1647 [00:18<00:23, 50.21it/s]Loading weights:  30%|██▉       | 487/1647 [00:19<00:51, 22.59it/s]Loading weights:  30%|███       | 498/1647 [00:19<00:38, 29.81it/s]Loading weights:  31%|███       | 509/1647 [00:19<00:29, 38.19it/s]Loading weights:  31%|███▏      | 518/1647 [00:20<00:57, 19.68it/s]Loading weights:  32%|███▏      | 530/1647 [00:20<00:41, 27.09it/s]Loading weights:  33%|███▎      | 542/1647 [00:20<00:31, 35.61it/s]Loading weights:  33%|███▎      | 551/1647 [00:20<00:26, 41.83it/s]Loading weights:  34%|███▍      | 560/1647 [00:21<00:52, 20.62it/s]Loading weights:  35%|███▍      | 573/1647 [00:22<00:36, 29.20it/s]Loading weights:  35%|███▌      | 582/1647 [00:22<00:30, 35.41it/s]Loading weights:  36%|███▌      | 591/1647 [00:23<00:56, 18.69it/s]Loading weights:  37%|███▋      | 604/1647 [00:23<00:39, 26.72it/s]Loading weights:  37%|███▋      | 617/1647 [00:23<00:28, 36.03it/s]Loading weights:  38%|███▊      | 628/1647 [00:23<00:23, 43.55it/s]Loading weights:  39%|███▊      | 637/1647 [00:24<00:47, 21.42it/s]Loading weights:  39%|███▉      | 650/1647 [00:24<00:33, 29.76it/s]Loading weights:  40%|████      | 661/1647 [00:24<00:26, 37.85it/s]Loading weights:  41%|████      | 670/1647 [00:26<01:08, 14.17it/s]Loading weights:  42%|████▏     | 684/1647 [00:26<00:45, 20.95it/s]Loading weights:  42%|████▏     | 696/1647 [00:26<00:34, 27.92it/s]Loading weights:  43%|████▎     | 706/1647 [00:26<00:27, 34.60it/s]Loading weights:  43%|████▎     | 716/1647 [00:27<00:46, 20.16it/s]Loading weights:  44%|████▍     | 729/1647 [00:28<00:32, 28.23it/s]Loading weights:  45%|████▌     | 743/1647 [00:29<00:44, 20.23it/s]Loading weights:  46%|████▌     | 751/1647 [00:29<00:37, 24.07it/s]Loading weights:  46%|████▋     | 765/1647 [00:29<00:25, 34.02it/s]Loading weights:  47%|████▋     | 776/1647 [00:29<00:20, 42.16it/s]Loading weights:  48%|████▊     | 789/1647 [00:30<00:35, 24.33it/s]Loading weights:  49%|████▊     | 800/1647 [00:30<00:27, 31.02it/s]Loading weights:  49%|████▉     | 812/1647 [00:30<00:21, 39.72it/s]Loading weights:  50%|████▉     | 821/1647 [00:31<00:37, 22.14it/s]Loading weights:  50%|█████     | 831/1647 [00:31<00:28, 28.25it/s]Loading weights:  51%|█████     | 843/1647 [00:31<00:21, 37.59it/s]Loading weights:  52%|█████▏    | 858/1647 [00:31<00:15, 50.86it/s]Loading weights:  53%|█████▎    | 869/1647 [00:32<00:31, 24.73it/s]Loading weights:  54%|█████▎    | 883/1647 [00:33<00:22, 34.04it/s]Loading weights:  54%|█████▍    | 897/1647 [00:34<00:32, 23.21it/s]Loading weights:  55%|█████▌    | 911/1647 [00:34<00:23, 31.29it/s]Loading weights:  56%|█████▌    | 925/1647 [00:34<00:17, 40.84it/s]Loading weights:  57%|█████▋    | 940/1647 [00:34<00:13, 52.57it/s]Loading weights:  58%|█████▊    | 951/1647 [00:36<00:37, 18.71it/s]Loading weights:  59%|█████▊    | 966/1647 [00:36<00:26, 26.14it/s]Loading weights:  59%|█████▉    | 976/1647 [00:37<00:36, 18.36it/s]Loading weights:  60%|██████    | 994/1647 [00:37<00:23, 27.70it/s]Loading weights:  61%|██████▏   | 1009/1647 [00:37<00:17, 36.83it/s]Loading weights:  62%|██████▏   | 1020/1647 [00:38<00:26, 23.85it/s]Loading weights:  63%|██████▎   | 1034/1647 [00:38<00:19, 31.85it/s]Loading weights:  64%|██████▎   | 1048/1647 [00:38<00:14, 41.43it/s]Loading weights:  64%|██████▍   | 1059/1647 [00:39<00:24, 23.83it/s]Loading weights:  66%|██████▌   | 1079/1647 [00:39<00:15, 36.46it/s]Loading weights:  67%|██████▋   | 1097/1647 [00:40<00:21, 26.05it/s]Loading weights:  68%|██████▊   | 1112/1647 [00:41<00:15, 34.09it/s]Loading weights:  68%|██████▊   | 1128/1647 [00:42<00:20, 24.86it/s]Loading weights:  69%|██████▉   | 1143/1647 [00:42<00:15, 32.78it/s]Loading weights:  70%|███████   | 1161/1647 [00:42<00:10, 45.00it/s]Loading weights:  71%|███████▏  | 1174/1647 [00:43<00:17, 27.68it/s]Loading weights:  72%|███████▏  | 1189/1647 [00:43<00:12, 36.16it/s]Loading weights:  73%|███████▎  | 1205/1647 [00:44<00:16, 26.12it/s]Loading weights:  74%|███████▍  | 1225/1647 [00:44<00:11, 37.70it/s]Loading weights:  75%|███████▌  | 1236/1647 [00:45<00:14, 28.11it/s]Loading weights:  76%|███████▌  | 1251/1647 [00:46<00:17, 22.34it/s]Loading weights:  77%|███████▋  | 1269/1647 [00:46<00:11, 31.75it/s]Loading weights:  78%|███████▊  | 1282/1647 [00:47<00:15, 22.85it/s]Loading weights:  79%|███████▉  | 1304/1647 [00:47<00:09, 34.83it/s]Loading weights:  81%|████████  | 1328/1647 [00:48<00:11, 28.30it/s]Loading weights:  82%|████████▏ | 1352/1647 [00:48<00:07, 40.60it/s]Loading weights:  83%|████████▎ | 1365/1647 [00:49<00:09, 29.58it/s]Loading weights:  85%|████████▍ | 1394/1647 [00:49<00:05, 46.29it/s]Loading weights:  86%|████████▌ | 1409/1647 [00:50<00:07, 32.02it/s]Loading weights:  87%|████████▋ | 1436/1647 [00:51<00:07, 29.86it/s]Loading weights:  89%|████████▉ | 1471/1647 [00:51<00:03, 47.56it/s]Loading weights:  90%|█████████ | 1488/1647 [00:52<00:04, 33.70it/s]Loading weights:  92%|█████████▏| 1513/1647 [00:53<00:04, 29.49it/s]Loading weights:  95%|█████████▍| 1559/1647 [00:54<00:02, 34.90it/s]Loading weights:  97%|█████████▋| 1590/1647 [00:55<00:01, 33.18it/s]Loading weights:  99%|█████████▉| 1636/1647 [00:56<00:00, 37.62it/s]Loading weights: 100%|█████████▉| 1646/1647 [00:57<00:00, 38.44it/s]Loading weights: 100%|██████████| 1647/1647 [00:57<00:00, 28.86it/s]
+[12/08/2026-14:47:20] [TRT-LLM] [I] [_torch] Checkpoint I/O policy: requested=auto, selected=rank_striped_read_ahead, activated=True, effective=rank_striped_read_ahead, fallback_reason=none.
+[12/08/2026-14:47:22] [TRT-LLM] [I] [_torch] Model loading metrics for rank 0: weight_population_seconds=57.7108, checkpoint_preparation_seconds=48.8938, checkpoint_finalization_seconds=0.0006, post_load_processing_seconds=2.0746, total_model_loading_seconds=125.5778
+[12/08/2026-14:47:22] [TRT-LLM] [I] [_startup] [startup][pid=241] executor_creation/model: done in 125.920s
+[12/08/2026-14:47:22] [TRT-LLM] [I] [_startup] [startup][pid=241] executor_creation/sampler: start
+[12/08/2026-14:47:22] [TRT-LLM] [I] [_torch] Using Sampler: TorchSampler
+[12/08/2026-14:47:22] [TRT-LLM] [I] [_startup] [startup][pid=241] executor_creation/sampler: done in 0.001s
+[12/08/2026-14:47:22] [TRT-LLM] [I] [_torch] [create_py_executor] Created execution_stream: <torch.cuda.Stream device=cuda:0 cuda_stream=0x16fd68e0>
+[12/08/2026-14:47:22] [TRT-LLM] [I] [_torch] Memory used at after loading weights (inside torch) in memory usage profiling: 154.98 GiB
+[12/08/2026-14:47:22] [TRT-LLM] [I] [_torch] Memory used at after loading weights (outside torch) in memory usage profiling: 1.46 GiB
+[12/08/2026-14:47:22] [TRT-LLM] [I] [_startup] [startup][pid=241] executor_creation/profiling_kv_cache_allocation: start
+[12/08/2026-14:47:22] [TRT-LLM] [I] [_torch] [KVCacheManager] execution_stream: <torch.cuda.Stream device=cuda:0 cuda_stream=0x16fd68e0>
+[12/08/2026-14:47:22] [TRT-LLM] [I] [_torch] max_gpu_total_bytes is provided. New quota is 61.19273681566119GiB
+[12/08/2026-14:47:22] [TRT-LLM] [I] [_torch] max_tokens 37888 is provided. Allowed quota from max_tokens is 1.7423218181356788GiB. New quota is 1.7423218181356788GiB
+[12/08/2026-14:47:22] [TRT-LLM] [I] [_torch] KV cache manager v2 device quota set to 1.7423218181356788GiB
+[12/08/2026-14:47:22] [TRT-LLM] [I] [_torch] KV cache manager v2 auto host tier sizing: 1 co-located rank(s) on this node, available host memory 1013.83GiB
+[12/08/2026-14:47:22] [TRT-LLM] [I] [_torch] KV cache manager v2 host cache quota set to 1.74GiB
+[TRT-LLM] [I] [runtime][RANK 0] GPU 0 is on NUMA node 0
+[12/08/2026-14:47:22] [TRT-LLM] [I] [_torch] KVCacheManagerV2: IndexMapper capacity=65 (max_num_sequences=32, is_disagg=False, disable_overlap_scheduler=False, pp_size=1, num_reserved_index_slots=1, max_beam_width=1, max_copy_beam_width=1)
+[12/08/2026-14:47:22] [TRT-LLM] [I] [_torch] DeepseekV4CacheManager role-to-pool/lifecycle mapping:
+[12/08/2026-14:47:22] [TRT-LLM] [I] [_torch] deepseek_role=SWA, compress_ratio=1, role=deepseek_v4_swa, pool_group_id=1, layer_group_id=0
+[12/08/2026-14:47:22] [TRT-LLM] [I] [_torch] deepseek_role=SWA, compress_ratio=4, role=deepseek_v4_swa, pool_group_id=1, layer_group_id=0
+[12/08/2026-14:47:22] [TRT-LLM] [I] [_torch] deepseek_role=COMPRESS, compress_ratio=4, role=deepseek_v4_compress, pool_group_id=0, layer_group_id=1
+[12/08/2026-14:47:22] [TRT-LLM] [I] [_torch] deepseek_role=INDEXER_COMPRESS, compress_ratio=4, role=deepseek_v4_indexer_compress, pool_group_id=0, layer_group_id=1
+[12/08/2026-14:47:22] [TRT-LLM] [I] [_torch] deepseek_role=COMPRESSOR_KV, compress_ratio=4, role=deepseek_v4_compressor_kv, pool_group_id=2, layer_group_id=2
+[12/08/2026-14:47:22] [TRT-LLM] [I] [_torch] deepseek_role=COMPRESSOR_SCORE, compress_ratio=4, role=deepseek_v4_compressor_score, pool_group_id=2, layer_group_id=2
+[12/08/2026-14:47:22] [TRT-LLM] [I] [_torch] deepseek_role=INDEXER_COMPRESSOR_KV, compress_ratio=4, role=deepseek_v4_indexer_compressor_kv, pool_group_id=2, layer_group_id=2
+[12/08/2026-14:47:22] [TRT-LLM] [I] [_torch] deepseek_role=INDEXER_COMPRESSOR_SCORE, compress_ratio=4, role=deepseek_v4_indexer_compressor_score, pool_group_id=2, layer_group_id=2
+[12/08/2026-14:47:22] [TRT-LLM] [I] [_torch] deepseek_role=SWA, compress_ratio=128, role=deepseek_v4_swa, pool_group_id=1, layer_group_id=0
+[12/08/2026-14:47:22] [TRT-LLM] [I] [_torch] deepseek_role=COMPRESSOR_KV, compress_ratio=128, role=deepseek_v4_compressor_kv, pool_group_id=1, layer_group_id=0
+[12/08/2026-14:47:22] [TRT-LLM] [I] [_torch] deepseek_role=COMPRESSOR_SCORE, compress_ratio=128, role=deepseek_v4_compressor_score, pool_group_id=1, layer_group_id=0
+[12/08/2026-14:47:22] [TRT-LLM] [I] [_torch] deepseek_role=COMPRESS, compress_ratio=128, role=deepseek_v4_compress, pool_group_id=0, layer_group_id=1
+[12/08/2026-14:47:22] [TRT-LLM] [I] [_startup] [startup][pid=241] executor_creation/profiling_kv_cache_allocation: done in 0.222s
+[12/08/2026-14:47:22] [TRT-LLM] [I] [_startup] [startup][pid=241] executor_creation/spec_resource_manager: start
+[12/08/2026-14:47:22] [TRT-LLM] [I] [_startup] [startup][pid=241] executor_creation/spec_resource_manager: done in 0.001s
+[12/08/2026-14:47:22] [TRT-LLM] [I] [_startup] [startup][pid=241] executor_creation/drafter: start
+[12/08/2026-14:47:22] [TRT-LLM] [I] [_startup] [startup][pid=241] executor_creation/drafter: done in 0.000s
+[12/08/2026-14:47:22] [TRT-LLM] [I] [_startup] [startup][pid=241] executor_creation/profiling_executor_creation: start
+[12/08/2026-14:47:23] [TRT-LLM] [I] [_torch] max_seq_len=33792, max_num_requests=64, max_num_tokens=8192, max_batch_size=32
+[12/08/2026-14:47:23] [TRT-LLM] [W] [_torch] KVCacheV2Scheduler only supports MAX_UTILIZATION for now, got GUARANTEED_NO_EVICT, setting to MAX_UTILIZATION
+[12/08/2026-14:47:23] [TRT-LLM] [I] [_torch] KVCacheV2Scheduler: tokens_per_block=128, max_num_tokens=8192, max_batch_size=32, draft_mgr=None, cross_mgr=None, enable_prefix_aware_scheduling=True, prefix_skip_enabled=True, enable_recompute_pause=True, max_gen_init_admissions_per_pass=None
+[12/08/2026-14:47:23] [TRT-LLM] [I] [_torch] cache_transceiver is disabled
+[12/08/2026-14:47:23] [TRT-LLM] [I] [_torch] [PyExecutor] execution_stream initialized: <torch.cuda.Stream device=cuda:0 cuda_stream=0x16fd68e0>; encoder_stream initialized: <torch.cuda.Stream device=cuda:0 cuda_stream=0x17061bb0>.
+[12/08/2026-14:47:23] [TRT-LLM] [I] [_startup] [startup][pid=241] pre_warmup_rank_barrier: start
+[12/08/2026-14:47:23] [TRT-LLM] [I] [_startup] [startup][pid=241] pre_warmup_rank_barrier: done, total=0.000s, unattributed=0.000s | 
+[12/08/2026-14:47:23] [TRT-LLM] [I] [_torch] [warmup][pid=241][rank=0][purpose=memory_profiling][pass=1] sampling_module_prewarm: start
+2026-12-08 14:47:23,528 - INFO - core.py:635 - flashinfer.jit: Building JIT module sampling; this can take several minutes on first use.
+[12/08/2026-14:48:27] [TRT-LLM] [I] [_torch] [warmup][pid=241][rank=0][purpose=memory_profiling][pass=1] sampling_module_prewarm: done in 63.7s
+[12/08/2026-14:48:27] [TRT-LLM] [I] [_torch] [warmup][pid=241][rank=0][purpose=memory_profiling][pass=1] fmha_module_prewarm: start
+[12/08/2026-14:48:27] [TRT-LLM] [I] [_torch] [warmup][pid=241][rank=0][purpose=memory_profiling][pass=1] fmha_module_prewarm: done in 0.0s
+[12/08/2026-14:48:27] [TRT-LLM] [I] [_torch] [warmup][pid=241][rank=0][purpose=memory_profiling][pass=1] cute_dsl_indexer_q: start
+[12/08/2026-14:48:27] [TRT-LLM] [W] [_torch] [AutoTuner] trtllm::cute_dsl_fp8_indexer_q_gemm_rope_fp4_blackwell using the fallback tactic, due to cache miss on input shapes=(torch.Size([4, 1024]), torch.Size([8192, 1024]), torch.Size([262144]), torch.Size([4]), torch.Size([1048576, 64]), torch.Size([1]))
+[12/08/2026-14:48:30] [TRT-LLM] [I] [_torch] indexer-Q CuTe DSL prewarm complete (3/3 token counts)
+[12/08/2026-14:48:30] [TRT-LLM] [I] [_torch] [warmup][pid=241][rank=0][purpose=memory_profiling][pass=1] cute_dsl_indexer_q: done in 2.8s
+[12/08/2026-14:48:30] [TRT-LLM] [I] [_torch] [warmup][pid=241][rank=0][purpose=memory_profiling][pass=1] throwaway_topk: start
+[12/08/2026-14:48:30] [TRT-LLM] [I] [_torch] [warmup][pid=241][rank=0][purpose=memory_profiling][pass=1] throwaway_topk: done in 0.0s
+[12/08/2026-14:48:30] [TRT-LLM] [I] [_torch] [warmup][pid=241][rank=0][purpose=memory_profiling][pass=1] model_decode_kernels: start
+[12/08/2026-14:48:30] [TRT-LLM] [I] [_torch] [warmup][pid=241][rank=0][purpose=memory_profiling][pass=1] model_decode_kernels: done in 0.0s
+[12/08/2026-14:48:30] [TRT-LLM] [I] [_torch] [warmup][pid=241][rank=0][purpose=memory_profiling][pass=1] prims_ts_sparse_mla: start
+[12/08/2026-14:48:30] [TRT-LLM] [I] [_torch] [warmup][pid=241][rank=0][purpose=memory_profiling][pass=1] prims_ts_sparse_mla: done in 0.0s
+[12/08/2026-14:48:30] [TRT-LLM] [I] [_torch] [warmup][pid=241][rank=0][purpose=memory_profiling][pass=1] attention_jit: start
+[12/08/2026-14:48:30] [TRT-LLM] [I] [_torch] Running TRTLLM-Gen FMHA JIT warmup
+[12/08/2026-14:48:30] [TRT-LLM] [I] [_torch] [warmup][pid=241][rank=0][purpose=memory_profiling][pass=1] attention shape num_tokens=1, num_gen_requests=1: start
+[12/08/2026-14:48:37] [TRT-LLM] [I] [_torch] Fused DSA decode-metadata kernel armed (num_seqs=1, num_tokens=1).
+[12/08/2026-14:48:37] [TRT-LLM] [W] [_torch] [AutoTuner] trtllm::mhc_pre_mapping using the fallback tactic, due to cache miss on input shapes=(torch.Size([1, 16384]), torch.Size([24, 16384]), torch.Size([1, 4, 4096]), torch.Size([3]), torch.Size([24]))
+[12/08/2026-14:48:38] [TRT-LLM] [W] [_torch] [AutoTuner] trtllm::fp8_quant_1x128_tactic using the fallback tactic, due to cache miss on input shapes=(torch.Size([1, 1024]),)
+[12/08/2026-14:48:38] [TRT-LLM] [W] [_torch] [AutoTuner] trtllm::fp8_swap_ab_gemm using the fallback tactic, due to cache miss on input shapes=(torch.Size([1, 1024]), torch.Size([32768, 1024]), torch.Size([32768, 2]))
+[12/08/2026-14:48:41] [TRT-LLM] [I] [_torch] FMHA layer 0: FallbackFmha serves causal requests (context_batch<=0, generation_batch<=1, generation_seq_len_q<=1, output_dtype=torch.bfloat16).
+[12/08/2026-14:48:50] [TRT-LLM] [W] [_torch] [AutoTuner] trtllm::cute_dsl_fp8_bmm_blackwell::gemm using the fallback tactic, due to cache miss on input shapes=(torch.Size([8, 1, 4096]), torch.Size([8, 1024, 4096]), torch.Size([8, 32, 4]), torch.Size([8, 8, 32]), torch.Size([8, 1, 1024]))
+[12/08/2026-14:48:52] [TRT-LLM] [W] [_torch] [AutoTuner] trtllm::mhc_fused_hc using the fallback tactic, due to cache miss on input shapes=(torch.Size([1, 4096]), torch.Size([1, 4, 4096]), torch.Size([1, 4]), torch.Size([1, 4, 4]), torch.Size([24, 16384]), torch.Size([3]), torch.Size([24]))
+[12/08/2026-14:48:52] [TRT-LLM] [W] [_torch] [AutoTuner] trtllm::router_gemm_autotuned::gemm using the fallback tactic, due to cache miss on input shapes=(torch.Size([1, 4096]), torch.Size([256, 4096]))
+[12/08/2026-14:48:52] [TRT-LLM] [W] [_torch] [AutoTuner] trtllm::fp4_block_scale_moe_runner using the fallback tactic, due to cache miss on input shapes=(torch.Size([0]), torch.Size([0]), torch.Size([1, 2048]), torch.Size([256]), torch.Size([256, 4096, 2048]), torch.Size([256, 4096, 256]), torch.Size([0]), torch.Size([0]), torch.Size([0]), torch.Size([256]), torch.Size([256, 4096, 1024]), torch.Size([256, 4096, 128]), torch.Size([0]), torch.Size([256]), torch.Size([256]), torch.Size([256]), torch.Size([1, 6]), torch.Size([1, 6]))
+[12/08/2026-14:48:52] [TRT-LLM] [W] [_torch] [AutoTuner] trtllm::fp8_prequantized_swap_ab_gemm using the fallback tactic, due to cache miss on input shapes=(torch.Size([1, 2048]), torch.Size([1, 4]), torch.Size([4096, 2048]), torch.Size([4096, 4]))
+[12/08/2026-14:48:54] [TRT-LLM] [I] [_torch] FMHA layer 1: FallbackFmha serves causal requests (context_batch<=0, generation_batch<=1, generation_seq_len_q<=1, output_dtype=torch.bfloat16).
+[12/08/2026-14:48:55] [TRT-LLM] [I] [_torch] cute_dsl_fp4_paged_mqa_logits inputs: q dtype=torch.uint8 shape=(1, 1, 64, 64) stride=(4096, 4096, 64, 1); sf_q dtype=torch.int32 shape=(1, 1, 64) stride=(64, 64, 1); kv_fused dtype=torch.uint8 shape=(10668, 32, 1, 68) stride=(2176, 68, 68, 1); weights dtype=torch.float32 shape=(1, 64) stride=(64, 1); context_lens dtype=torch.int32 shape=(1,); block_table dtype=torch.int32 shape=(1, 268) stride=(268, 1); schedule_meta dtype=torch.int32 shape=(149, 2); max_context_len=8448 num_epi_subtiles=1 epi_dtype=torch.float32 output_dtype=torch.float32
+[12/08/2026-14:48:56] [TRT-LLM] [I] [_torch] FMHA layer 2: FallbackFmha serves causal requests (context_batch<=0, generation_batch<=1, generation_seq_len_q<=1, output_dtype=torch.bfloat16).
+[12/08/2026-14:48:57] [TRT-LLM] [I] [_torch] FMHA layer 3: FallbackFmha serves causal requests (context_batch<=0, generation_batch<=1, generation_seq_len_q<=1, output_dtype=torch.bfloat16).
+[12/08/2026-14:48:58] [TRT-LLM] [I] [_torch] FMHA layer 4: FallbackFmha serves causal requests (context_batch<=0, generation_batch<=1, generation_seq_len_q<=1, output_dtype=torch.bfloat16).
+[12/08/2026-14:48:58] [TRT-LLM] [I] [_torch] FMHA layer 5: FallbackFmha serves causal requests (context_batch<=0, generation_batch<=1, generation_seq_len_q<=1, output_dtype=torch.bfloat16).
+[12/08/2026-14:48:58] [TRT-LLM] [I] [_torch] FMHA layer 6: FallbackFmha serves causal requests (context_batch<=0, generation_batch<=1, generation_seq_len_q<=1, output_dtype=torch.bfloat16).
+[12/08/2026-14:48:58] [TRT-LLM] [I] [_torch] FMHA layer 7: FallbackFmha serves causal requests (context_batch<=0, generation_batch<=1, generation_seq_len_q<=1, output_dtype=torch.bfloat16).
+[12/08/2026-14:48:58] [TRT-LLM] [I] [_torch] FMHA layer 8: FallbackFmha serves causal requests (context_batch<=0, generation_batch<=1, generation_seq_len_q<=1, output_dtype=torch.bfloat16).
+[12/08/2026-14:48:58] [TRT-LLM] [I] [_torch] FMHA layer 9: FallbackFmha serves causal requests (context_batch<=0, generation_batch<=1, generation_seq_len_q<=1, output_dtype=torch.bfloat16).
+[12/08/2026-14:48:58] [TRT-LLM] [I] [_torch] FMHA layer 10: FallbackFmha serves causal requests (context_batch<=0, generation_batch<=1, generation_seq_len_q<=1, output_dtype=torch.bfloat16).
+[12/08/2026-14:48:58] [TRT-LLM] [I] [_torch] FMHA layer 11: FallbackFmha serves causal requests (context_batch<=0, generation_batch<=1, generation_seq_len_q<=1, output_dtype=torch.bfloat16).
+[12/08/2026-14:48:58] [TRT-LLM] [I] [_torch] FMHA layer 12: FallbackFmha serves causal requests (context_batch<=0, generation_batch<=1, generation_seq_len_q<=1, output_dtype=torch.bfloat16).
+[12/08/2026-14:48:58] [TRT-LLM] [I] [_torch] FMHA layer 13: FallbackFmha serves causal requests (context_batch<=0, generation_batch<=1, generation_seq_len_q<=1, output_dtype=torch.bfloat16).
+[12/08/2026-14:48:58] [TRT-LLM] [I] [_torch] FMHA layer 14: FallbackFmha serves causal requests (context_batch<=0, generation_batch<=1, generation_seq_len_q<=1, output_dtype=torch.bfloat16).
+[12/08/2026-14:48:58] [TRT-LLM] [I] [_torch] FMHA layer 15: FallbackFmha serves causal requests (context_batch<=0, generation_batch<=1, generation_seq_len_q<=1, output_dtype=torch.bfloat16).
+[12/08/2026-14:48:58] [TRT-LLM] [I] [_torch] FMHA layer 16: FallbackFmha serves causal requests (context_batch<=0, generation_batch<=1, generation_seq_len_q<=1, output_dtype=torch.bfloat16).
+[12/08/2026-14:48:58] [TRT-LLM] [I] [_torch] FMHA layer 17: FallbackFmha serves causal requests (context_batch<=0, generation_batch<=1, generation_seq_len_q<=1, output_dtype=torch.bfloat16).
+[12/08/2026-14:48:58] [TRT-LLM] [I] [_torch] FMHA layer 18: FallbackFmha serves causal requests (context_batch<=0, generation_batch<=1, generation_seq_len_q<=1, output_dtype=torch.bfloat16).
+[12/08/2026-14:48:58] [TRT-LLM] [I] [_torch] FMHA layer 19: FallbackFmha serves causal requests (context_batch<=0, generation_batch<=1, generation_seq_len_q<=1, output_dtype=torch.bfloat16).
+[12/08/2026-14:48:58] [TRT-LLM] [I] [_torch] FMHA layer 20: FallbackFmha serves causal requests (context_batch<=0, generation_batch<=1, generation_seq_len_q<=1, output_dtype=torch.bfloat16).
+[12/08/2026-14:48:58] [TRT-LLM] [I] [_torch] FMHA layer 21: FallbackFmha serves causal requests (context_batch<=0, generation_batch<=1, generation_seq_len_q<=1, output_dtype=torch.bfloat16).
+[12/08/2026-14:48:58] [TRT-LLM] [I] [_torch] FMHA layer 22: FallbackFmha serves causal requests (context_batch<=0, generation_batch<=1, generation_seq_len_q<=1, output_dtype=torch.bfloat16).
+[12/08/2026-14:48:58] [TRT-LLM] [I] [_torch] FMHA layer 23: FallbackFmha serves causal requests (context_batch<=0, generation_batch<=1, generation_seq_len_q<=1, output_dtype=torch.bfloat16).
+[12/08/2026-14:48:58] [TRT-LLM] [I] [_torch] FMHA layer 24: FallbackFmha serves causal requests (context_batch<=0, generation_batch<=1, generation_seq_len_q<=1, output_dtype=torch.bfloat16).
+[12/08/2026-14:48:58] [TRT-LLM] [I] [_torch] FMHA layer 25: FallbackFmha serves causal requests (context_batch<=0, generation_batch<=1, generation_seq_len_q<=1, output_dtype=torch.bfloat16).
+[12/08/2026-14:48:58] [TRT-LLM] [I] [_torch] FMHA layer 26: FallbackFmha serves causal requests (context_batch<=0, generation_batch<=1, generation_seq_len_q<=1, output_dtype=torch.bfloat16).
+[12/08/2026-14:48:58] [TRT-LLM] [I] [_torch] FMHA layer 27: FallbackFmha serves causal requests (context_batch<=0, generation_batch<=1, generation_seq_len_q<=1, output_dtype=torch.bfloat16).
+[12/08/2026-14:48:58] [TRT-LLM] [I] [_torch] FMHA layer 28: FallbackFmha serves causal requests (context_batch<=0, generation_batch<=1, generation_seq_len_q<=1, output_dtype=torch.bfloat16).
+[12/08/2026-14:48:58] [TRT-LLM] [I] [_torch] FMHA layer 29: FallbackFmha serves causal requests (context_batch<=0, generation_batch<=1, generation_seq_len_q<=1, output_dtype=torch.bfloat16).
+[12/08/2026-14:48:58] [TRT-LLM] [I] [_torch] FMHA layer 30: FallbackFmha serves causal requests (context_batch<=0, generation_batch<=1, generation_seq_len_q<=1, output_dtype=torch.bfloat16).
+[12/08/2026-14:48:58] [TRT-LLM] [I] [_torch] FMHA layer 31: FallbackFmha serves causal requests (context_batch<=0, generation_batch<=1, generation_seq_len_q<=1, output_dtype=torch.bfloat16).
+[12/08/2026-14:48:58] [TRT-LLM] [I] [_torch] FMHA layer 32: FallbackFmha serves causal requests (context_batch<=0, generation_batch<=1, generation_seq_len_q<=1, output_dtype=torch.bfloat16).
+[12/08/2026-14:48:58] [TRT-LLM] [I] [_torch] FMHA layer 33: FallbackFmha serves causal requests (context_batch<=0, generation_batch<=1, generation_seq_len_q<=1, output_dtype=torch.bfloat16).
+[12/08/2026-14:48:58] [TRT-LLM] [I] [_torch] FMHA layer 34: FallbackFmha serves causal requests (context_batch<=0, generation_batch<=1, generation_seq_len_q<=1, output_dtype=torch.bfloat16).
+[12/08/2026-14:48:58] [TRT-LLM] [I] [_torch] FMHA layer 35: FallbackFmha serves causal requests (context_batch<=0, generation_batch<=1, generation_seq_len_q<=1, output_dtype=torch.bfloat16).
+[12/08/2026-14:48:58] [TRT-LLM] [I] [_torch] FMHA layer 36: FallbackFmha serves causal requests (context_batch<=0, generation_batch<=1, generation_seq_len_q<=1, output_dtype=torch.bfloat16).
+[12/08/2026-14:48:58] [TRT-LLM] [I] [_torch] FMHA layer 37: FallbackFmha serves causal requests (context_batch<=0, generation_batch<=1, generation_seq_len_q<=1, output_dtype=torch.bfloat16).
+[12/08/2026-14:48:58] [TRT-LLM] [I] [_torch] FMHA layer 38: FallbackFmha serves causal requests (context_batch<=0, generation_batch<=1, generation_seq_len_q<=1, output_dtype=torch.bfloat16).
+[12/08/2026-14:48:58] [TRT-LLM] [I] [_torch] FMHA layer 39: FallbackFmha serves causal requests (context_batch<=0, generation_batch<=1, generation_seq_len_q<=1, output_dtype=torch.bfloat16).
+[12/08/2026-14:48:58] [TRT-LLM] [I] [_torch] FMHA layer 40: FallbackFmha serves causal requests (context_batch<=0, generation_batch<=1, generation_seq_len_q<=1, output_dtype=torch.bfloat16).
+[12/08/2026-14:48:58] [TRT-LLM] [I] [_torch] FMHA layer 41: FallbackFmha serves causal requests (context_batch<=0, generation_batch<=1, generation_seq_len_q<=1, output_dtype=torch.bfloat16).
+[12/08/2026-14:48:58] [TRT-LLM] [I] [_torch] FMHA layer 42: FallbackFmha serves causal requests (context_batch<=0, generation_batch<=1, generation_seq_len_q<=1, output_dtype=torch.bfloat16).
+[12/08/2026-14:48:59] [TRT-LLM] [I] [_torch] [warmup][pid=241][rank=0][purpose=memory_profiling][pass=1] attention shape num_tokens=1, num_gen_requests=1: done in 29.0s
+[12/08/2026-14:48:59] [TRT-LLM] [I] [_torch] [warmup][pid=241][rank=0][purpose=memory_profiling][pass=1] attention shape num_tokens=1, num_gen_requests=0: start
+[12/08/2026-14:48:59] [TRT-LLM] [I] [_torch] [warmup][pid=241][rank=0][purpose=memory_profiling][pass=1] attention shape num_tokens=1, num_gen_requests=0: done in 0.8s
+[12/08/2026-14:48:59] [TRT-LLM] [I] [_torch] [warmup][pid=241][rank=0][purpose=memory_profiling][pass=1] attention shape num_tokens=2, num_gen_requests=1: start
+[12/08/2026-14:49:04] [TRT-LLM] [I] [_torch] [warmup][pid=241][rank=0][purpose=memory_profiling][pass=1] attention shape num_tokens=2, num_gen_requests=1: done in 5.0s
+[12/08/2026-14:49:04] [TRT-LLM] [I] [_torch] [warmup][pid=241][rank=0][purpose=memory_profiling][pass=1] attention_jit: done in 34.8s
+[12/08/2026-14:49:04] [TRT-LLM] [I] [_torch] [warmup][pid=241][rank=0][purpose=memory_profiling][pass=1] general: start
+[12/08/2026-14:49:04] [TRT-LLM] [I] [_torch] Run warmup with 1 tokens, include 0 generation tokens
+[12/08/2026-14:49:05] [TRT-LLM] [I] [_torch] [warmup][pid=241][rank=0][purpose=memory_profiling][pass=1] general shape num_tokens=1, num_gen_tokens=0: done in 0.2s
+[12/08/2026-14:49:05] [TRT-LLM] [I] [_torch] Run warmup with 1 tokens, include 1 generation tokens
+[12/08/2026-14:49:05] [TRT-LLM] [I] [_torch] [warmup][pid=241][rank=0][purpose=memory_profiling][pass=1] general shape num_tokens=1, num_gen_tokens=1: done in 0.2s
+[12/08/2026-14:49:05] [TRT-LLM] [I] [_torch] Run warmup with 8192 tokens, include 0 generation tokens
+[12/08/2026-14:49:20] [TRT-LLM] [I] [_torch] [warmup][pid=241][rank=0][purpose=memory_profiling][pass=1] general shape num_tokens=8192, num_gen_tokens=0: done in 15.1s
+[12/08/2026-14:49:20] [TRT-LLM] [I] [_torch] Run warmup with 32 tokens, include 32 generation tokens
+[12/08/2026-14:49:22] [TRT-LLM] [I] [_torch] [warmup][pid=241][rank=0][purpose=memory_profiling][pass=1] general shape num_tokens=32, num_gen_tokens=32: done in 2.3s
+[12/08/2026-14:49:22] [TRT-LLM] [I] [_torch] Run warmup with 2 tokens, include 0 generation tokens
+[12/08/2026-14:49:22] [TRT-LLM] [I] [_torch] [warmup][pid=241][rank=0][purpose=memory_profiling][pass=1] general shape num_tokens=2, num_gen_tokens=0: done in 0.2s
+[12/08/2026-14:49:23] [TRT-LLM] [I] [_torch] [warmup][pid=241][rank=0][purpose=memory_profiling][pass=1] general: done in 18.7s
+[12/08/2026-14:49:23] [TRT-LLM] [I] [_torch] [warmup][pid=241][rank=0][purpose=memory_profiling][pass=1] autotuner: start
+[12/08/2026-14:49:23] [TRT-LLM] [I] [_torch] Running autotuner warmup (TRT-LLM=True, native MXFP8=False, FlashInfer MXFP8=False)...
+[12/08/2026-14:49:23] [TRT-LLM] [I] [_torch] [Autotuner] Autotuning process starts ...
+[12/08/2026-14:49:23] [TRT-LLM] [I] [_torch] [warmup][pid=241][rank=0][purpose=memory_profiling][pass=1] autotuner shape num_tokens=8192, num_gen_requests=0: start
+[12/08/2026-14:50:09] [TRT-LLM] [I] [_torch] [Autotuner] trtllm::fp8_swap_ab_gemm: ran 520 profiles on 24 threads to drive their JIT in 27.2s
+[12/08/2026-14:50:26] [TRT-LLM] [I] [_torch] [Autotuner] trtllm::fp8_swap_ab_gemm: ran 520 profiles on 24 threads to drive their JIT in 15.9s

@@ -1,0 +1,70 @@
+Metric,avg,min,max,sum,p1,p5,p10,p25,p50,p75,p90,p95,p99,std
+Active Decode Throughput (tokens/sec),0.00,0.00,0.00,,,,,,0.00,,0.00,0.00,0.00,0.00
+Active Decode Throughput Per User (tokens/sec/user),0.00,0.00,0.00,,,,,,0.00,,0.00,0.00,0.00,0.00
+Active Prefill Throughput (tokens/sec),73566.60,70765.62,76598.45,,,,,,70765.62,,76598.45,76598.45,76598.45,2914.13
+Active Prefill Throughput Per User (tokens/sec/user),73566.60,70765.62,76598.45,,,,,,70765.62,,76598.45,76598.45,76598.45,2914.13
+Active Total Throughput (tokens/sec),73566.60,70765.62,76598.45,,,,,,70765.62,,76598.45,76598.45,76598.45,2914.13
+Credit-to-Start Latency (ms),2.37,1.79,2.95,4.74,1.80,1.84,1.90,2.08,2.37,2.66,2.84,2.89,2.94,0.58
+Decode Duration (ms),0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00
+E2E Output Token Throughput (tokens/sec/user),4.50,4.32,4.68,8.99,4.32,4.34,4.35,4.41,4.50,4.59,4.64,4.66,4.67,0.18
+Effective Concurrency,0.98,0.00,1.00,,,,,,1.00,,1.00,1.00,1.00,0.14
+Effective Decode Concurrency,0.00,0.00,0.00,,,,,,0.00,,0.00,0.00,0.00,0.00
+Effective Decode Throughput (tokens/sec),0.00,0.00,0.00,,,,,,0.00,,0.00,0.00,0.00,0.00
+Effective Decode Throughput Per User (tokens/sec/user),0.00,0.00,0.00,,,,,,0.00,,0.00,0.00,0.00,0.00
+Effective Latency (CO-aware) (ms),225.08,216.85,233.31,450.16,217.01,217.67,218.49,220.96,225.08,229.19,231.66,232.49,233.15,8.23
+Effective Prefill Concurrency,0.98,0.00,1.00,,,,,,1.00,,1.00,1.00,1.00,0.14
+Effective Prefill Throughput (tokens/sec),72138.61,0.00,76598.45,,,,,,70765.62,,76598.45,76598.45,76598.45,10551.82
+Effective Prefill Throughput Per User (tokens/sec/user),72138.61,0.00,76598.45,,,,,,70765.62,,76598.45,76598.45,76598.45,10551.82
+Effective Total Throughput (tokens/sec),72138.61,0.00,76598.45,,,,,,70765.62,,76598.45,76598.45,76598.45,10551.82
+Full Decode Duration (ms),0.06,0.05,0.08,0.13,0.05,0.05,0.05,0.06,0.06,0.07,0.08,0.08,0.08,0.01
+HTTP Blocked (ms),0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00
+HTTP Chunks Received,1.00,1.00,1.00,2.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00,0.00
+HTTP Chunks Sent,1.00,1.00,1.00,2.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00,0.00
+HTTP Connecting (ms),1.48,0.00,2.96,2.96,0.03,0.15,0.30,0.74,1.48,2.22,2.67,2.82,2.93,1.48
+HTTP Connection Overhead (ms),1.48,0.00,2.96,2.96,0.03,0.15,0.30,0.74,1.48,2.22,2.67,2.82,2.93,1.48
+HTTP Connection Reused (ratio),0.50,0.00,1.00,1.00,0.01,0.05,0.10,0.25,0.50,0.75,0.90,0.95,0.99,0.50
+HTTP Data Received (KB),0.91,0.91,0.91,1.82,0.91,0.91,0.91,0.91,0.91,0.91,0.91,0.91,0.91,0.00
+HTTP Data Sent (KB),68.19,66.31,70.06,136.37,66.35,66.50,66.69,67.25,68.19,69.12,69.68,69.87,70.02,1.87
+HTTP DNS Lookup (ms),0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00
+HTTP Duration (excl. conn) (ms),222.56,213.81,231.32,445.13,213.99,214.69,215.56,218.19,222.56,226.94,229.57,230.44,231.14,8.75
+HTTP Receiving (ms),0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00
+HTTP Sending (ms),1.92,0.24,3.60,3.84,0.27,0.41,0.58,1.08,1.92,2.76,3.26,3.43,3.57,1.68
+HTTP Total Time (ms),224.05,213.81,234.28,448.09,214.02,214.84,215.86,218.93,224.05,229.16,232.23,233.26,234.08,10.23
+HTTP Waiting (TTFB) (ms),220.65,213.57,227.72,441.29,213.72,214.28,214.99,217.11,220.65,224.18,226.30,227.01,227.57,7.07
+Input Sequence Length (tokens),16384.00,16384.00,16384.00,32768.00,16384.00,16384.00,16384.00,16384.00,16384.00,16384.00,16384.00,16384.00,16384.00,0.00
+OSL Mismatch Diff % (%),0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00
+Output Sequence Length (tokens),1.00,1.00,1.00,2.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00,0.00
+Output Token Count (tokens),1.00,1.00,1.00,2.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00,0.00
+Prefill Throughput Per User (tokens/sec/user),73682.03,70765.63,76598.43,147364.07,70823.96,71057.27,71348.91,72223.83,73682.03,75140.23,76015.15,76306.79,76540.10,2916.40
+Request Latency (ms),222.71,213.89,231.52,445.42,214.07,214.78,215.66,218.30,222.71,227.12,229.76,230.64,231.35,8.82
+Time to First Output Token (ms),222.71,213.89,231.52,445.42,214.07,214.78,215.66,218.30,222.71,227.12,229.76,230.64,231.35,8.82
+Time to First Token (ms),222.71,213.89,231.52,445.42,214.07,214.78,215.66,218.30,222.71,227.12,229.76,230.64,231.35,8.82
+Tokens In Flight (tokens),16065.97,0.00,16384.00,,,,,,16384.00,,16384.00,16384.00,16384.00,2260.41
+Usage Completion Tokens (tokens),1.00,1.00,1.00,2.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00,0.00
+Usage Completion Diff % (%),0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00
+Usage Prompt Cache Read Tokens (tokens),8194.00,8194.00,8194.00,16388.00,8194.00,8194.00,8194.00,8194.00,8194.00,8194.00,8194.00,8194.00,8194.00,0.00
+Usage Prompt Tokens (tokens),16388.00,16388.00,16388.00,32776.00,16388.00,16388.00,16388.00,16388.00,16388.00,16388.00,16388.00,16388.00,16388.00,0.00
+Usage Prompt Diff % (%),0.02,0.02,0.02,0.05,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.00
+Usage Total Tokens (tokens),16389.00,16389.00,16389.00,32778.00,16389.00,16389.00,16389.00,16389.00,16389.00,16389.00,16389.00,16389.00,16389.00,0.00
+
+Metric,Value
+Benchmark Duration (sec),0.45
+Completed Requests (Success + Error),2.00
+E2E Normalized Interactivity p75 (tokens/sec/user),4.40
+E2E Normalized Interactivity p90 (tokens/sec/user),4.35
+Input Token Throughput (tokens/sec),72138.60
+OSL Mismatch Count,0.00
+Output Token Throughput (tokens/sec),4.40
+Overall Usage Prompt Cache Read % (%),50.00
+Request Count,2.00
+Request Error Rate (%),0.00
+Request Throughput (requests/sec),4.40
+Total Input Sequence Length (tokens),32768.00
+Total Output Sequence Length (tokens),2.00
+Total Output Tokens (tokens),2.00
+Total Token Throughput (tokens/sec),72143.00
+Total Usage Completion Tokens (tokens),2.00
+Total Usage Prompt Cache Read Tokens (tokens),16388.00
+Total Usage Prompt Tokens (tokens),32776.00
+Total Usage Total Tokens (tokens),32778.00
+Usage Discrepancy Count,0.00

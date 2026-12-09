@@ -1,0 +1,8 @@
+==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.
+==PROF== Connected to process 166 (/usr/bin/python3.12)
+Checksum: 48.25
+==PROF== Disconnected from process 166
+"ID","Process ID","Process Name","Host Name","Kernel Name","Context","Stream","Block Size","Grid Size","Device","CC","Section Name","Metric Name","Metric Unit","Metric Value"
+"0","166","python3.12","127.0.0.1","nvjet_sm103_tst_128x256_64x6_2x2f_2cta_h_bz_NNT","1","7","(256, 1, 1)","(512, 1, 1)","0","10.3","Command line profiler metrics","dram__throughput.avg.pct_of_peak_sustained_elapsed","%","14.14"
+"0","166","python3.12","127.0.0.1","nvjet_sm103_tst_128x256_64x6_2x2f_2cta_h_bz_NNT","1","7","(256, 1, 1)","(512, 1, 1)","0","10.3","Command line profiler metrics","sm__throughput.avg.pct_of_peak_sustained_elapsed","%","77.08"
+

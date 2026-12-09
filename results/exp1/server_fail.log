@@ -1,0 +1,65 @@
+Skipping import of cpp extensions due to incompatible torch version 2.14.0a0+b2c75dd062.nv26.09 for torchao version 0.15.0             Please see https://github.com/pytorch/ao/issues/2919 for more info
+[TensorRT-LLM] TensorRT LLM version: 1.4.0rc6.dev202612020016
+/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_protocol.py:307: UserWarning: Field name "schema" in "ResponseFormat" shadows an attribute in parent "OpenAIBaseModel"
+  class ResponseFormat(OpenAIBaseModel):
+[12/08/2026-14:26:54] [TRT-LLM] [W] [commands] num_serve_frontends > 1: stateful Responses API storage (store/previous_response_id) is disabled; the per-frontend in-memory store cannot be shared across frontends. Pass --num_serve_frontends 1 to keep it.
+[12/08/2026-14:26:54] [TRT-LLM] [I] [llmapi] Using LLM with PyTorch backend
+[12/08/2026-14:26:54] [TRT-LLM] [E] [llmapi] Failed to parse the arguments for the LLM constructor: 1 validation error for TorchLlmArgs
+sparse_attention_config
+  Input tag 'deepseek_hybrid_sparse' found using 'algorithm' does not match any of the expected tags: 'qsa', 'rocket', 'dsa', 'deepseek_v4', 'csa2', 'skip_softmax', 'minimax_m3' [type=union_tag_invalid, input_value={'algorithm': 'deepseek_h...lf_sampling_topk': True}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/union_tag_invalid
+[12/08/2026-14:26:54] [TRT-LLM] [E] [_startup] LLM initialization failed [config_input]: ValidationError: 1 validation error for TorchLlmArgs sparse_attention_config Input tag 'deepseek_hybrid_sparse' found using 'algorithm' does not match any of the expected tags: 'qsa', 'rocket', 'dsa', 'deepseek_v4', 'csa2', 'skip_softmax', 'minimax_m3' [type=union_tag_invalid, input_value={'algorithm': 'deepseek_... Hint: Check the LLM arguments and the config file against the documentation.
+Traceback (most recent call last):
+  File "/usr/local/bin/trtllm-serve", line 6, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/click/core.py", line 1631, in __call__
+    return self.main(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/commands/_telemetry.py", line 326, in main
+    return run_with_terminal_reporting(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/commands/_telemetry.py", line 184, in run_with_terminal_reporting
+    result = operation()
+             ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/commands/_telemetry.py", line 327, in <lambda>
+    lambda: super(TelemetryGroup, self).main(*args, **kwargs),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/click/core.py", line 1552, in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/commands/_telemetry.py", line 289, in invoke
+    return super().invoke(ctx)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/click/core.py", line 2032, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/click/core.py", line 1415, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/click/core.py", line 910, in invoke
+    return callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/commands/serve.py", line 2067, in serve
+    _serve_llm()
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/commands/serve.py", line 2018, in _serve_llm
+    launch_server(
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/commands/serve.py", line 793, in launch_server
+    llm = PyTorchLLM(**llm_args)
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 2347, in __init__
+    super().__init__(model, tokenizer, tokenizer_mode, skip_tokenizer_init,
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1964, in __init__
+    super().__init__(model,
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 461, in __init__
+    raise e
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 443, in __init__
+    self.args = llm_args_cls(model=model,
+                ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/pydantic/main.py", line 263, in __init__
+    validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pydantic_core._pydantic_core.ValidationError: 1 validation error for TorchLlmArgs
+sparse_attention_config
+  Input tag 'deepseek_hybrid_sparse' found using 'algorithm' does not match any of the expected tags: 'qsa', 'rocket', 'dsa', 'deepseek_v4', 'csa2', 'skip_softmax', 'minimax_m3' [type=union_tag_invalid, input_value={'algorithm': 'deepseek_h...lf_sampling_topk': True}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/union_tag_invalid

@@ -1,0 +1,2244 @@
+✓ Initialized. View run at https://modal.com/apps/softmaxxer101/main/ap-RAT4sZw2hsmtD55rdkeTs3
+✓ Created objects.
+├── ✓ Uploaded /home/alis/project/B300-DeepSeek-V4-Optimization/scripts/06_verify_exp2_hooks.py
+├── ✓ Uploaded /home/alis/project/B300-DeepSeek-V4-Optimization/scripts/modal_common.py
+├── ✓ Created Function inspect_trtllm_profiler_hooks.
+└── ✓ Created Function test_ncu_clock_none.
+
+=============
+== PyTorch ==
+=============
+
+NVIDIA Release 26.09 (build 453215200)
+PyTorch Version 2.14.0a0+b2c75dd
+Container image Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+Copyright (c) 2014-2024 Facebook Inc.
+Copyright (c) 2011-2014 Idiap Research Institute (Ronan Collobert)
+Copyright (c) 2012-2014 Deepmind Technologies    (Koray Kavukcuoglu)
+Copyright (c) 2011-2012 NEC Laboratories America (Koray Kavukcuoglu)
+Copyright (c) 2011-2013 NYU                      (Clement Farabet)
+Copyright (c) 2006-2010 NEC Laboratories America (Ronan Collobert, Leon Bottou, Iain Melvin, Jason Weston)
+Copyright (c) 2006      Idiap Research Institute (Samy Bengio)
+Copyright (c) 2001-2004 Idiap Research Institute (Ronan Collobert, Samy Bengio, Johnny Mariethoz)
+Copyright (c) 2015      Google Inc.
+Copyright (c) 2015      Yangqing Jia
+Copyright (c) 2013-2016 The Caffe contributors
+All rights reserved.
+
+Various files include modifications (c) NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
+
+GOVERNING TERMS: The software and materials are governed by the NVIDIA Software License Agreement
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/)
+and the Product-Specific Terms for NVIDIA AI Products
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/product-specific-terms-for-ai-products/).
+
+WARNING: The NVIDIA Driver was not detected.  GPU functionality will not be available.
+   Use the NVIDIA Container Toolkit to start this container with GPU support; see
+   https://docs.nvidia.com/datacenter/cloud-native/ .
+
+=== 1. /start_profile HANDLER IN TRT-LLM ===
+--- _torch/pyexecutor/profiling.py:18 ---
+  16: 
+  17: The ``ProfileController`` owns the profile-state machine that backs the
+  18: ``trtllm-serve`` ``/start_profile`` / ``/stop_profile`` HTTP endpoints
+  19: (and the equivalent programmatic ``LLM.start_profile`` /
+  20: ``LLM.stop_profile`` calls) as well as the ``TLLM_PROFILE_START_STOP`` /
+  21: ``TLLM_TORCH_PROFILE_TRACE`` environment variables:
+  22: 
+  23: * ``start_profile`` / ``stop_profile`` — caller-thread entry points
+  24:   that schedule a profile window via the executor's request queue.
+  25:   These run on the FastAPI thread-pool worker (or a user thread for
+  26:   the in-process / RPC paths).
+  27: * ``apply_start_config`` / ``apply_stop_config`` — replay the
+  28:   broadcasted config on every rank so all ranks fire the same start
+  29:   and stop iterations.
+  30: * ``iterations`` — context manager inside which the executor loop
+  31:   calls ``end_iteration`` / ``begin_iteration`` once per iteration to
+  32:   drive the ``torch.profiler`` / ``cudaProfilerStart`` / ``Stop``
+  33:   calls. Runs on the executor thread because torch.profiler / Kineto
+  34:   require the start and stop calls to happen on the same thread.
+  35: * ``cleanup`` — best-effort tear-down on executor shutdown.
+--- _torch/pyexecutor/profiling.py:19 ---
+  17: The ``ProfileController`` owns the profile-state machine that backs the
+  18: ``trtllm-serve`` ``/start_profile`` / ``/stop_profile`` HTTP endpoints
+  19: (and the equivalent programmatic ``LLM.start_profile`` /
+  20: ``LLM.stop_profile`` calls) as well as the ``TLLM_PROFILE_START_STOP`` /
+  21: ``TLLM_TORCH_PROFILE_TRACE`` environment variables:
+  22: 
+  23: * ``start_profile`` / ``stop_profile`` — caller-thread entry points
+  24:   that schedule a profile window via the executor's request queue.
+  25:   These run on the FastAPI thread-pool worker (or a user thread for
+  26:   the in-process / RPC paths).
+  27: * ``apply_start_config`` / ``apply_stop_config`` — replay the
+  28:   broadcasted config on every rank so all ranks fire the same start
+  29:   and stop iterations.
+  30: * ``iterations`` — context manager inside which the executor loop
+  31:   calls ``end_iteration`` / ``begin_iteration`` once per iteration to
+  32:   drive the ``torch.profiler`` / ``cudaProfilerStart`` / ``Stop``
+  33:   calls. Runs on the executor thread because torch.profiler / Kineto
+  34:   require the start and stop calls to happen on the same thread.
+  35: * ``cleanup`` — best-effort tear-down on executor shutdown.
+  36: 
+--- _torch/pyexecutor/profiling.py:23 ---
+  21: ``TLLM_TORCH_PROFILE_TRACE`` environment variables:
+  22: 
+  23: * ``start_profile`` / ``stop_profile`` — caller-thread entry points
+  24:   that schedule a profile window via the executor's request queue.
+  25:   These run on the FastAPI thread-pool worker (or a user thread for
+  26:   the in-process / RPC paths).
+  27: * ``apply_start_config`` / ``apply_stop_config`` — replay the
+  28:   broadcasted config on every rank so all ranks fire the same start
+  29:   and stop iterations.
+  30: * ``iterations`` — context manager inside which the executor loop
+  31:   calls ``end_iteration`` / ``begin_iteration`` once per iteration to
+  32:   drive the ``torch.profiler`` / ``cudaProfilerStart`` / ``Stop``
+  33:   calls. Runs on the executor thread because torch.profiler / Kineto
+  34:   require the start and stop calls to happen on the same thread.
+  35: * ``cleanup`` — best-effort tear-down on executor shutdown.
+  36: 
+  37: ``PyExecutorProfileManager`` adds ``PyExecutor``'s per-iteration
+  38: timing and iteration log around the controller's windows.
+  39: """
+  40: 
+--- _torch/pyexecutor/profiling.py:132 ---
+  130: 
+  131:     One controller serves one executor. Callers on any thread schedule a
+  132:     window with ``start_profile`` / ``stop_profile``; rank 0 broadcasts it
+  133:     through the executor's request queue, and every rank applies it with
+  134:     ``apply_start_config`` / ``apply_stop_config`` when the broadcast item
+  135:     arrives, so all ranks open and close the window on the same iteration.
+  136:     The executor thread drives the windows inside ``iterations()``.
+  137: 
+  138:     Args:
+  139:         rank: This rank; rank 0 broadcasts, and trace files are named after it.
+  140:         current_iteration: The executor's iteration counter, which advances
+  141:             once per loop iteration.
+  142:         is_warmup: Whether the executor is warming up; no window opens or
+  143:             closes during warmup.
+  144:         broadcast_start: Enqueue a profile-start item carrying a config.
+  145:         broadcast_stop: Enqueue a profile-stop item.
+  146:     """
+  147: 
+  148:     def __init__(
+  149:         self,
+--- _torch/pyexecutor/profiling.py:165 ---
+  163:         self._pause_hang_detector = pause_hang_detector
+  164: 
+  165:         # Runtime-configurable profiling state. Populated by start_profile()
+  166:         # when triggered via HTTP endpoints (e.g. trtllm-serve /start_profile)
+  167:         # or API calls. When these are None/False the window falls back to
+  168:         # the environment-variable driven configuration.
+  169:         self._runtime_profile_trace_path: Optional[str] = None
+  170:         self._runtime_profile_activities: Optional[List[str]] = None
+  171:         self._runtime_profile_cuda_only: bool = False
+  172:         # Iteration markers added by the most recent runtime start_profile().
+  173:         # Tracked so stop_profile() can cancel a start that has not fired
+  174:         # yet (e.g. the caller stops before sending any requests) without
+  175:         # leaking a pending profile window that would start later.
+  176:         self._runtime_profile_pending_start_iter: Optional[int] = None
+  177:         self._runtime_profile_pending_stop_iter: Optional[int] = None
+  178: 
+  179:         # ``_profile_state_lock`` guards every read and write of
+  180:         # ``_profile_enabled`` AND of the pending markers /
+  181:         # ``_runtime_profile_*`` window fields above. Both the
+  182:         # re-entrancy guard in ``start_profile()`` and the
+--- _torch/pyexecutor/profiling.py:166 ---
+  164: 
+  165:         # Runtime-configurable profiling state. Populated by start_profile()
+  166:         # when triggered via HTTP endpoints (e.g. trtllm-serve /start_profile)
+  167:         # or API calls. When these are None/False the window falls back to
+  168:         # the environment-variable driven configuration.
+  169:         self._runtime_profile_trace_path: Optional[str] = None
+  170:         self._runtime_profile_activities: Optional[List[str]] = None
+  171:         self._runtime_profile_cuda_only: bool = False
+  172:         # Iteration markers added by the most recent runtime start_profile().
+  173:         # Tracked so stop_profile() can cancel a start that has not fired
+  174:         # yet (e.g. the caller stops before sending any requests) without
+  175:         # leaking a pending profile window that would start later.
+  176:         self._runtime_profile_pending_start_iter: Optional[int] = None
+  177:         self._runtime_profile_pending_stop_iter: Optional[int] = None
+  178: 
+  179:         # ``_profile_state_lock`` guards every read and write of
+  180:         # ``_profile_enabled`` AND of the pending markers /
+  181:         # ``_runtime_profile_*`` window fields above. Both the
+  182:         # re-entrancy guard in ``start_profile()`` and the
+  183:         # cancel-vs-schedule decision in ``apply_stop_config()`` depend
+--- _torch/pyexecutor/profiling.py:172 ---
+  170:         self._runtime_profile_activities: Optional[List[str]] = None
+  171:         self._runtime_profile_cuda_only: bool = False
+  172:         # Iteration markers added by the most recent runtime start_profile().
+  173:         # Tracked so stop_profile() can cancel a start that has not fired
+  174:         # yet (e.g. the caller stops before sending any requests) without
+  175:         # leaking a pending profile window that would start later.
+  176:         self._runtime_profile_pending_start_iter: Optional[int] = None
+  177:         self._runtime_profile_pending_stop_iter: Optional[int] = None
+  178: 
+  179:         # ``_profile_state_lock`` guards every read and write of
+  180:         # ``_profile_enabled`` AND of the pending markers /
+  181:         # ``_runtime_profile_*`` window fields above. Both the
+  182:         # re-entrancy guard in ``start_profile()`` and the
+  183:         # cancel-vs-schedule decision in ``apply_stop_config()`` depend
+  184:         # on that combined state, and they race against the executor
+  185:         # thread flipping the same fields inside ``iterations()``.
+  186:         self._profile_state_lock = threading.Lock()
+  187:         self._profile_enabled: bool = False
+  188: 
+  189:         self.profile_start_iters: set[int] = set()
+--- _torch/pyexecutor/profiling.py:182 ---
+  180:         # ``_profile_enabled`` AND of the pending markers /
+  181:         # ``_runtime_profile_*`` window fields above. Both the
+  182:         # re-entrancy guard in ``start_profile()`` and the
+  183:         # cancel-vs-schedule decision in ``apply_stop_config()`` depend
+  184:         # on that combined state, and they race against the executor
+  185:         # thread flipping the same fields inside ``iterations()``.
+  186:         self._profile_state_lock = threading.Lock()
+  187:         self._profile_enabled: bool = False
+  188: 
+  189:         self.profile_start_iters: set[int] = set()
+  190:         self.profile_stop_iters: set[int] = set()
+  191:         self.reset_iterations()
+  192: 
+  193:         # Window state owned by the executor thread inside ``iterations()``.
+  194:         self._window_open = False
+  195:         self._step = -1
+  196:         self._calibrator = None
+  197:         self._torch_profiler = None
+  198:         self._active_torch_trace_path: Optional[str] = None
+  199:         self._active_enable_torch_trace = False
+--- _torch/pyexecutor/profiling.py:211 ---
+  209:         """Schedule only the environment's windows, dropping runtime-scheduled iterations."""
+  210:         start_iters, stop_iters = load_iteration_indexes(PROFILE_START_STOP_ENV_VAR_NAME)
+  211:         # Mutable copies so start_profile()/stop_profile() can add
+  212:         # runtime-configured iteration indices.
+  213:         self.profile_start_iters = set(start_iters)
+  214:         self.profile_stop_iters = set(stop_iters)
+  215: 
+  216:     @staticmethod
+  217:     def _activities_from_names(
+  218:         names: Optional[List[str]],
+  219:     ) -> List["torch.profiler.ProfilerActivity"]:
+  220:         if not names:
+  221:             return [
+  222:                 torch.profiler.ProfilerActivity.CPU,
+  223:                 torch.profiler.ProfilerActivity.CUDA,
+  224:                 torch.profiler.ProfilerActivity.XPU,
+  225:             ]
+  226:         mapping = {
+  227:             "CPU": torch.profiler.ProfilerActivity.CPU,
+  228:             "GPU": torch.profiler.ProfilerActivity.CUDA,
+--- _torch/pyexecutor/profiling.py:245 ---
+  243:     # ---- HTTP-callable entry points --------------------------------
+  244: 
+  245:     def start_profile(
+  246:         self,
+  247:         output_dir: Optional[str] = None,
+  248:         num_steps: Optional[int] = None,
+  249:         start_step: int = 0,
+  250:         activities: Optional[List[str]] = None,
+  251:     ) -> None:
+  252:         """Schedule a runtime profile window on every rank.
+  253: 
+  254:         Mirrors the env-var driven ``TLLM_PROFILE_START_STOP`` /
+  255:         ``TLLM_TORCH_PROFILE_TRACE`` path but is callable at runtime
+  256:         (e.g. from the ``trtllm-serve /start_profile`` HTTP handler).
+  257: 
+  258:         Runs on the caller thread (FastAPI worker thread / user
+  259:         thread). Atomically claims
+  260:         ``_runtime_profile_pending_start_iter`` under
+  261:         ``_profile_state_lock`` so a concurrent second call is
+  262:         rejected immediately, then broadcasts the config on rank 0 via
+--- _torch/pyexecutor/profiling.py:256 ---
+  254:         Mirrors the env-var driven ``TLLM_PROFILE_START_STOP`` /
+  255:         ``TLLM_TORCH_PROFILE_TRACE`` path but is callable at runtime
+  256:         (e.g. from the ``trtllm-serve /start_profile`` HTTP handler).
+  257: 
+  258:         Runs on the caller thread (FastAPI worker thread / user
+  259:         thread). Atomically claims
+  260:         ``_runtime_profile_pending_start_iter`` under
+  261:         ``_profile_state_lock`` so a concurrent second call is
+  262:         rejected immediately, then broadcasts the config on rank 0 via
+  263:         the executor's request queue so every rank sees the same start.
+  264:         """
+  265:         # Reject overlapping profile windows. Check locally on the
+  266:         # caller thread so the HTTP handler gets a clean error instead
+  267:         # of the executor thread crashing on ``assert not enabled``
+  268:         # inside ``profile_step``.
+  269:         #
+  270:         # The check and the claim of the pending marker must happen in
+  271:         # one critical section. Two ``POST /start_profile`` requests
+  272:         # are dispatched through ``asyncio.to_thread`` onto different
+  273:         # worker threads, and the in-process / Ray paths call
+--- _torch/pyexecutor/profiling.py:271 ---
+  269:         #
+  270:         # The check and the claim of the pending marker must happen in
+  271:         # one critical section. Two ``POST /start_profile`` requests
+  272:         # are dispatched through ``asyncio.to_thread`` onto different
+  273:         # worker threads, and the in-process / Ray paths call
+  274:         # ``PyExecutor.start_profile`` directly without the
+  275:         # single-owner-thread serialization that
+  276:         # ``GenerationExecutorProxy`` applies. A non-atomic
+  277:         # check-then-set would let both callers pass the guard and
+  278:         # broadcast a profile start, and the second
+  279:         # ``apply_start_config`` would overwrite the trace path and
+  280:         # activities of the first window.
+  281:         with self._profile_state_lock:
+  282:             already_active = self._profile_enabled
+  283:             pending_start = self._runtime_profile_pending_start_iter
+  284:             claimed = not already_active and pending_start is None
+  285:             if claimed:
+  286:                 # Claim the window before releasing the lock. The
+  287:                 # sentinel (0) means "pending but not yet scheduled";
+  288:                 # the real ``profile_start_iters`` / trace_path state
+--- _torch/pyexecutor/profiling.py:274 ---
+  272:         # are dispatched through ``asyncio.to_thread`` onto different
+  273:         # worker threads, and the in-process / Ray paths call
+  274:         # ``PyExecutor.start_profile`` directly without the
+  275:         # single-owner-thread serialization that
+  276:         # ``GenerationExecutorProxy`` applies. A non-atomic
+  277:         # check-then-set would let both callers pass the guard and
+  278:         # broadcast a profile start, and the second
+  279:         # ``apply_start_config`` would overwrite the trace path and
+  280:         # activities of the first window.
+  281:         with self._profile_state_lock:
+  282:             already_active = self._profile_enabled
+  283:             pending_start = self._runtime_profile_pending_start_iter
+  284:             claimed = not already_active and pending_start is None
+  285:             if claimed:
+  286:                 # Claim the window before releasing the lock. The
+  287:                 # sentinel (0) means "pending but not yet scheduled";
+  288:                 # the real ``profile_start_iters`` / trace_path state
+  289:                 # is only populated once the broadcast reaches
+  290:                 # ``_handle_special_queue_items``. Every failure path
+  291:                 # below rolls the claim back under the same lock.
+--- _torch/pyexecutor/profiling.py:320 ---
+  318:                 # Validation error, ``output_dir`` creation failure or
+  319:                 # a failed broadcast: release the claim so a
+  320:                 # subsequent ``start_profile()`` is not rejected as
+  321:                 # "already pending", and so non-zero ranks (which
+  322:                 # never received the broadcast) do not drift out of
+  323:                 # sync with rank 0.
+  324:                 self._release_pending_start()
+  325: 
+  326:     def _release_pending_start(self) -> None:
+  327:         """Roll back the pending-start claim taken by ``start_profile``.
+  328: 
+  329:         Mutates the shared markers under ``_profile_state_lock`` so the
+  330:         rollback is atomic with respect to a concurrent
+  331:         ``start_profile()`` / ``stop_profile()`` on another thread.
+  332:         """
+  333:         with self._profile_state_lock:
+  334:             self._runtime_profile_pending_start_iter = None
+  335:             self._runtime_profile_activities = None
+  336: 
+  337:     def _prepare_and_broadcast_start(
+--- _torch/pyexecutor/profiling.py:327 ---
+  325: 
+  326:     def _release_pending_start(self) -> None:
+  327:         """Roll back the pending-start claim taken by ``start_profile``.
+  328: 
+  329:         Mutates the shared markers under ``_profile_state_lock`` so the
+  330:         rollback is atomic with respect to a concurrent
+  331:         ``start_profile()`` / ``stop_profile()`` on another thread.
+  332:         """
+  333:         with self._profile_state_lock:
+  334:             self._runtime_profile_pending_start_iter = None
+  335:             self._runtime_profile_activities = None
+  336: 
+  337:     def _prepare_and_broadcast_start(
+  338:         self,
+  339:         output_dir: Optional[str],
+  340:         num_steps: Optional[int],
+  341:         start_step: int,
+  342:         activities: Optional[List[str]],
+  343:     ) -> None:
+  344:         """Validate and broadcast a profile window already claimed.
+--- _torch/pyexecutor/profiling.py:331 ---
+  329:         Mutates the shared markers under ``_profile_state_lock`` so the
+  330:         rollback is atomic with respect to a concurrent
+  331:         ``start_profile()`` / ``stop_profile()`` on another thread.
+  332:         """
+  333:         with self._profile_state_lock:
+  334:             self._runtime_profile_pending_start_iter = None
+  335:             self._runtime_profile_activities = None
+  336: 
+  337:     def _prepare_and_broadcast_start(
+  338:         self,
+  339:         output_dir: Optional[str],
+  340:         num_steps: Optional[int],
+  341:         start_step: int,
+  342:         activities: Optional[List[str]],
+  343:     ) -> None:
+  344:         """Validate and broadcast a profile window already claimed.
+  345: 
+  346:         Split out of ``start_profile`` so every failure path between
+  347:         the pending-start claim and the successful broadcast rolls the
+  348:         claim back through a single ``finally``. Must only be called
+--- _torch/pyexecutor/profiling.py:346 ---
+  344:         """Validate and broadcast a profile window already claimed.
+  345: 
+  346:         Split out of ``start_profile`` so every failure path between
+  347:         the pending-start claim and the successful broadcast rolls the
+  348:         claim back through a single ``finally``. Must only be called
+  349:         once ``_runtime_profile_pending_start_iter`` has been claimed.
+  350:         """
+  351: 
+  352:         # Reject ``num_steps <= 0``. The HTTP layer already rejects
+  353:         # this via the ``StartProfileRequest`` Pydantic schema, but
+  354:         # programmatic callers (``LLM.start_profile``, env-var-driven
+  355:         # paths, unit tests) bypass that schema. With
+  356:         # ``num_steps == 0``, ``stop_iter`` would equal ``start_iter``
+  357:         # in ``apply_start_config`` below, ``profile_step`` would
+  358:         # discard the stop marker as stale, and the profile window
+  359:         # would run forever until an explicit ``stop_profile()``.
+  360:         if num_steps is not None and num_steps <= 0:
+  361:             raise ValueError(
+  362:                 f"start_profile: num_steps must be >= 1 if provided "
+  363:                 f"(got num_steps={num_steps!r}). Pass num_steps=None to "
+--- _torch/pyexecutor/profiling.py:354 ---
+  352:         # Reject ``num_steps <= 0``. The HTTP layer already rejects
+  353:         # this via the ``StartProfileRequest`` Pydantic schema, but
+  354:         # programmatic callers (``LLM.start_profile``, env-var-driven
+  355:         # paths, unit tests) bypass that schema. With
+  356:         # ``num_steps == 0``, ``stop_iter`` would equal ``start_iter``
+  357:         # in ``apply_start_config`` below, ``profile_step`` would
+  358:         # discard the stop marker as stale, and the profile window
+  359:         # would run forever until an explicit ``stop_profile()``.
+  360:         if num_steps is not None and num_steps <= 0:
+  361:             raise ValueError(
+  362:                 f"start_profile: num_steps must be >= 1 if provided "
+  363:                 f"(got num_steps={num_steps!r}). Pass num_steps=None to "
+  364:                 "run until an explicit stop_profile() call."
+  365:             )
+  366: 
+  367:         if activities is None:
+  368:             activities = ["CPU", "GPU"]
+  369: 
+  370:         if output_dir is None:
+  371:             output_dir = os.environ.get("TLLM_TORCH_PROFILER_DIR")
+--- _torch/pyexecutor/profiling.py:362 ---
+  360:         if num_steps is not None and num_steps <= 0:
+  361:             raise ValueError(
+  362:                 f"start_profile: num_steps must be >= 1 if provided "
+  363:                 f"(got num_steps={num_steps!r}). Pass num_steps=None to "
+  364:                 "run until an explicit stop_profile() call."
+  365:             )
+  366: 
+  367:         if activities is None:
+  368:             activities = ["CPU", "GPU"]
+  369: 
+  370:         if output_dir is None:
+  371:             output_dir = os.environ.get("TLLM_TORCH_PROFILER_DIR")
+  372: 
+  373:         # Fail fast if the directory cannot be created. Returning
+  374:         # success here would schedule a profile window that later
+  375:         # blows up in ``export_chrome_trace()`` on the executor
+  376:         # thread, after the HTTP caller has already been told the
+  377:         # request was accepted. ``RequestError`` (a ``RuntimeError``
+  378:         # subclass) routes through the same per-call rejection
+  379:         # plumbing as the "already in progress" guard above, so the
+--- _torch/pyexecutor/profiling.py:417 ---
+  415:         }
+  416: 
+  417:         # The pending marker was already claimed by ``start_profile``;
+  418:         # publish the requested activities under the same lock so a
+  419:         # concurrent reader never observes a half-written window.
+  420:         with self._profile_state_lock:
+  421:             self._runtime_profile_activities = list(activities)
+  422: 
+  423:         # Broadcast to every rank via the request queue so non-zero
+  424:         # ranks update their own ``profile_start_iters`` in
+  425:         # lockstep. This is also what wakes the idle executor loop
+  426:         # (the PROFILE_START_REQUEST_ID item gets broadcasted via
+  427:         # ``RequestBroadcaster`` inside
+  428:         # ``_fetch_and_enqueue_requests``, then dropped inside
+  429:         # ``_handle_special_queue_items`` — no forward pass runs for
+  430:         # this iteration, so the chrome trace captures only real
+  431:         # user workload).
+  432:         if self.rank == 0:
+  433:             try:
+  434:                 self._broadcast_start(profile_config)
+--- _torch/pyexecutor/profiling.py:436 ---
+  434:                 self._broadcast_start(profile_config)
+  435:             except (RuntimeError, OSError, ValueError, AttributeError) as e:
+  436:                 # ``start_profile``'s ``finally`` rolls the pending
+  437:                 # markers back, so a subsequent ``start_profile()`` is
+  438:                 # not rejected as "already pending" and non-zero ranks
+  439:                 # (which never received the broadcast) don't drift out
+  440:                 # of sync with rank 0. Surface the failure to the HTTP
+  441:                 # layer rather than silently logging and continuing.
+  442:                 raise RuntimeError(
+  443:                     f"start_profile: failed to enqueue profile-start broadcast item: {e}"
+  444:                 ) from e
+  445: 
+  446:     def stop_profile(self) -> None:
+  447:         """Schedule the in-progress runtime profile to stop.
+  448: 
+  449:         The actual ``torch.profiler.stop()`` +
+  450:         ``export_chrome_trace()`` call happens inside
+  451:         ``profile_step`` on the executor thread, so torch.profiler /
+  452:         Kineto's "stop must run on the same thread that called
+  453:         start" invariant is respected.
+--- _torch/pyexecutor/profiling.py:437 ---
+  435:             except (RuntimeError, OSError, ValueError, AttributeError) as e:
+  436:                 # ``start_profile``'s ``finally`` rolls the pending
+  437:                 # markers back, so a subsequent ``start_profile()`` is
+  438:                 # not rejected as "already pending" and non-zero ranks
+  439:                 # (which never received the broadcast) don't drift out
+  440:                 # of sync with rank 0. Surface the failure to the HTTP
+  441:                 # layer rather than silently logging and continuing.
+  442:                 raise RuntimeError(
+  443:                     f"start_profile: failed to enqueue profile-start broadcast item: {e}"
+  444:                 ) from e
+  445: 
+  446:     def stop_profile(self) -> None:
+  447:         """Schedule the in-progress runtime profile to stop.
+  448: 
+  449:         The actual ``torch.profiler.stop()`` +
+  450:         ``export_chrome_trace()`` call happens inside
+  451:         ``profile_step`` on the executor thread, so torch.profiler /
+  452:         Kineto's "stop must run on the same thread that called
+  453:         start" invariant is respected.
+  454: 
+--- _torch/pyexecutor/profiling.py:443 ---
+  441:                 # layer rather than silently logging and continuing.
+  442:                 raise RuntimeError(
+  443:                     f"start_profile: failed to enqueue profile-start broadcast item: {e}"
+  444:                 ) from e
+  445: 
+  446:     def stop_profile(self) -> None:
+  447:         """Schedule the in-progress runtime profile to stop.
+  448: 
+  449:         The actual ``torch.profiler.stop()`` +
+  450:         ``export_chrome_trace()`` call happens inside
+  451:         ``profile_step`` on the executor thread, so torch.profiler /
+  452:         Kineto's "stop must run on the same thread that called
+  453:         start" invariant is respected.
+  454: 
+  455:         Two extra cases are handled so no profile window is leaked:
+  456: 
+  457:         * If ``start_profile()`` was called but the engine has not
+  458:           yet reached the scheduled ``start_iter`` (e.g. the caller
+  459:           stopped before sending any requests), cancel the pending
+  460:           start so profiling does not begin later.
+--- _torch/pyexecutor/profiling.py:457 ---
+  455:         Two extra cases are handled so no profile window is leaked:
+  456: 
+  457:         * If ``start_profile()`` was called but the engine has not
+  458:           yet reached the scheduled ``start_iter`` (e.g. the caller
+  459:           stopped before sending any requests), cancel the pending
+  460:           start so profiling does not begin later.
+  461:         * Otherwise schedule a stop iteration. When called via an
+  462:           HTTP handler the server layer is responsible for tickling
+  463:           the executor loop so the stop iteration actually runs even
+  464:           when the engine would otherwise be idle (see
+  465:           ``OpenAIServer.stop_profile``).
+  466:         """
+  467:         # Apply locally so diagnostic state (profile_stop_iters,
+  468:         # pending_stop_iter) is visible on the caller thread
+  469:         # immediately. ``apply_stop_config`` decides atomically
+  470:         # whether it cancelled a start that had not fired yet or
+  471:         # scheduled a stop for an active window.
+  472:         cancelled_pending_start = self.apply_stop_config()
+  473: 
+  474:         # Broadcast to every rank so non-zero ranks add the same
+--- _torch/pyexecutor/profiling.py:477 ---
+  475:         # stop_iter to their own profile_stop_iters (or, in the
+  476:         # cancel case, clear their own pending starts — otherwise a
+  477:         # ``start_profile``-then-``stop_profile`` cycle on an idle
+  478:         # multi-rank deployment would leave stale pending starts on
+  479:         # the subordinates). Also wakes the idle executor loop on
+  480:         # rank 0; the broadcast then propagates the wake to all ranks
+  481:         # inside ``_fetch_and_enqueue_requests``.
+  482:         if self.rank == 0:
+  483:             try:
+  484:                 self._broadcast_stop()
+  485:             except (RuntimeError, OSError, ValueError, AttributeError) as e:
+  486:                 # Subordinate ranks won't see the stop. Bail out
+  487:                 # with a real error rather than silently waiting on
+  488:                 # a stop that will never fire.
+  489:                 raise RuntimeError(
+  490:                     f"stop_profile: failed to enqueue profile-stop broadcast item: {e}"
+  491:                 ) from e
+  492: 
+  493:         if cancelled_pending_start:
+  494:             # Nothing was ever started on this rank, so there is no
+--- _torch/pyexecutor/profiling.py:520 ---
+  518: 
+  519:         Called from two places: directly on the caller thread from
+  520:         ``start_profile()`` (so
+  521:         ``_runtime_profile_pending_start_iter`` becomes visible for
+  522:         re-entrancy checks) AND from ``_handle_special_queue_items``
+  523:         when the broadcasted ``PROFILE_START_REQUEST_ID`` item
+  524:         arrives. The operation is idempotent: the second call on
+  525:         rank 0 sees the same state and is a no-op.
+  526:         """
+  527:         activities = config.get("activities") or ["CPU", "GPU"]
+  528:         output_dir = config.get("output_dir")
+  529:         if not output_dir:
+  530:             # Maintain compatibility for callers constructing
+  531:             # configs without output_dir.
+  532:             output_dir = tempfile.mkdtemp(prefix="trtllm-profile-")
+  533:         profile_id = config.get("profile_id") or f"{int(time.time())}-{uuid.uuid4().hex[:8]}"
+  534:         # Prefer the legacy absolute ``start_iter`` form (older unit
+  535:         # tests and env-var driven paths set this directly). For the
+  536:         # broadcast path the caller sends ``start_step`` instead so
+  537:         # every rank computes its own ``start_iter`` from its
+--- _torch/pyexecutor/profiling.py:558 ---
+  556: 
+  557:         # Publish the whole window under ``_profile_state_lock`` so a
+  558:         # concurrent ``start_profile()`` / ``stop_profile()`` on a
+  559:         # caller thread never observes a half-applied window (this
+  560:         # method runs on the executor thread for the broadcast path).
+  561:         with self._profile_state_lock:
+  562:             # First apply on this rank? If the start_iter is already in
+  563:             # profile_start_iters it means either rank 0's local apply
+  564:             # ran (before the broadcast echo-back) or a prior broadcast
+  565:             # already applied — in both cases the pending marker
+  566:             # belongs to the original apply, and re-setting it here
+  567:             # would overwrite a subsequent clear by ``profile_step()``
+  568:             # and leak stale state.
+  569:             is_first_apply = start_iter not in self.profile_start_iters
+  570: 
+  571:             self._runtime_profile_trace_path = trace_path
+  572:             self._runtime_profile_activities = list(activities)
+  573:             self._runtime_profile_cuda_only = (
+  574:                 len(activities) == 1 and activities[0].upper() == "CUDA_PROFILER"
+  575:             )
+--- _torch/pyexecutor/profiling.py:584 ---
+  582:                     self._runtime_profile_pending_stop_iter = int(stop_iter)
+  583:                 # ``num_steps is None`` branch: leave pending_stop_iter
+  584:                 # alone — caller set it to None in start_profile.
+  585:             elif stop_iter is not None:
+  586:                 # Broadcast echoes back to rank 0 after its local apply,
+  587:                 # or after the start has already fired. Only ensure the
+  588:                 # stop iter is in the set on this rank (idempotent);
+  589:                 # don't reset pending markers.
+  590:                 self.profile_stop_iters.add(int(stop_iter))
+  591: 
+  592:         logger.info(
+  593:             f"_apply_profile_start_config[rank={self.rank}]: "
+  594:             f"start_iter={start_iter}, stop_iter={stop_iter}, "
+  595:             f"activities={activities}, trace_path={trace_path}, "
+  596:             f"is_first_apply={is_first_apply}"
+  597:         )
+  598: 
+  599:     def apply_stop_config(self) -> bool:
+  600:         """Apply a broadcasted profile-stop to this rank.
+  601: 
+--- _torch/pyexecutor/profiling.py:605 ---
+  603:         schedule-a-stop case so the broadcast from rank 0 replays
+  604:         correctly on every rank. The whole decision runs under
+  605:         ``_profile_state_lock`` so a concurrent ``start_profile()`` on
+  606:         another thread cannot claim a pending start between the check
+  607:         and the marker updates.
+  608: 
+  609:         Returns:
+  610:             ``True`` when a pending start was cancelled before it
+  611:             fired (nothing was profiled, so there is no trace to
+  612:             flush), ``False`` when a stop iteration was scheduled for
+  613:             an active window.
+  614:         """
+  615:         # Fire condition inside profile_step(): stop iter matches
+  616:         # ``self.iter_counter`` at the top of the NEXT executor loop
+  617:         # iteration. ``iter_counter`` is incremented at the END of
+  618:         # the current body, so setting ``stop_iter = iter_counter +
+  619:         # 1`` fires the stop on the very next profile_step call
+  620:         # whether this function runs mid-body (pre-increment) or
+  621:         # between iterations (post-increment). One cancel-wake (or
+  622:         # the profile-stop broadcast item acting as a wake) is
+--- _torch/pyexecutor/profiling.py:691 ---
+  689:         # ``torch_profiler`` is created lazily on the first start
+  690:         # iteration so it can pick up runtime-configured trace paths
+  691:         # / activity lists set via ``start_profile()``. The following
+  692:         # fields track the active configuration for the current
+  693:         # profiling window.
+  694:         self._torch_profiler = None
+  695:         self._active_torch_trace_path = None
+  696:         self._active_enable_torch_trace = False
+  697:         self._window_open = False
+  698:         self._step = -1
+  699:         self._calibrator = get_calibrator()
+  700:         # Make sure ``_profile_enabled`` starts cleared for a fresh
+  701:         # executor run (in case the instance is re-entered).
+  702:         with self._profile_state_lock:
+  703:             self._profile_enabled = False
+  704: 
+  705:         try:
+  706:             yield
+  707:         finally:
+  708:             if self._window_open:
+--- _torch/pyexecutor/profiling.py:722 ---
+  720:                 # Happens when stop_profile() was called before
+  721:                 # the scheduled start_iter was reached (e.g.
+  722:                 # the user calls /start_profile then
+  723:                 # /stop_profile quickly while the engine is
+  724:                 # still warming up).  Silently drop the stale
+  725:                 # stop marker so we do not crash the event
+  726:                 # loop.
+  727:                 logger.warning(
+  728:                     f"profile stop scheduled at iter "
+  729:                     f"{iteration} but no active "
+  730:                     "profiling window - skipping"
+  731:                 )
+  732:                 self.profile_stop_iters.discard(iteration)
+  733:             else:
+  734:                 self._stop_window()
+  735:                 self._window_open = False
+  736:                 # Reset lazy state so a subsequent start/stop
+  737:                 # window can pick up a fresh runtime
+  738:                 # configuration.
+  739:                 self._torch_profiler = None
+--- _torch/pyexecutor/profiling.py:744 ---
+  742:                     self._profile_enabled = False
+  743:                     # Clear the pending-stop marker so
+  744:                     # ``start_profile()``'s guard no longer sees a
+  745:                     # stale window. Same critical section as
+  746:                     # ``_profile_enabled`` so a caller thread
+  747:                     # cannot observe "not enabled but still
+  748:                     # pending" and reject a legitimate restart.
+  749:                     if self._runtime_profile_pending_stop_iter == iteration:
+  750:                         self._runtime_profile_pending_stop_iter = None
+  751:             self._active_enable_torch_trace = False
+  752: 
+  753:     def begin_iteration(self) -> None:
+  754:         """Open a window if the current iteration is a start iteration, then start the step."""
+  755:         self._step += 1
+  756:         iteration = self._current_iteration()
+  757:         if iteration in self.profile_start_iters and not self._is_warmup():
+  758:             assert not self._window_open, "Inconsistent CUDA profiling state"
+  759:             # Resolve active trace path + torch.profiler
+  760:             # configuration at start time so runtime overrides
+  761:             # from ``start_profile()`` take precedence over the
+--- _torch/pyexecutor/profiling.py:761 ---
+  759:             # Resolve active trace path + torch.profiler
+  760:             # configuration at start time so runtime overrides
+  761:             # from ``start_profile()`` take precedence over the
+  762:             # environment variables.
+  763:             runtime_trace_path = self._runtime_profile_trace_path
+  764:             runtime_cuda_only = self._runtime_profile_cuda_only
+  765:             runtime_activities = self._runtime_profile_activities
+  766:             if runtime_trace_path is not None:
+  767:                 self._active_torch_trace_path = runtime_trace_path
+  768:                 # CUDA_PROFILER only: skip torch.profiler so we
+  769:                 # do not pay its overhead and so nsys traces
+  770:                 # stay clean.
+  771:                 self._active_enable_torch_trace = not runtime_cuda_only
+  772:                 torch_activities = self._activities_from_names(runtime_activities)
+  773:                 if self._active_enable_torch_trace and not torch_activities:
+  774:                     # Runtime requested only CUDA_PROFILER even
+  775:                     # though cuda_only was False; treat as
+  776:                     # cuda-only.
+  777:                     self._active_enable_torch_trace = False
+  778:             else:
+--- _torch/pyexecutor/profiling.py:800 ---
+  798:                 self._profile_enabled = True
+  799:                 # The scheduled start has arrived; clear the
+  800:                 # pending marker so the next ``start_profile()``
+  801:                 # after this window ends is not rejected as
+  802:                 # "already pending". Same critical section as
+  803:                 # ``_profile_enabled`` so the two markers always
+  804:                 # flip together from a caller thread's view.
+  805:                 if self._runtime_profile_pending_start_iter == iteration:
+  806:                     self._runtime_profile_pending_start_iter = None
+  807: 
+  808:         # Notify host line profiler of iteration for
+  809:         # iteration-aware profiling.
+  810:         host_profiler = get_global_profiler()
+  811:         if host_profiler is not None:
+  812:             host_profiler.notify_iteration(iteration)
+  813: 
+  814:         self._calibrator.pre_step(self._step)
+  815: 
+  816:     def _stop_window(self) -> None:
+  817:         # The trace flush stalls every rank for longer than the hang timeout.
+--- _torch/pyexecutor/py_executor.py:932 ---
+  930:         self.peft_cache_config = peft_cache_config
+  931: 
+  932:         # Profile windows (runtime start_profile()/stop_profile() and the
+  933:         # TLLM_PROFILE_START_STOP environment variable) live in the
+  934:         # controller; the manager adds per-iteration timing and the
+  935:         # iteration log around them.
+  936:         self._profile_controller = ProfileController(
+  937:             rank=self.global_rank,
+  938:             current_iteration=lambda: self.iter_counter,
+  939:             is_warmup=lambda: self.is_warmup,
+  940:             broadcast_start=self._broadcast_profile_start,
+  941:             broadcast_stop=self._broadcast_profile_stop,
+  942:             pause_hang_detector=lambda:
+  943:             (self.hang_detector.pause()
+  944:              if self.hang_detector is not None else nullcontext()),
+  945:         )
+  946:         self._perf_metrics = PerfMetricsCollector()
+  947:         self._profile_manager = PyExecutorProfileManager(self)
+  948: 
+  949:         self.model_engine = model_engine
+--- _torch/pyexecutor/py_executor.py:3043 ---
+  3041:                     "process exit. Process restart is required.")
+  3042:             # Tear down any profile window an HTTP caller left open (i.e.
+  3043:             # /start_profile without a matching /stop_profile).  Runs before the
+  3044:             # hang-detector early return below so the leaked window is closed on
+  3045:             # every shutdown path.  A no-op when the executor loop already
+  3046:             # unwound its own profiling state.
+  3047:             self._profile_manager.cleanup()
+  3048:             if self.hang_detector is not None and self.hang_detector.detected():
+  3049:                 # Early return here to avoid waiting for hanging threads.
+  3050:                 # Since `on_detected` has sent the error message as response,
+  3051:                 # this worker will be asked to shutdown immediately.
+  3052:                 # Since the whole process will shutdown after this `shutdown` call,
+  3053:                 # All threads and memory pools will be freed properly.
+  3054:                 logger.error("Hang detected, shutting down immediately.")
+  3055:                 # Stop the relay thread and the native progress thread from
+  3056:                 # probing while the hang detector aborts MPI. A relay-thread probe
+  3057:                 # already in flight is not interrupted. Do not let the outer worker
+  3058:                 # enter model collectives on a broken rank set.
+  3059:                 self._pp_mpi_progress_stop.set()
+  3060:                 self._stop_mpi_progress_thread()
+--- _torch/pyexecutor/py_executor.py:3714 ---
+  3712:             yield step
+  3713: 
+  3714:     def start_profile(self,
+  3715:                       output_dir: Optional[str] = None,
+  3716:                       num_steps: Optional[int] = None,
+  3717:                       start_step: int = 0,
+  3718:                       activities: Optional[List[str]] = None) -> None:
+  3719:         """Start iteration-scoped profiling.
+  3720: 
+  3721:         Mirrors the functionality of the ``TLLM_PROFILE_START_STOP`` /
+  3722:         ``TLLM_TORCH_PROFILE_TRACE`` environment variables but is
+  3723:         triggerable at runtime (e.g. via ``trtllm-serve``'s
+  3724:         ``/start_profile`` HTTP endpoint).
+  3725: 
+  3726:         Args:
+  3727:             output_dir: Directory where chrome traces are written. If
+  3728:                 ``None``, falls back to the ``TLLM_TORCH_PROFILER_DIR``
+  3729:                 environment variable and finally to a temporary directory.
+  3730:             num_steps: Number of iterations to profile. If ``None``,
+  3731:                 profiling runs until ``stop_profile`` is called.
+--- _torch/pyexecutor/py_executor.py:3724 ---
+  3722:         ``TLLM_TORCH_PROFILE_TRACE`` environment variables but is
+  3723:         triggerable at runtime (e.g. via ``trtllm-serve``'s
+  3724:         ``/start_profile`` HTTP endpoint).
+  3725: 
+  3726:         Args:
+  3727:             output_dir: Directory where chrome traces are written. If
+  3728:                 ``None``, falls back to the ``TLLM_TORCH_PROFILER_DIR``
+  3729:                 environment variable and finally to a temporary directory.
+  3730:             num_steps: Number of iterations to profile. If ``None``,
+  3731:                 profiling runs until ``stop_profile`` is called.
+  3732:             start_step: Additional iterations to skip before profiling
+  3733:                 starts (relative to the current iteration counter).
+  3734:             activities: Subset of ``["CPU", "GPU", "CUDA_PROFILER"]``.
+  3735: 
+  3736:         See ``ProfileController.start_profile`` for the full
+  3737:         state-machine contract.
+  3738:         """
+  3739:         return self._profile_controller.start_profile(
+  3740:             output_dir=output_dir,
+  3741:             num_steps=num_steps,
+--- _torch/pyexecutor/py_executor.py:3736 ---
+  3734:             activities: Subset of ``["CPU", "GPU", "CUDA_PROFILER"]``.
+  3735: 
+  3736:         See ``ProfileController.start_profile`` for the full
+  3737:         state-machine contract.
+  3738:         """
+  3739:         return self._profile_controller.start_profile(
+  3740:             output_dir=output_dir,
+  3741:             num_steps=num_steps,
+  3742:             start_step=start_step,
+  3743:             activities=activities,
+  3744:         )
+  3745: 
+  3746:     def stop_profile(self) -> None:
+  3747:         """Schedule the in-progress runtime profiling to stop on the
+  3748:         next executor iteration.
+  3749: 
+  3750:         See ``ProfileController.stop_profile`` for details.
+  3751:         """
+  3752:         return self._profile_controller.stop_profile()
+  3753: 
+--- _torch/pyexecutor/py_executor.py:3739 ---
+  3737:         state-machine contract.
+  3738:         """
+  3739:         return self._profile_controller.start_profile(
+  3740:             output_dir=output_dir,
+  3741:             num_steps=num_steps,
+  3742:             start_step=start_step,
+  3743:             activities=activities,
+  3744:         )
+  3745: 
+  3746:     def stop_profile(self) -> None:
+  3747:         """Schedule the in-progress runtime profiling to stop on the
+  3748:         next executor iteration.
+  3749: 
+  3750:         See ``ProfileController.stop_profile`` for details.
+  3751:         """
+  3752:         return self._profile_controller.stop_profile()
+  3753: 
+  3754:     def _broadcast_profile_start(self, config: Dict) -> None:
+  3755:         self.executor_request_queue.enqueue_profile_start_request(config)
+  3756: 
+--- _torch/pyexecutor/py_executor.py:3783 ---
+  3781:     # sentinel cancel-request to unblock the idle executor loop.  It is
+  3782:     # no longer needed: the profile-start / profile-stop broadcast
+  3783:     # items (enqueued by start_profile/stop_profile on rank 0) land on
+  3784:     # the same queue and already wake the fetch. The broadcast of those
+  3785:     # items via RequestBroadcaster also synchronizes all ranks, so we
+  3786:     # don't need a separate wake on non-zero ranks.
+  3787: 
+  3788:     def _get_init_iter_stats(self, num_new_active_requests,
+  3789:                              new_active_requests_queue_latency_ms):
+  3790:         stats = IterationStats()
+  3791:         # Stamp iter at construction time so the JSON `iter` field identifies
+  3792:         # the loop that CONSTRUCTED this batch. Under the overlap and PP
+  3793:         # schedulers _process_iter_stats consumes this record in a later
+  3794:         # loop, so stamping at consumption time (via self.iter_counter)
+  3795:         # would mislabel the record by 1+ iterations.
+  3796:         stats.iter = self.iter_counter
+  3797:         stats.timestamp = datetime.datetime.now().strftime(
+  3798:             "%m-%d-%Y %H:%M:%S.%f")
+  3799: 
+  3800:         stats.num_new_active_requests = num_new_active_requests
+--- _torch/pyexecutor/py_executor.py:5029 ---
+  5027:                     # Per-iteration step[...] scope. Appears in Kineto traces
+  5028:                     # under the user_annotation / gpu_user_annotation
+  5029:                     # categories so trtllm-serve /start_profile output exposes
+  5030:                     # per-iteration boundaries to downstream trace viewers.
+  5031:                     # Elided entirely when no profile window is active.
+  5032:                     if not self.dist.is_last_pp_rank:
+  5033:                         with torch.cuda.nvtx.range(
+  5034:                                 f"_forward_step_inter_pp pp_rank {self.dist.pp_rank}"
+  5035:                         ), self._step_scope(scheduled_batch):
+  5036:                             sample_state = self._forward_step_inter_pp(
+  5037:                                 scheduled_batch, gpu_forward_start,
+  5038:                                 gpu_forward_end)
+  5039:                     else:
+  5040:                         with torch.cuda.nvtx.range(
+  5041:                                 f"_forward_step_last_pp pp_rank {self.dist.pp_rank}"
+  5042:                         ), self._step_scope(scheduled_batch):
+  5043:                             # init_disagg_gen_requests must be before engine forward, where the prev_seq_slot is updated.
+  5044:                             if self.guided_decoder is not None and self.kv_cache_transceiver:
+  5045:                                 self.guided_decoder.add_batch(scheduled_batch)
+  5046:                                 self.guided_decoder.init_disagg_gen_requests()
+--- _torch/pyexecutor/py_executor.py:7800 ---
+  7798:                     # Emit a step[...] user_annotation scope around the
+  7799:                     # forward+sample region so Kineto traces from
+  7800:                     # trtllm-serve /start_profile expose per-iteration
+  7801:                     # boundaries with a consistent category and label
+  7802:                     # format.
+  7803:                     with self._step_scope(scheduled_batch):
+  7804:                         if scheduled_batch.encoder_requests:
+  7805:                             self._submit_encoder_step(
+  7806:                                 scheduled_batch.encoder_requests)
+  7807: 
+  7808:                         with self.perf_manager.record_perf_events(
+  7809:                                 gpu_forward_start,
+  7810:                                 gpu_forward_end) as fwd_timing:
+  7811:                             self._prime_dwdp()
+  7812:                             batch_outputs = self._forward_step(scheduled_batch)
+  7813:                             guided_batch_id = self._capturable_guided_batch_id()
+  7814: 
+  7815:                         # None: _forward_step hit an exception and
+  7816:                         # _handle_errors already failed the affected requests
+  7817:                         # and enqueued their error responses. Skip this
+--- _torch/pyexecutor/py_executor.py:10890 ---
+  10888:                 # on this rank so every PyExecutor has the same
+  10889:                 # profile_start_iters / pending markers.  Idempotent on
+  10890:                 # rank 0 (start_profile already applied locally).
+  10891:                 self._apply_profile_start_config(req_item.profile_config or {})
+  10892:             elif req_item.is_profile_stop_request:
+  10893:                 self._apply_profile_stop_config()
+  10894:             elif req_item.is_benchmark_stage_vote_request:
+  10895:                 self._benchmark_stage_vote_pending = True
+  10896:             else:
+  10897:                 accepted_new_requests.append(req_item)
+  10898: 
+  10899:         if finished_prefix_load_ids:
+  10900:             self._defer_connector_load_cancellations()
+  10901:             self.kv_connector_manager.finish_prefix_loads(
+  10902:                 finished_prefix_load_ids)
+  10903:         return accepted_new_requests
+  10904: 
+  10905:     def _update_new_active_requests_queue_latency(
+  10906:             self, new_requests: List[RequestQueueItem]):
+  10907:         """Update queue latency metrics for new requests."""
+--- _torch/pyexecutor/scheduled_encoder_executor.py:454 ---
+  452:         self._request_queue.enqueue_cancel_request(id)
+  453: 
+  454:     def start_profile(
+  455:         self,
+  456:         output_dir: str | None = None,
+  457:         num_steps: int | None = None,
+  458:         start_step: int = 0,
+  459:         activities: list[str] | None = None,
+  460:     ) -> None:
+  461:         """Profile a window of loop iterations on every rank; see ``ProfileController.start_profile``."""
+  462:         self._profiler.start_profile(
+  463:             output_dir=output_dir,
+  464:             num_steps=num_steps,
+  465:             start_step=start_step,
+  466:             activities=activities,
+  467:         )
+  468: 
+  469:     def stop_profile(self) -> None:
+  470:         """Stop the profile window at the next loop iteration and wait for its trace."""
+  471:         self._profiler.stop_profile()
+--- _torch/pyexecutor/scheduled_encoder_executor.py:461 ---
+  459:         activities: list[str] | None = None,
+  460:     ) -> None:
+  461:         """Profile a window of loop iterations on every rank; see ``ProfileController.start_profile``."""
+  462:         self._profiler.start_profile(
+  463:             output_dir=output_dir,
+  464:             num_steps=num_steps,
+  465:             start_step=start_step,
+  466:             activities=activities,
+  467:         )
+  468: 
+  469:     def stop_profile(self) -> None:
+  470:         """Stop the profile window at the next loop iteration and wait for its trace."""
+  471:         self._profiler.stop_profile()
+  472: 
+  473:     def can_enqueue_requests(self) -> bool:
+  474:         """Whether the request queue still accepts requests."""
+  475:         return self._request_queue.can_enqueue_request()
+  476: 
+  477:     def get_latest_iteration_stats(self) -> list:
+  478:         """Iteration statistics, which this executor does not report."""
+--- _torch/pyexecutor/scheduled_encoder_executor.py:462 ---
+  460:     ) -> None:
+  461:         """Profile a window of loop iterations on every rank; see ``ProfileController.start_profile``."""
+  462:         self._profiler.start_profile(
+  463:             output_dir=output_dir,
+  464:             num_steps=num_steps,
+  465:             start_step=start_step,
+  466:             activities=activities,
+  467:         )
+  468: 
+  469:     def stop_profile(self) -> None:
+  470:         """Stop the profile window at the next loop iteration and wait for its trace."""
+  471:         self._profiler.stop_profile()
+  472: 
+  473:     def can_enqueue_requests(self) -> bool:
+  474:         """Whether the request queue still accepts requests."""
+  475:         return self._request_queue.can_enqueue_request()
+  476: 
+  477:     def get_latest_iteration_stats(self) -> list:
+  478:         """Iteration statistics, which this executor does not report."""
+  479:         return []
+--- executor/base_worker.py:1466 ---
+  1464:         }
+  1465: 
+  1466:     def start_profile(self,
+  1467:                       output_dir: Optional[str] = None,
+  1468:                       num_steps: Optional[int] = None,
+  1469:                       start_step: int = 0,
+  1470:                       activities: Optional[List[str]] = None) -> None:
+  1471:         """Forward profiling request to the underlying PyExecutor engine.
+  1472: 
+  1473:         Logs a warning if the engine is uninitialized or does not expose
+  1474:         the profiling API.
+  1475:         """
+  1476:         if self.engine is None:
+  1477:             logger.warning(
+  1478:                 "start_profile called but engine is not initialized.")
+  1479:             return
+  1480:         start_fn = getattr(self.engine, "start_profile", None)
+  1481:         if start_fn is None:
+  1482:             logger.warning("Current engine does not support start_profile; "
+  1483:                            "this API requires the PyTorch PyExecutor backend.")
+--- executor/base_worker.py:1478 ---
+  1476:         if self.engine is None:
+  1477:             logger.warning(
+  1478:                 "start_profile called but engine is not initialized.")
+  1479:             return
+  1480:         start_fn = getattr(self.engine, "start_profile", None)
+  1481:         if start_fn is None:
+  1482:             logger.warning("Current engine does not support start_profile; "
+  1483:                            "this API requires the PyTorch PyExecutor backend.")
+  1484:             return
+  1485:         start_fn(output_dir=output_dir,
+  1486:                  num_steps=num_steps,
+  1487:                  start_step=start_step,
+  1488:                  activities=activities)
+  1489: 
+  1490:     def stop_profile(self) -> None:
+  1491:         """Forward stop_profile request to the underlying PyExecutor engine."""
+  1492:         if self.engine is None:
+  1493:             logger.warning("stop_profile called but engine is not initialized.")
+  1494:             return
+  1495:         stop_fn = getattr(self.engine, "stop_profile", None)
+--- executor/base_worker.py:1480 ---
+  1478:                 "start_profile called but engine is not initialized.")
+  1479:             return
+  1480:         start_fn = getattr(self.engine, "start_profile", None)
+  1481:         if start_fn is None:
+  1482:             logger.warning("Current engine does not support start_profile; "
+  1483:                            "this API requires the PyTorch PyExecutor backend.")
+  1484:             return
+  1485:         start_fn(output_dir=output_dir,
+  1486:                  num_steps=num_steps,
+  1487:                  start_step=start_step,
+  1488:                  activities=activities)
+  1489: 
+  1490:     def stop_profile(self) -> None:
+  1491:         """Forward stop_profile request to the underlying PyExecutor engine."""
+  1492:         if self.engine is None:
+  1493:             logger.warning("stop_profile called but engine is not initialized.")
+  1494:             return
+  1495:         stop_fn = getattr(self.engine, "stop_profile", None)
+  1496:         if stop_fn is None:
+  1497:             logger.warning("Current engine does not support stop_profile; "
+--- executor/base_worker.py:1482 ---
+  1480:         start_fn = getattr(self.engine, "start_profile", None)
+  1481:         if start_fn is None:
+  1482:             logger.warning("Current engine does not support start_profile; "
+  1483:                            "this API requires the PyTorch PyExecutor backend.")
+  1484:             return
+  1485:         start_fn(output_dir=output_dir,
+  1486:                  num_steps=num_steps,
+  1487:                  start_step=start_step,
+  1488:                  activities=activities)
+  1489: 
+  1490:     def stop_profile(self) -> None:
+  1491:         """Forward stop_profile request to the underlying PyExecutor engine."""
+  1492:         if self.engine is None:
+  1493:             logger.warning("stop_profile called but engine is not initialized.")
+  1494:             return
+  1495:         stop_fn = getattr(self.engine, "stop_profile", None)
+  1496:         if stop_fn is None:
+  1497:             logger.warning("Current engine does not support stop_profile; "
+  1498:                            "this API requires the PyTorch PyExecutor backend.")
+  1499:             return
+--- executor/executor.py:385 ---
+  383:         pass
+  384: 
+  385:     def start_profile(self,
+  386:                       output_dir: Optional[str] = None,
+  387:                       num_steps: Optional[int] = None,
+  388:                       start_step: int = 0,
+  389:                       activities: Optional[List[str]] = None) -> None:
+  390:         """Start runtime profiling in the backend engine.
+  391: 
+  392:         Default implementation logs a warning. Subclasses that back a
+  393:         ``PyExecutor`` should override to forward the call.
+  394:         """
+  395:         logger.warning(f"start_profile is not supported on executor type "
+  396:                        f"{type(self).__name__}.")
+  397: 
+  398:     def stop_profile(self) -> None:
+  399:         """Stop runtime profiling in the backend engine.
+  400: 
+  401:         Default implementation logs a warning. Subclasses that back a
+  402:         ``PyExecutor`` should override to forward the call.
+--- executor/executor.py:395 ---
+  393:         ``PyExecutor`` should override to forward the call.
+  394:         """
+  395:         logger.warning(f"start_profile is not supported on executor type "
+  396:                        f"{type(self).__name__}.")
+  397: 
+  398:     def stop_profile(self) -> None:
+  399:         """Stop runtime profiling in the backend engine.
+  400: 
+  401:         Default implementation logs a warning. Subclasses that back a
+  402:         ``PyExecutor`` should override to forward the call.
+  403:         """
+  404:         logger.warning(f"stop_profile is not supported on executor type "
+  405:                        f"{type(self).__name__}.")
+  406: 
+  407:     @property
+  408:     def resource_governor_queue(self):
+  409:         """Return the resource governor queue if this executor supports it."""
+  410:         return None
+  411: 
+  412:     @property
+--- executor/proxy.py:391 ---
+  389:         #   * The HTTP handler reaches us through ``asyncio.to_thread``,
+  390:         #     which does not pin to the same worker thread between calls,
+  391:         #     so back-to-back ``/start_profile`` and ``/stop_profile``
+  392:         #     could otherwise touch ``profile_ack_queue`` from two
+  393:         #     different threads.
+  394:         #
+  395:         # The HTTP handler still blocks on a Future returned by this
+  396:         # executor, so the synchronous "chrome trace is on disk by the
+  397:         # time /stop_profile returns 200" contract is preserved without
+  398:         # any ZMQ socket op leaking into the FastAPI thread pool.
+  399:         #
+  400:         # NOTE: ``request_queue`` is also written from ``submit()`` /
+  401:         # ``abort_request()`` on user-caller threads — that pre-existing
+  402:         # cross-thread access is out of scope for this change. The fix
+  403:         # here narrowly targets the new profile-control path.
+  404:         # With TRTLLM_PROXY_BATCH_REQUESTS=1, the ``_request_sender`` thread
+  405:         # writes the queue instead once it has started, shutdown sentinel
+  406:         # included.
+  407:         self._profile_control_executor = concurrent.futures.ThreadPoolExecutor(
+  408:             max_workers=1, thread_name_prefix="proxy_profile_control")
+--- executor/proxy.py:666 ---
+  664:         ) if self._enable_resource_governor else None
+  665:         # Worker -> proxy ack channel for synchronous control requests
+  666:         # (start_profile / stop_profile). Worker pushes a tuple
+  667:         # ``(kind, error_msg)`` after it has finished processing the
+  668:         # corresponding request; ``error_msg`` is non-None when
+  669:         # ``PyExecutor`` rejected the call (e.g. RequestError "already
+  670:         # in progress") so the proxy can re-raise. PAIR socket is fine
+  671:         # because the worker leader is the sole producer.
+  672:         # Created on first use, not here. Binding it at startup measurably
+  673:         # perturbs this process: with the queue created eagerly the disagg
+  674:         # /steady_clock_offset handshake takes 30-200 ms instead of 2-4 ms,
+  675:         # which is enough to break the causality assertion in
+  676:         # test_disaggregated_perf_metrics. Profiling is off in every normal
+  677:         # deployment, so the socket is pure cost there anyway.
+  678:         self.profile_ack_queue = None
+  679:         # Stats and KV events are now fetched via RPC, not IPC queues.
+  680:         return WorkerCommIpcAddrs(
+  681:             # A connect-mode queue has no bound .address; use the preset one.
+  682:             request_queue_addr=request_addr
+  683:             if request_addr is not None else self.request_queue.address,
+--- executor/proxy.py:813 ---
+  811: 
+  812:     def _profile_control_call(self, kind: str, request, timeout: float) -> None:
+  813:         """Worker-side body of ``start_profile`` / ``stop_profile``.
+  814: 
+  815:         Runs on ``_profile_control_executor`` so all profile-related
+  816:         ZMQ socket ops (``request_queue.put`` and ``profile_ack_queue.get``
+  817:         via ``_wait_profile_ack``) happen on a single owning thread. With
+  818:         TRTLLM_PROXY_BATCH_REQUESTS=1 the request is put by
+  819:         ``_request_sender`` instead.
+  820:         """
+  821:         request.ack_addr = self._ensure_profile_ack_queue()
+  822:         self._send_request(request)
+  823:         self._wait_profile_ack(kind, timeout)
+  824: 
+  825:     def _submit_profile_control(self, kind: str, request,
+  826:                                 timeout: float) -> None:
+  827:         """Dispatch a profile-control request onto the owning thread.
+  828: 
+  829:         ``shutdown()`` drains and clears ``_profile_control_executor``, so a
+  830:         request arriving during or after teardown would otherwise fail with
+--- executor/proxy.py:852 ---
+  850:                         timeout).result()
+  851: 
+  852:     def start_profile(self,
+  853:                       output_dir=None,
+  854:                       num_steps=None,
+  855:                       start_step: int = 0,
+  856:                       activities=None) -> None:
+  857:         """Forward runtime profiling start to the IPC worker process.
+  858: 
+  859:         Blocks until the worker has processed the request, then
+  860:         raises ``RuntimeError`` if ``PyExecutor`` rejected the start
+  861:         (e.g. a profile window is already active or pending) so the
+  862:         HTTP /start_profile endpoint can return 409.
+  863: 
+  864:         The actual ZMQ traffic (``request_queue.put`` +
+  865:         ``profile_ack_queue.get``) is dispatched onto
+  866:         ``_profile_control_executor`` — a single-thread executor — so the
+  867:         FastAPI thread-pool worker that called us never touches the
+  868:         ZMQ sockets directly. ``Future.result()`` re-raises any
+  869:         ``RuntimeError`` from ``_wait_profile_ack`` so the HTTP layer
+--- executor/proxy.py:862 ---
+  860:         raises ``RuntimeError`` if ``PyExecutor`` rejected the start
+  861:         (e.g. a profile window is already active or pending) so the
+  862:         HTTP /start_profile endpoint can return 409.
+  863: 
+  864:         The actual ZMQ traffic (``request_queue.put`` +
+  865:         ``profile_ack_queue.get``) is dispatched onto
+  866:         ``_profile_control_executor`` — a single-thread executor — so the
+  867:         FastAPI thread-pool worker that called us never touches the
+  868:         ZMQ sockets directly. ``Future.result()`` re-raises any
+  869:         ``RuntimeError`` from ``_wait_profile_ack`` so the HTTP layer
+  870:         still sees worker rejections.
+  871:         """
+  872:         request = StartProfileRequest(output_dir=output_dir,
+  873:                                       num_steps=num_steps,
+  874:                                       start_step=start_step,
+  875:                                       activities=activities)
+  876:         self._submit_profile_control("start", request,
+  877:                                      self._START_PROFILE_ACK_TIMEOUT_S)
+  878: 
+  879:     def stop_profile(self) -> None:
+--- executor/proxy.py:888 ---
+  886:         immediately after /stop_profile returns 200.
+  887: 
+  888:         Like ``start_profile``, the actual ZMQ traffic is dispatched
+  889:         onto ``_profile_control_executor`` so the calling thread never
+  890:         touches the ZMQ sockets.
+  891:         """
+  892:         self._submit_profile_control("stop", StopProfileRequest(),
+  893:                                      self._STOP_PROFILE_ACK_TIMEOUT_S)
+  894: 
+  895:     def dispatch_result_task(self) -> bool:
+  896:         # TODO[chunweiy]: convert the dispatch_result_task to async, that should
+  897:         # benefit from zmq.asyncio.Context
+  898:         if (res := self.result_queue.get()) is None:
+  899:             return False  # shutdown the thread
+  900: 
+  901:         async_queues = []
+  902:         event_loop = None
+  903: 
+  904:         def process_res(res):
+  905:             client_id = res.client_id
+--- executor/proxy.py:1341 ---
+  1339:         # Drain the profile-control executor before closing its sockets.
+  1340:         # ``shutdown(wait=True)`` blocks until any in-flight
+  1341:         # start_profile/stop_profile call has finished its
+  1342:         # ``_wait_profile_ack`` round-trip on the owner thread, so we
+  1343:         # don't tear ``profile_ack_queue`` out from under it.
+  1344:         if hasattr(self, '_profile_control_executor'
+  1345:                    ) and self._profile_control_executor is not None:
+  1346:             self._profile_control_executor.shutdown(wait=True)
+  1347:             self._profile_control_executor = None
+  1348: 
+  1349:         # step3: finish all remaining work
+  1350: 
+  1351:         # close the RPC client
+  1352:         if self.rpc_client is not None:
+  1353:             self.rpc_client.close()
+  1354:             self.rpc_client = None
+  1355: 
+  1356:         # close all the sockets
+  1357:         self.request_queue.close()
+  1358:         self.worker_init_status_queue.close()
+--- executor/ray/gpu_worker.py:230 ---
+  228:     # derived class dict so MRO resolves to it regardless of base order.
+  229:     _EXTENSION_OVERRIDABLE_METHODS = frozenset({
+  230:         "start_profile",
+  231:         "stop_profile",
+  232:     })
+  233: 
+  234:     @staticmethod
+  235:     def _inject_worker_extension(
+  236:             worker_class: Type[BaseWorker],
+  237:             extension_cls_name: Optional[str]) -> Type[BaseWorker]:
+  238:         """Inject worker extension into the worker class if specified."""
+  239:         if not extension_cls_name:
+  240:             return worker_class
+  241: 
+  242:         try:
+  243:             extension_cls = resolve_obj_by_qualname(extension_cls_name)
+  244:         except (ImportError, AttributeError, ValueError) as e:
+  245:             raise RuntimeError(
+  246:                 f"Failed to load worker extension '{extension_cls_name}'"
+  247:             ) from e
+--- executor/request.py:351 ---
+  349:     """Request the IPC worker to start runtime profiling.
+  350: 
+  351:     Carries the same arguments as ``LLM.start_profile`` / the HTTP
+  352:     ``/start_profile`` endpoint so the worker can forward them to
+  353:     ``PyExecutor.start_profile``.
+  354:     """
+  355: 
+  356:     def __init__(self,
+  357:                  output_dir=None,
+  358:                  num_steps=None,
+  359:                  start_step: int = 0,
+  360:                  activities=None,
+  361:                  ack_addr=None):
+  362:         self.output_dir = output_dir
+  363:         self.num_steps = num_steps
+  364:         self.start_step = start_step
+  365:         self.activities = activities
+  366:         # (endpoint, hmac_key) of the proxy's ack channel. The proxy only
+  367:         # binds that socket when profiling is first requested, so the
+  368:         # address travels with the request rather than being handed to the
+--- executor/request.py:352 ---
+  350: 
+  351:     Carries the same arguments as ``LLM.start_profile`` / the HTTP
+  352:     ``/start_profile`` endpoint so the worker can forward them to
+  353:     ``PyExecutor.start_profile``.
+  354:     """
+  355: 
+  356:     def __init__(self,
+  357:                  output_dir=None,
+  358:                  num_steps=None,
+  359:                  start_step: int = 0,
+  360:                  activities=None,
+  361:                  ack_addr=None):
+  362:         self.output_dir = output_dir
+  363:         self.num_steps = num_steps
+  364:         self.start_step = start_step
+  365:         self.activities = activities
+  366:         # (endpoint, hmac_key) of the proxy's ack channel. The proxy only
+  367:         # binds that socket when profiling is first requested, so the
+  368:         # address travels with the request rather than being handed to the
+  369:         # worker at startup.
+--- executor/request.py:353 ---
+  351:     Carries the same arguments as ``LLM.start_profile`` / the HTTP
+  352:     ``/start_profile`` endpoint so the worker can forward them to
+  353:     ``PyExecutor.start_profile``.
+  354:     """
+  355: 
+  356:     def __init__(self,
+  357:                  output_dir=None,
+  358:                  num_steps=None,
+  359:                  start_step: int = 0,
+  360:                  activities=None,
+  361:                  ack_addr=None):
+  362:         self.output_dir = output_dir
+  363:         self.num_steps = num_steps
+  364:         self.start_step = start_step
+  365:         self.activities = activities
+  366:         # (endpoint, hmac_key) of the proxy's ack channel. The proxy only
+  367:         # binds that socket when profiling is first requested, so the
+  368:         # address travels with the request rather than being handed to the
+  369:         # worker at startup.
+  370:         self.ack_addr = ack_addr
+--- executor/rpc_proxy.py:332 ---
+  330:         return self.rpc_client.abort_request(request_id).remote()
+  331: 
+  332:     def start_profile(self,
+  333:                       output_dir=None,
+  334:                       num_steps=None,
+  335:                       start_step: int = 0,
+  336:                       activities=None) -> None:
+  337:         return self.rpc_client.start_profile(
+  338:             output_dir=output_dir,
+  339:             num_steps=num_steps,
+  340:             start_step=start_step,
+  341:             activities=activities).remote(need_response=True)
+  342: 
+  343:     def stop_profile(self) -> None:
+  344:         return self.rpc_client.stop_profile().remote(need_response=True)
+  345: 
+  346:     def shutdown(self):
+  347:         if self._shutdown_event.is_set():
+  348:             return
+  349:         if not self._uses_collective_shutdown():
+--- executor/rpc_proxy.py:337 ---
+  335:                       start_step: int = 0,
+  336:                       activities=None) -> None:
+  337:         return self.rpc_client.start_profile(
+  338:             output_dir=output_dir,
+  339:             num_steps=num_steps,
+  340:             start_step=start_step,
+  341:             activities=activities).remote(need_response=True)
+  342: 
+  343:     def stop_profile(self) -> None:
+  344:         return self.rpc_client.stop_profile().remote(need_response=True)
+  345: 
+  346:     def shutdown(self):
+  347:         if self._shutdown_event.is_set():
+  348:             return
+  349:         if not self._uses_collective_shutdown():
+  350:             self._shutdown_rank_local()
+  351:             return
+  352:         self._shutdown_event.set()
+  353:         logger_debug("Shutting down GenerationExecutorRpcProxy", color="yellow")
+  354: 
+--- executor/utils.py:291 ---
+  289:     # Worker -> proxy ack channel for synchronous control requests
+  290:     # (currently: StartProfileRequest, StopProfileRequest). Lets the
+  291:     # HTTP /start_profile and /stop_profile handlers wait for the worker
+  292:     # to actually finish processing the request before returning, so the
+  293:     # documented "trace is on disk by the time /stop_profile returns
+  294:     # 200" contract holds in the IPC-proxy deployment too.
+  295: 
+  296: 
+  297: # Multi-frontend client_id namespacing: a FRONTEND_ID_BITS-wide frontend id
+  298: # sits just below the sign bit -- bit 63 stays clear so ids remain positive
+  299: # in signed-int64 contexts -- and the low bits carry the per-frontend
+  300: # request counter. A stray un-namespaced (small) id reads as frontend 0,
+  301: # the launcher.
+  302: FRONTEND_ID_BITS = 6
+  303: # Keep llm_args.num_serve_frontends le= in sync (it cannot import this
+  304: # module; test_multi_frontend_routing pins the two together).
+  305: MAX_NUM_FRONTENDS = 1 << FRONTEND_ID_BITS
+  306: FRONTEND_ID_SHIFT = 63 - FRONTEND_ID_BITS
+  307: FRONTEND_COUNTER_MASK = (1 << FRONTEND_ID_SHIFT) - 1
+  308: 
+--- executor/worker.py:495 ---
+  493:         ) if worker_queues.resource_governor_queue_addr else None
+  494:         # Synchronous ack channel back to the proxy for control requests
+  495:         # (start_profile / stop_profile). Connected on first use rather
+  496:         # than at startup: the proxy only binds its end when profiling is
+  497:         # actually requested, and it passes the address on the request,
+  498:         # so a deployment that never profiles never creates this socket.
+  499:         profile_ack_queue = None
+  500: 
+  501:         def send_profile_ack(kind: str, err, req) -> None:
+  502:             nonlocal profile_ack_queue
+  503:             addr = getattr(req, "ack_addr", None)
+  504:             if addr is None:
+  505:                 return
+  506:             if profile_ack_queue is None:
+  507:                 profile_ack_queue = IpcQueue(addr,
+  508:                                              is_server=False,
+  509:                                              name="worker_profile_ack_queue")
+  510:             profile_ack_queue.put((kind, err))
+  511: 
+  512:         if postproc_worker_config.enabled:
+--- executor/worker.py:689 ---
+  687:                         worker.abort_request(req.id)
+  688:                     elif isinstance(req, StartProfileRequest):
+  689:                         # ``PyExecutor.start_profile`` raises
+  690:                         # ``RequestError`` on the double-start path.
+  691:                         # Capture it and propagate back to the proxy via
+  692:                         # ``profile_ack_queue`` so the HTTP /start_profile
+  693:                         # handler can return 409 in the IPC-proxy
+  694:                         # deployment too.
+  695:                         ack_err: Optional[str] = None
+  696:                         try:
+  697:                             worker.start_profile(output_dir=req.output_dir,
+  698:                                                  num_steps=req.num_steps,
+  699:                                                  start_step=req.start_step,
+  700:                                                  activities=req.activities)
+  701:                         except RequestError as e:
+  702:                             logger.warning(f"start_profile rejected: {e}")
+  703:                             ack_err = str(e)
+  704:                         send_profile_ack("start", ack_err, req)
+  705:                     elif isinstance(req, StopProfileRequest):
+  706:                         # ``worker.stop_profile`` blocks until
+--- executor/worker.py:692 ---
+  690:                         # ``RequestError`` on the double-start path.
+  691:                         # Capture it and propagate back to the proxy via
+  692:                         # ``profile_ack_queue`` so the HTTP /start_profile
+  693:                         # handler can return 409 in the IPC-proxy
+  694:                         # deployment too.
+  695:                         ack_err: Optional[str] = None
+  696:                         try:
+  697:                             worker.start_profile(output_dir=req.output_dir,
+  698:                                                  num_steps=req.num_steps,
+  699:                                                  start_step=req.start_step,
+  700:                                                  activities=req.activities)
+  701:                         except RequestError as e:
+  702:                             logger.warning(f"start_profile rejected: {e}")
+  703:                             ack_err = str(e)
+  704:                         send_profile_ack("start", ack_err, req)
+  705:                     elif isinstance(req, StopProfileRequest):
+  706:                         # ``worker.stop_profile`` blocks until
+  707:                         # ``PyExecutor.stop_profile`` has actually fired
+  708:                         # the in-loop stop and exported the chrome trace
+  709:                         # (or its 30s timeout elapsed). Acking only after
+--- executor/worker.py:697 ---
+  695:                         ack_err: Optional[str] = None
+  696:                         try:
+  697:                             worker.start_profile(output_dir=req.output_dir,
+  698:                                                  num_steps=req.num_steps,
+  699:                                                  start_step=req.start_step,
+  700:                                                  activities=req.activities)
+  701:                         except RequestError as e:
+  702:                             logger.warning(f"start_profile rejected: {e}")
+  703:                             ack_err = str(e)
+  704:                         send_profile_ack("start", ack_err, req)
+  705:                     elif isinstance(req, StopProfileRequest):
+  706:                         # ``worker.stop_profile`` blocks until
+  707:                         # ``PyExecutor.stop_profile`` has actually fired
+  708:                         # the in-loop stop and exported the chrome trace
+  709:                         # (or its 30s timeout elapsed). Acking only after
+  710:                         # that return is what gives the proxy its
+  711:                         # synchronous "trace is on disk" guarantee.
+  712:                         ack_err = None
+  713:                         try:
+  714:                             worker.stop_profile()
+--- executor/worker.py:702 ---
+  700:                                                  activities=req.activities)
+  701:                         except RequestError as e:
+  702:                             logger.warning(f"start_profile rejected: {e}")
+  703:                             ack_err = str(e)
+  704:                         send_profile_ack("start", ack_err, req)
+  705:                     elif isinstance(req, StopProfileRequest):
+  706:                         # ``worker.stop_profile`` blocks until
+  707:                         # ``PyExecutor.stop_profile`` has actually fired
+  708:                         # the in-loop stop and exported the chrome trace
+  709:                         # (or its 30s timeout elapsed). Acking only after
+  710:                         # that return is what gives the proxy its
+  711:                         # synchronous "trace is on disk" guarantee.
+  712:                         ack_err = None
+  713:                         try:
+  714:                             worker.stop_profile()
+  715:                         except RequestError as e:
+  716:                             logger.warning(f"stop_profile rejected: {e}")
+  717:                             ack_err = str(e)
+  718:                         send_profile_ack("stop", ack_err, req)
+  719:                     elif isinstance(req, GenerationRequest):
+--- llmapi/llm.py:1787 ---
+  1785: 
+  1786:     @set_api_status("prototype")
+  1787:     def start_profile(self,
+  1788:                       output_dir: Optional[str] = None,
+  1789:                       num_steps: Optional[int] = None,
+  1790:                       start_step: int = 0,
+  1791:                       activities: Optional[List[str]] = None) -> None:
+  1792:         """Start iteration-scoped profiling of the backend engine.
+  1793: 
+  1794:         Mirrors the ``TLLM_PROFILE_START_STOP`` / ``TLLM_TORCH_PROFILE_TRACE``
+  1795:         environment-variable behaviour but can be triggered at runtime (for
+  1796:         example via the ``trtllm-serve`` ``/start_profile`` HTTP endpoint).
+  1797: 
+  1798:         See ``PyExecutor.start_profile`` for full argument semantics.
+  1799: 
+  1800:         Args:
+  1801:             output_dir (str, optional): Directory where chrome traces are
+  1802:                 written. If ``None``, falls back to the
+  1803:                 ``TLLM_TORCH_PROFILER_DIR`` environment variable and finally
+  1804:                 to a temporary directory. Defaults to None.
+--- llmapi/llm.py:1796 ---
+  1794:         Mirrors the ``TLLM_PROFILE_START_STOP`` / ``TLLM_TORCH_PROFILE_TRACE``
+  1795:         environment-variable behaviour but can be triggered at runtime (for
+  1796:         example via the ``trtllm-serve`` ``/start_profile`` HTTP endpoint).
+  1797: 
+  1798:         See ``PyExecutor.start_profile`` for full argument semantics.
+  1799: 
+  1800:         Args:
+  1801:             output_dir (str, optional): Directory where chrome traces are
+  1802:                 written. If ``None``, falls back to the
+  1803:                 ``TLLM_TORCH_PROFILER_DIR`` environment variable and finally
+  1804:                 to a temporary directory. Defaults to None.
+  1805:             num_steps (int, optional): Number of engine iterations to
+  1806:                 capture. When set, the engine stops the window automatically
+  1807:                 and ``stop_profile`` does not need to be called. When
+  1808:                 ``None``, profiling runs until ``stop_profile`` is called.
+  1809:                 Defaults to None.
+  1810:             start_step (int): Additional iterations to skip before profiling actually begins, relative to the current iteration counter. Defaults to 0.
+  1811:             activities (List[str], optional): Subset of
+  1812:                 ``["CPU", "GPU", "CUDA_PROFILER"]`` selecting which profiler
+  1813:                 activities to record. When ``CUDA_PROFILER`` is the only
+--- llmapi/llm.py:1798 ---
+  1796:         example via the ``trtllm-serve`` ``/start_profile`` HTTP endpoint).
+  1797: 
+  1798:         See ``PyExecutor.start_profile`` for full argument semantics.
+  1799: 
+  1800:         Args:
+  1801:             output_dir (str, optional): Directory where chrome traces are
+  1802:                 written. If ``None``, falls back to the
+  1803:                 ``TLLM_TORCH_PROFILER_DIR`` environment variable and finally
+  1804:                 to a temporary directory. Defaults to None.
+  1805:             num_steps (int, optional): Number of engine iterations to
+  1806:                 capture. When set, the engine stops the window automatically
+  1807:                 and ``stop_profile`` does not need to be called. When
+  1808:                 ``None``, profiling runs until ``stop_profile`` is called.
+  1809:                 Defaults to None.
+  1810:             start_step (int): Additional iterations to skip before profiling actually begins, relative to the current iteration counter. Defaults to 0.
+  1811:             activities (List[str], optional): Subset of
+  1812:                 ``["CPU", "GPU", "CUDA_PROFILER"]`` selecting which profiler
+  1813:                 activities to record. When ``CUDA_PROFILER`` is the only
+  1814:                 entry, ``torch.profiler`` is not started so only
+  1815:                 ``cudaProfilerStart``/``cudaProfilerStop`` brackets run,
+--- llmapi/llm.py:1822 ---
+  1820:             raise RuntimeError(
+  1821:                 "LLM executor is not initialized; cannot start profiling.")
+  1822:         return self._executor.start_profile(output_dir=output_dir,
+  1823:                                             num_steps=num_steps,
+  1824:                                             start_step=start_step,
+  1825:                                             activities=activities)
+  1826: 
+  1827:     @set_api_status("prototype")
+  1828:     def stop_profile(self) -> None:
+  1829:         """Stop any in-progress runtime profiling."""
+  1830:         if not hasattr(self, "_executor") or self._executor is None:
+  1831:             raise RuntimeError(
+  1832:                 "LLM executor is not initialized; cannot stop profiling.")
+  1833:         return self._executor.stop_profile()
+  1834: 
+  1835:     @set_api_status("beta")
+  1836:     def shutdown(self) -> None:
+  1837:         try:
+  1838:             self._shutdown_resources()
+  1839:         finally:
+--- llmapi/rlhf_utils.py:259 ---
+  257:         return weights_updated
+  258: 
+  259:     def start_profile(self):
+  260:         torch.cuda.profiler.start()
+  261: 
+  262:     def stop_profile(self):
+  263:         torch.cuda.profiler.stop()
+--- serve/multi_frontend.py:51 ---
+  49:     ("GET", "/metrics"),
+  50:     ("POST", "/kv_cache_events"),
+  51:     ("POST", "/start_profile"),
+  52:     ("POST", "/stop_profile"),
+  53:     ("POST", "/steady_clock_offset"),
+  54:     ("GET", "/v1/messages/batches"),
+  55:     ("POST", "/v1/messages/batches"),
+  56:     ("GET", "/v1/messages/batches/{rest:path}"),
+  57:     ("POST", "/v1/messages/batches/{rest:path}"),
+  58:     ("DELETE", "/v1/messages/batches/{rest:path}"),
+  59: )
+  60: 
+  61: # Hop-by-hop and framing headers, which aiohttp sets for the replayed request.
+  62: # The rest is forwarded: x-trtllm-msgpack selects the body codec, and auth
+  63: # headers feed the --middleware the launcher runs again.
+  64: _NOT_FORWARDED_REQUEST_HEADERS = frozenset(
+  65:     (
+  66:         "accept-encoding",
+  67:         "connection",
+  68:         "content-length",
+--- serve/openai_protocol.py:2806 ---
+  2804: 
+  2805: class StartProfileRequest(OpenAIBaseModel):
+  2806:     """Request body for the POST /start_profile endpoint."""
+  2807:     output_dir: Optional[str] = Field(
+  2808:         default=None,
+  2809:         description="Directory where chrome traces are written. Defaults "
+  2810:         "to the TLLM_TORCH_PROFILER_DIR environment variable, "
+  2811:         "then a temporary directory.")
+  2812:     num_steps: Optional[PositiveInt] = Field(
+  2813:         default=None,
+  2814:         description="Number of iterations to profile. Must be >= 1 if "
+  2815:         "provided; if omitted, profiling runs until /stop_profile is "
+  2816:         "called. ``num_steps == 0`` is rejected because the profile "
+  2817:         "window would never close — the stop iteration would equal the "
+  2818:         "start iteration, profile_step() would discard the stop marker "
+  2819:         "as stale, and the window would run forever.")
+  2820:     start_step: NonNegativeInt = Field(
+  2821:         default=0,
+  2822:         description="Skip this many iterations before profiling begins. "
+  2823:         "Must be >= 0.")
+--- serve/openai_server.py:1478 ---
+  1476: 
+  1477:         # Profiling endpoints (PyTorch backend only)
+  1478:         self.app.add_api_route("/start_profile",
+  1479:                                self.start_profile,
+  1480:                                methods=["POST"])
+  1481:         self.app.add_api_route("/stop_profile",
+  1482:                                self.stop_profile,
+  1483:                                methods=["POST"])
+  1484: 
+  1485:         self._register_runtime_control_routes()
+  1486:         self._register_memory_report_route()
+  1487:         self._register_rl_control_routes()
+  1488:         self.app.add_api_route("/server_info",
+  1489:                                self.get_server_info,
+  1490:                                methods=["GET"])
+  1491:         # The render and generate routes are a separate exposed surface: off
+  1492:         # unless TRTLLM_ENABLE_RENDER_ENDPOINTS=1.
+  1493:         mount_render_endpoints(self.app, self)
+  1494:         if self.generator.args.return_perf_metrics:
+  1495:             # register /prometheus/metrics
+--- serve/openai_server.py:1479 ---
+  1477:         # Profiling endpoints (PyTorch backend only)
+  1478:         self.app.add_api_route("/start_profile",
+  1479:                                self.start_profile,
+  1480:                                methods=["POST"])
+  1481:         self.app.add_api_route("/stop_profile",
+  1482:                                self.stop_profile,
+  1483:                                methods=["POST"])
+  1484: 
+  1485:         self._register_runtime_control_routes()
+  1486:         self._register_memory_report_route()
+  1487:         self._register_rl_control_routes()
+  1488:         self.app.add_api_route("/server_info",
+  1489:                                self.get_server_info,
+  1490:                                methods=["GET"])
+  1491:         # The render and generate routes are a separate exposed surface: off
+  1492:         # unless TRTLLM_ENABLE_RENDER_ENDPOINTS=1.
+  1493:         mount_render_endpoints(self.app, self)
+  1494:         if self.generator.args.return_perf_metrics:
+  1495:             # register /prometheus/metrics
+  1496:             self.mount_metrics()
+--- serve/openai_server.py:4139 ---
+  4137:                 status_code=HTTPStatus.BAD_REQUEST)
+  4138: 
+  4139:     async def start_profile(
+  4140:             self,
+  4141:             request: Optional[StartProfileRequest] = None) -> JSONResponse:
+  4142:         """Start runtime profiling in the backend engine.
+  4143: 
+  4144:         Request body (all optional): ``output_dir``, ``num_steps``,
+  4145:         ``start_step``, ``activities``. See ``StartProfileRequest`` for
+  4146:         descriptions.
+  4147: 
+  4148:         The backend ``PyExecutor.start_profile`` schedules the profile
+  4149:         window and the broadcasted ``PROFILE_START_REQUEST_ID`` queue
+  4150:         item wakes the executor loop, so no tickle-via-generation is
+  4151:         needed on this side — the captured chrome trace stays free of
+  4152:         synthetic single-token forward passes.
+  4153: 
+  4154:         The underlying ``GenerationExecutor.start_profile`` call may
+  4155:         block (it waits for the worker subprocess to ack on the
+  4156:         IPC-proxy path, up to ~60s). We run it on a worker thread via
+--- serve/openai_server.py:4148 ---
+  4146:         descriptions.
+  4147: 
+  4148:         The backend ``PyExecutor.start_profile`` schedules the profile
+  4149:         window and the broadcasted ``PROFILE_START_REQUEST_ID`` queue
+  4150:         item wakes the executor loop, so no tickle-via-generation is
+  4151:         needed on this side — the captured chrome trace stays free of
+  4152:         synthetic single-token forward passes.
+  4153: 
+  4154:         The underlying ``GenerationExecutor.start_profile`` call may
+  4155:         block (it waits for the worker subprocess to ack on the
+  4156:         IPC-proxy path, up to ~60s). We run it on a worker thread via
+  4157:         ``asyncio.to_thread`` so the FastAPI event loop stays
+  4158:         responsive to other endpoints during that wait.
+  4159:         """
+  4160:         if request is None:
+  4161:             request = StartProfileRequest()
+  4162:         try:
+  4163:             await asyncio.to_thread(
+  4164:                 self.generator.start_profile,
+  4165:                 output_dir=request.output_dir,
+--- serve/openai_server.py:4154 ---
+  4152:         synthetic single-token forward passes.
+  4153: 
+  4154:         The underlying ``GenerationExecutor.start_profile`` call may
+  4155:         block (it waits for the worker subprocess to ack on the
+  4156:         IPC-proxy path, up to ~60s). We run it on a worker thread via
+  4157:         ``asyncio.to_thread`` so the FastAPI event loop stays
+  4158:         responsive to other endpoints during that wait.
+  4159:         """
+  4160:         if request is None:
+  4161:             request = StartProfileRequest()
+  4162:         try:
+  4163:             await asyncio.to_thread(
+  4164:                 self.generator.start_profile,
+  4165:                 output_dir=request.output_dir,
+  4166:                 num_steps=request.num_steps,
+  4167:                 start_step=request.start_step,
+  4168:                 activities=request.activities,
+  4169:             )
+  4170:         except RuntimeError as e:
+  4171:             # ``PyExecutor.start_profile`` raises RuntimeError when a
+--- serve/openai_server.py:4164 ---
+  4162:         try:
+  4163:             await asyncio.to_thread(
+  4164:                 self.generator.start_profile,
+  4165:                 output_dir=request.output_dir,
+  4166:                 num_steps=request.num_steps,
+  4167:                 start_step=request.start_step,
+  4168:                 activities=request.activities,
+  4169:             )
+  4170:         except RuntimeError as e:
+  4171:             # ``PyExecutor.start_profile`` raises RuntimeError when a
+  4172:             # profile window is already active or pending. Surface this
+  4173:             # to the caller as 409 so they can distinguish it from a
+  4174:             # generic backend failure (which keeps 500).
+  4175:             msg = str(e)
+  4176:             if "already in progress" in msg or "pending" in msg:
+  4177:                 logger.info(f"/start_profile rejected: {msg}")
+  4178:                 return JSONResponse(content={
+  4179:                     "success": False,
+  4180:                     "message": msg
+  4181:                 },
+--- serve/openai_server.py:4171 ---
+  4169:             )
+  4170:         except RuntimeError as e:
+  4171:             # ``PyExecutor.start_profile`` raises RuntimeError when a
+  4172:             # profile window is already active or pending. Surface this
+  4173:             # to the caller as 409 so they can distinguish it from a
+  4174:             # generic backend failure (which keeps 500).
+  4175:             msg = str(e)
+  4176:             if "already in progress" in msg or "pending" in msg:
+  4177:                 logger.info(f"/start_profile rejected: {msg}")
+  4178:                 return JSONResponse(content={
+  4179:                     "success": False,
+  4180:                     "message": msg
+  4181:                 },
+  4182:                                     status_code=409)
+  4183:             logger.error(f"/start_profile failed: {e}")
+  4184:             return JSONResponse(content={
+  4185:                 "success": False,
+  4186:                 "message": msg
+  4187:             },
+  4188:                                 status_code=500)
+--- serve/openai_server.py:4177 ---
+  4175:             msg = str(e)
+  4176:             if "already in progress" in msg or "pending" in msg:
+  4177:                 logger.info(f"/start_profile rejected: {msg}")
+  4178:                 return JSONResponse(content={
+  4179:                     "success": False,
+  4180:                     "message": msg
+  4181:                 },
+  4182:                                     status_code=409)
+  4183:             logger.error(f"/start_profile failed: {e}")
+  4184:             return JSONResponse(content={
+  4185:                 "success": False,
+  4186:                 "message": msg
+  4187:             },
+  4188:                                 status_code=500)
+  4189:         except (OSError, ValueError, TimeoutError) as e:
+  4190:             # OSError: filesystem/IPC failures while preparing the
+  4191:             # profile window. ValueError: schema-level rejections that
+  4192:             # slipped past Pydantic. TimeoutError: ack-queue wait gave
+  4193:             # up. Anything truly unexpected is allowed to propagate to
+  4194:             # FastAPI's middleware so we get a real stack trace in the
+--- serve/openai_server.py:4183 ---
+  4181:                 },
+  4182:                                     status_code=409)
+  4183:             logger.error(f"/start_profile failed: {e}")
+  4184:             return JSONResponse(content={
+  4185:                 "success": False,
+  4186:                 "message": msg
+  4187:             },
+  4188:                                 status_code=500)
+  4189:         except (OSError, ValueError, TimeoutError) as e:
+  4190:             # OSError: filesystem/IPC failures while preparing the
+  4191:             # profile window. ValueError: schema-level rejections that
+  4192:             # slipped past Pydantic. TimeoutError: ack-queue wait gave
+  4193:             # up. Anything truly unexpected is allowed to propagate to
+  4194:             # FastAPI's middleware so we get a real stack trace in the
+  4195:             # server log instead of swallowing it as a generic 500.
+  4196:             logger.error(f"/start_profile failed: {e}")
+  4197:             return JSONResponse(content={
+  4198:                 "success": False,
+  4199:                 "message": str(e)
+  4200:             },
+--- serve/openai_server.py:4196 ---
+  4194:             # FastAPI's middleware so we get a real stack trace in the
+  4195:             # server log instead of swallowing it as a generic 500.
+  4196:             logger.error(f"/start_profile failed: {e}")
+  4197:             return JSONResponse(content={
+  4198:                 "success": False,
+  4199:                 "message": str(e)
+  4200:             },
+  4201:                                 status_code=500)
+  4202: 
+  4203:         return JSONResponse(content={"message": "Profiling started"})
+  4204: 
+  4205:     async def stop_profile(self) -> JSONResponse:
+  4206:         """Stop any in-progress runtime profiling and flush traces.
+  4207: 
+  4208:         The backend ``PyExecutor.stop_profile`` schedules the stop and
+  4209:         the broadcasted ``PROFILE_STOP_REQUEST_ID`` queue item wakes the
+  4210:         executor loop. The call blocks until ``profile_step()`` has
+  4211:         actually fired the stop, so by the time this handler returns 200
+  4212:         the chrome trace is on disk. No synthetic ``generate_async([0])``
+  4213:         tickle is submitted, so the captured trace is free of HTTP-layer
+--- serve/scripts/benchmark_serving.py:381 ---
+  379:             model_name=model_name,
+  380:             prompt=test_prompt,
+  381:             api_url=base_url + "/start_profile",
+  382:             prompt_len=test_prompt_len,
+  383:             output_len=test_output_len,
+  384:             logprobs=logprobs,
+  385:             ignore_eos=ignore_eos,
+  386:             extra_body=extra_body,
+  387:             multi_modal_content=test_mm_content,
+  388:         )
+  389:         profile_output = await request_func(request_func_input=profile_input,
+  390:                                             streaming=streaming)
+  391:         if profile_output.success:
+  392:             print("Profiler started")
+  393: 
+  394:     if burstiness == 1.0:
+  395:         distribution = "Poisson process"
+  396:     else:
+  397:         distribution = "Gamma distribution"
+  398: 
+
+=== 2. TLLM_PROFILE_START_STOP & cudaProfilerStart IN TRT-LLM ===
+--- _torch/pyexecutor/profiling.py:20 ---
+  18: ``trtllm-serve`` ``/start_profile`` / ``/stop_profile`` HTTP endpoints
+  19: (and the equivalent programmatic ``LLM.start_profile`` /
+  20: ``LLM.stop_profile`` calls) as well as the ``TLLM_PROFILE_START_STOP`` /
+  21: ``TLLM_TORCH_PROFILE_TRACE`` environment variables:
+  22: 
+  23: * ``start_profile`` / ``stop_profile`` — caller-thread entry points
+  24:   that schedule a profile window via the executor's request queue.
+  25:   These run on the FastAPI thread-pool worker (or a user thread for
+  26:   the in-process / RPC paths).
+  27: * ``apply_start_config`` / ``apply_stop_config`` — replay the
+  28:   broadcasted config on every rank so all ranks fire the same start
+  29:   and stop iterations.
+  30: * ``iterations`` — context manager inside which the executor loop
+  31:   calls ``end_iteration`` / ``begin_iteration`` once per iteration to
+--- _torch/pyexecutor/profiling.py:32 ---
+  30: * ``iterations`` — context manager inside which the executor loop
+  31:   calls ``end_iteration`` / ``begin_iteration`` once per iteration to
+  32:   drive the ``torch.profiler`` / ``cudaProfilerStart`` / ``Stop``
+  33:   calls. Runs on the executor thread because torch.profiler / Kineto
+  34:   require the start and stop calls to happen on the same thread.
+  35: * ``cleanup`` — best-effort tear-down on executor shutdown.
+  36: 
+  37: ``PyExecutorProfileManager`` adds ``PyExecutor``'s per-iteration
+  38: timing and iteration log around the controller's windows.
+  39: """
+  40: 
+  41: import functools
+  42: import os
+  43: import tempfile
+--- _torch/pyexecutor/profiling.py:66 ---
+  64: # module-level constants here so callers that only need the manager
+  65: # do not have to import from ``py_executor.py``.
+  66: PROFILE_START_STOP_ENV_VAR_NAME = "TLLM_PROFILE_START_STOP"
+  67: PROFILE_TRACE_ENV_VAR_NAME = "TLLM_TORCH_PROFILE_TRACE"
+  68: PROFILE_LOG_RANKS_ENV_VAR_NAME = "TLLM_PROFILE_LOG_RANKS"
+  69: KV_POOL_LOG_ENV_VAR_NAME = "TLLM_KV_POOL_LOG"
+  70: 
+  71: 
+  72: def load_kv_pool_log_enabled(env_var: str = KV_POOL_LOG_ENV_VAR_NAME) -> bool:
+  73:     """Parse the per-pool KV cache log switch, ignoring case and surrounding spaces.
+  74: 
+  75:     ``1``, ``true``, ``on`` and ``yes`` enable it; unset, empty, ``0``, ``false``, ``off`` and
+  76:     ``no`` do not. Any other value leaves it disabled with a warning.
+  77:     """
+--- _torch/pyexecutor/profiling.py:236 ---
+  234:             key = name.upper()
+  235:             if key == "CUDA_PROFILER":
+  236:                 # CUDA_PROFILER controls cudaProfilerStart/Stop only;
+  237:                 # it is not a torch.profiler activity.
+  238:                 continue
+  239:             if key in mapping and mapping[key] not in resolved:
+  240:                 resolved.append(mapping[key])
+  241:         return resolved
+  242: 
+  243:     # ---- HTTP-callable entry points --------------------------------
+  244: 
+  245:     def start_profile(
+  246:         self,
+  247:         output_dir: Optional[str] = None,
+--- _torch/pyexecutor/profiling.py:254 ---
+  252:         """Schedule a runtime profile window on every rank.
+  253: 
+  254:         Mirrors the env-var driven ``TLLM_PROFILE_START_STOP`` /
+  255:         ``TLLM_TORCH_PROFILE_TRACE`` path but is callable at runtime
+  256:         (e.g. from the ``trtllm-serve /start_profile`` HTTP handler).
+  257: 
+  258:         Runs on the caller thread (FastAPI worker thread / user
+  259:         thread). Atomically claims
+  260:         ``_runtime_profile_pending_start_iter`` under
+  261:         ``_profile_state_lock`` so a concurrent second call is
+  262:         rejected immediately, then broadcasts the config on rank 0 via
+  263:         the executor's request queue so every rank sees the same start.
+  264:         """
+  265:         # Reject overlapping profile windows. Check locally on the
+--- _torch/pyexecutor/profiling.py:788 ---
+  786: 
+  787:             self._calibrator.start()
+  788:             torch.cuda.cudart().cudaProfilerStart()
+  789:             if self._active_enable_torch_trace:
+  790:                 if self._torch_profiler is None:
+  791:                     self._torch_profiler = torch.profiler.profile(
+  792:                         activities=torch_activities, record_shapes=True, with_modules=True
+  793:                     )
+  794:                 self._torch_profiler.start()
+  795:             logger.info(f"Profiling started at iteration {iteration}.")
+  796:             self._window_open = True
+  797:             with self._profile_state_lock:
+  798:                 self._profile_enabled = True
+  799:                 # The scheduled start has arrived; clear the
+--- _torch/pyexecutor/py_executor.py:933 ---
+  931: 
+  932:         # Profile windows (runtime start_profile()/stop_profile() and the
+  933:         # TLLM_PROFILE_START_STOP environment variable) live in the
+  934:         # controller; the manager adds per-iteration timing and the
+  935:         # iteration log around them.
+  936:         self._profile_controller = ProfileController(
+  937:             rank=self.global_rank,
+  938:             current_iteration=lambda: self.iter_counter,
+  939:             is_warmup=lambda: self.is_warmup,
+  940:             broadcast_start=self._broadcast_profile_start,
+  941:             broadcast_stop=self._broadcast_profile_stop,
+  942:             pause_hang_detector=lambda:
+  943:             (self.hang_detector.pause()
+  944:              if self.hang_detector is not None else nullcontext()),
+--- _torch/pyexecutor/py_executor.py:3721 ---
+  3719:         """Start iteration-scoped profiling.
+  3720: 
+  3721:         Mirrors the functionality of the ``TLLM_PROFILE_START_STOP`` /
+  3722:         ``TLLM_TORCH_PROFILE_TRACE`` environment variables but is
+  3723:         triggerable at runtime (e.g. via ``trtllm-serve``'s
+  3724:         ``/start_profile`` HTTP endpoint).
+  3725: 
+  3726:         Args:
+  3727:             output_dir: Directory where chrome traces are written. If
+  3728:                 ``None``, falls back to the ``TLLM_TORCH_PROFILER_DIR``
+  3729:                 environment variable and finally to a temporary directory.
+  3730:             num_steps: Number of iterations to profile. If ``None``,
+  3731:                 profiling runs until ``stop_profile`` is called.
+  3732:             start_step: Additional iterations to skip before profiling
+--- _torch/visual_gen/profiler.py:14 ---
+  12: Two collectors share the same windows:
+  13: 
+  14: * ``cudaProfilerStart``/``cudaProfilerStop`` — the capture gate an attached
+  15:   Nsight Systems collector honours (``nsys profile -c cudaProfilerApi ...``).
+  16:   These calls do **not** start Nsight on their own; with no collector
+  17:   attached they are cheap no-ops.
+  18: * ``torch.profiler`` — a Kineto trace, exported as a Chrome trace when
+  19:   ``TLLM_TORCH_PROFILE_TRACE`` is set.
+  20: 
+  21: Both collectors use CUPTI, so an Nsight run and a torch-trace run should be
+  22: separate invocations.
+  23: """
+  24: 
+  25: import os
+--- _torch/visual_gen/profiler.py:45 ---
+  43: 
+  44:     Visual-gen-specific env var (separate from the LLM path's
+  45:     ``TLLM_PROFILE_START_STOP``). Use with ``nsys profile -c cudaProfilerApi ...``.
+  46: 
+  47:     Supported formats:
+  48: 
+  49:     * ``A-B``            – profile denoise steps A through B
+  50:     * ``A-B,C-D,...``    – multiple ranges; profiler toggles on/off per range
+  51:     * ``A,B,...``        – individual steps treated as single-step ranges
+  52:     * ``predenoise``     – profile from request start through denoise-loop
+  53:                            setup, including text encoding and latent
+  54:                            preparation. Single-shot.
+  55:     * ``postdenoise``    – profile from the end of a denoise loop to request
+  56:                            completion, covering VAE decode. Single-shot.
+--- _torch/visual_gen/profiler.py:68 ---
+  66:        Step indices are **per-denoise-loop**: each loop resets the counter to
+  67:        0, so e.g. ``0-4`` profiles steps 0-4 of *every* request. This differs
+  68:        from the LLM path's ``TLLM_PROFILE_START_STOP``, which indexes a global
+  69:        executor iteration counter (one forward pass services all in-flight
+  70:        requests, so there is no "per request" index). A multi-stage pipeline
+  71:        runs more than one denoise loop per request, so a numeric range opens
+  72:        one window per stage. A window never outlives its loop: a stop index
+  73:        past the loop's last step closes at the last step instead, so a
+  74:        numeric range only ever covers denoise work.
+  75: 
+  76:        ``predenoise`` and ``postdenoise`` are **single-shot per process**:
+  77:        they fire once around the first user request after warmup and do not
+  78:        re-arm on subsequent requests. Known limitation: ``postdenoise`` arms
+  79:        after the *first* denoise loop, so on a multi-stage pipeline its
+--- _torch/visual_gen/profiler.py:216 ---
+  214:         cudart = torch.cuda.cudart()
+  215:         try:
+  216:             cudart.cudaProfilerStart()
+  217:             if self._torch_profiler is not None:
+  218:                 self._torch_profiler.start()
+  219:         except RuntimeError:
+  220:             cudart.cudaProfilerStop()
+  221:             self._torch_profiler = None
+  222:             raise
+  223:         self._active = True
+  224:         if self.rank == 0:
+  225:             logger.info("CUDA profiler started")
+  226: 
+  227:     def close_window(self) -> None:
+--- llmapi/llm.py:1794 ---
+  1792:         """Start iteration-scoped profiling of the backend engine.
+  1793: 
+  1794:         Mirrors the ``TLLM_PROFILE_START_STOP`` / ``TLLM_TORCH_PROFILE_TRACE``
+  1795:         environment-variable behaviour but can be triggered at runtime (for
+  1796:         example via the ``trtllm-serve`` ``/start_profile`` HTTP endpoint).
+  1797: 
+  1798:         See ``PyExecutor.start_profile`` for full argument semantics.
+  1799: 
+  1800:         Args:
+  1801:             output_dir (str, optional): Directory where chrome traces are
+  1802:                 written. If ``None``, falls back to the
+  1803:                 ``TLLM_TORCH_PROFILER_DIR`` environment variable and finally
+  1804:                 to a temporary directory. Defaults to None.
+  1805:             num_steps (int, optional): Number of engine iterations to
+--- llmapi/llm.py:1815 ---
+  1813:                 activities to record. When ``CUDA_PROFILER`` is the only
+  1814:                 entry, ``torch.profiler`` is not started so only
+  1815:                 ``cudaProfilerStart``/``cudaProfilerStop`` brackets run,
+  1816:                 which is suitable for nsys capture. Defaults to None, which
+  1817:                 resolves to ``["CPU", "GPU"]``.
+  1818:         """
+  1819:         if not hasattr(self, "_executor") or self._executor is None:
+  1820:             raise RuntimeError(
+  1821:                 "LLM executor is not initialized; cannot start profiling.")
+  1822:         return self._executor.start_profile(output_dir=output_dir,
+  1823:                                             num_steps=num_steps,
+  1824:                                             start_step=start_step,
+  1825:                                             activities=activities)
+  1826: 
+--- tools/profiler/host_profile_tools/host_profiler.py:52 ---
+  50: # When set, line_profiler is only active during the specified iterations.
+  51: # When NOT set, line_profiler is active for the entire event loop.
+  52: PROFILE_START_STOP_ENV_VAR = "TLLM_PROFILE_START_STOP"
+  53: 
+  54: 
+  55: @dataclass
+  56: class ProfileTarget:
+  57:     """Represents a function to be profiled.
+  58: 
+  59:     Supports both class methods and standalone module-level functions.
+  60: 
+  61:     Examples:
+  62:         Class method:
+  63:             ProfileTarget("module.path", "ClassName", "method_name")
+--- tools/profiler/host_profile_tools/host_profiler.py:421 ---
+  419:         self._tracing_active = False
+  420: 
+  421:         # Parse iteration ranges from TLLM_PROFILE_START_STOP.
+  422:         # When set, profiling is only active during the specified iterations.
+  423:         self._profile_start_iters, self._profile_stop_iters = self._parse_iteration_ranges()
+  424:         self._iteration_aware = bool(self._profile_start_iters or self._profile_stop_iters)
+  425: 
+  426:         # Add default targets if requested
+  427:         if use_defaults:
+  428:             self.targets.extend(DEFAULT_PROFILE_TARGETS)
+  429: 
+  430:         # Add custom targets
+  431:         if targets:
+  432:             self.targets.extend(targets)
+--- tools/profiler/host_profile_tools/host_profiler.py:439 ---
+  437:     @staticmethod
+  438:     def _parse_iteration_ranges():
+  439:         """Parse TLLM_PROFILE_START_STOP env var into start/stop iteration sets.
+  440: 
+  441:         Format: "start-stop" or "start1-stop1,start2-stop2" or single "iter"
+  442:         Returns:
+  443:             Tuple of (frozenset of start iters, frozenset of stop iters)
+  444:         """
+  445:         spans = os.environ.get(PROFILE_START_STOP_ENV_VAR, None)
+  446:         starts, stops = [], []
+  447: 
+  448:         if spans:
+  449:             for span in spans.split(","):
+  450:                 try:
+--- tools/profiler/host_profile_tools/host_profiler.py:728 ---
+  726:         """Notify the profiler of the current iteration for iteration-aware profiling.
+  727: 
+  728:         When TLLM_PROFILE_START_STOP is set, this method toggles line_profiler
+  729:         tracing on/off at the specified iteration boundaries — matching the same
+  730:         semantics used by the nsys/cudaProfiler integration.
+  731: 
+  732:         When TLLM_PROFILE_START_STOP is NOT set, this is a no-op (profiling runs
+  733:         for the entire event loop).
+  734: 
+  735:         Should be called once per iteration from the executor event loop.
+  736: 
+  737:         Args:
+  738:             iter_counter: The current iteration number.
+  739:         """
+--- tools/profiler/host_profile_tools/host_profiler.py:732 ---
+  730:         semantics used by the nsys/cudaProfiler integration.
+  731: 
+  732:         When TLLM_PROFILE_START_STOP is NOT set, this is a no-op (profiling runs
+  733:         for the entire event loop).
+  734: 
+  735:         Should be called once per iteration from the executor event loop.
+  736: 
+  737:         Args:
+  738:             iter_counter: The current iteration number.
+  739:         """
+  740:         if not self._iteration_aware or self._line_profiler is None:
+  741:             return
+  742: 
+  743:         if iter_counter in self._profile_stop_iters and self._tracing_active:
+
+=============
+== PyTorch ==
+=============
+
+NVIDIA Release 26.09 (build 453215200)
+PyTorch Version 2.14.0a0+b2c75dd
+Container image Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+Copyright (c) 2014-2024 Facebook Inc.
+Copyright (c) 2011-2014 Idiap Research Institute (Ronan Collobert)
+Copyright (c) 2012-2014 Deepmind Technologies    (Koray Kavukcuoglu)
+Copyright (c) 2011-2012 NEC Laboratories America (Koray Kavukcuoglu)
+Copyright (c) 2011-2013 NYU                      (Clement Farabet)
+Copyright (c) 2006-2010 NEC Laboratories America (Ronan Collobert, Leon Bottou, Iain Melvin, Jason Weston)
+Copyright (c) 2006      Idiap Research Institute (Samy Bengio)
+Copyright (c) 2001-2004 Idiap Research Institute (Ronan Collobert, Samy Bengio, Johnny Mariethoz)
+Copyright (c) 2015      Google Inc.
+Copyright (c) 2015      Yangqing Jia
+Copyright (c) 2013-2016 The Caffe contributors
+All rights reserved.
+
+Various files include modifications (c) NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
+
+GOVERNING TERMS: The software and materials are governed by the NVIDIA Software License Agreement
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/)
+and the Product-Specific Terms for NVIDIA AI Products
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/product-specific-terms-for-ai-products/).
+
+[SMOKE-NCU] Running: ncu --clock-control none --metrics sm__throughput.avg.pct_of_peak_sustained_elapsed,dram__throughput.avg.pct_of_peak_sustained_elapsed --launch-skip 2 --launch-count 1 --csv python3 /tmp/smoke_gemm.py
+==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.
+==PROF== Connected to process 166 (/usr/bin/python3.12)
+Checksum: 48.25
+==PROF== Disconnected from process 166
+"ID","Process ID","Process Name","Host Name","Kernel Name","Context","Stream","Block Size","Grid Size","Device","CC","Section Name","Metric Name","Metric Unit","Metric Value"
+"0","166","python3.12","127.0.0.1","nvjet_sm103_tst_128x256_64x6_2x2f_2cta_h_bz_NNT","1","7","(256, 1, 1)","(512, 1, 1)","0","10.3","Command line profiler metrics","dram__throughput.avg.pct_of_peak_sustained_elapsed","%","14.14"
+"0","166","python3.12","127.0.0.1","nvjet_sm103_tst_128x256_64x6_2x2f_2cta_h_bz_NNT","1","7","(256, 1, 1)","(512, 1, 1)","0","10.3","Command line profiler metrics","sm__throughput.avg.pct_of_peak_sustained_elapsed","%","77.08"
+
+
+[NCU_OK] Hardware PMU counters verified with --clock-control none!
+Stopping app - local entrypoint completed.
+✓ App completed. View run at https://modal.com/apps/softmaxxer101/main/ap-RAT4sZw2hsmtD55rdkeTs3

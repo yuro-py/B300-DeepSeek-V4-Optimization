@@ -1,0 +1,78 @@
+[
+  {
+    "prompt": "Prove that sqrt(2) is irrational in 4 concise bullet points.",
+    "response": {
+      "id": "chatcmpl-ab9445aed5684133bedd3dca8096d1cb",
+      "object": "chat.completion",
+      "created": 1796745431,
+      "model": "DeepSeek-V4-Flash-NVFP4",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "- Assume \\(\\sqrt{2}\\) is rational, so \\(\\sqrt{2} = \\frac{a}{b}\\) in lowest terms, with \\(a, b\\) integers, \\(b \\neq 0\\).\n- Squaring gives \\(2 = \\frac{a^2}{b^2}\\), so \\(a^2 = 2b^2\\), meaning \\(a^2\\) is even, hence \\(a\\) is even.\n- Write \\(a = 2k\\); then \\(4k^2 = 2b^2\\) simplifies to \\(b^2 = 2k^2\\), so \\(b^2",
+            "reasoning_content": "",
+            "reasoning": null,
+            "tool_calls": []
+          },
+          "logprobs": null,
+          "finish_reason": "length",
+          "stop_reason": null,
+          "mm_embedding_handle": null,
+          "token_ids": null,
+          "disaggregated_params": null,
+          "avg_decoded_tokens_per_iter": 1.0
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 20,
+        "total_tokens": 148,
+        "completion_tokens": 128,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "prompt_token_ids": null,
+      "prompt_token_ids_b64": null
+    }
+  },
+  {
+    "prompt": "Explain why paged KV caching reduces memory fragmentation compared to contiguous allocation in 3 sentences.",
+    "response": {
+      "id": "chatcmpl-6bbb00e7674845a8b30342c6511923ae",
+      "object": "chat.completion",
+      "created": 1796745432,
+      "model": "DeepSeek-V4-Flash-NVFP4",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "Paged KV caching allocates memory in fixed-size blocks (pages) rather than variable-length contiguous segments, which naturally prevents the creation of small, unusable gaps between allocations. When a KV cache grows or shrinks, only individual pages are added or freed, avoiding the need to find a single large contiguous block and thus eliminating external fragmentation. This page-based approach also simplifies reuse, as any free page can be immediately assigned to any request without requiring compaction or defragmentation.",
+            "reasoning_content": "",
+            "reasoning": null,
+            "tool_calls": []
+          },
+          "logprobs": null,
+          "finish_reason": "stop",
+          "stop_reason": null,
+          "mm_embedding_handle": null,
+          "token_ids": null,
+          "disaggregated_params": null,
+          "avg_decoded_tokens_per_iter": 1.0
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 22,
+        "total_tokens": 118,
+        "completion_tokens": 96,
+        "prompt_tokens_details": {
+          "cached_tokens": 2
+        }
+      },
+      "prompt_token_ids": null,
+      "prompt_token_ids_b64": null
+    }
+  }
+]

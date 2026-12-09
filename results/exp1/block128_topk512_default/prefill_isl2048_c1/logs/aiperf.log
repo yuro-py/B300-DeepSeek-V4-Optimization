@@ -1,0 +1,4 @@
+2026-12-08 13:55:55.462 - aiperf.cli_runner._single_run - INFO - Starting AIPerf System
+2026-12-08 13:55:55.469 - aiperf.config.resolution.resolvers - INFO - [OK] Tokenizer /weights/DeepSeek-V4-Flash-NVFP4 detected
+2026-12-08 13:55:55.470 - aiperf.config.resolution.resolvers - INFO - 1 tokenizer validated | 0.0s
+2026-12-08 13:55:55.473 - aiperf.config.resolution.resolvers - INFO - Prefetching 1 tokenizer into HF cache...

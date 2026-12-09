@@ -1,0 +1,105 @@
+13:55:55.462 INFO     Starting AIPerf System (_single_run.py:82)
+13:55:55.469 INFO     [OK] Tokenizer /weights/DeepSeek-V4-Flash-NVFP4 detected (tokenizer_display.py:297)
+13:55:55.470 INFO     1 tokenizer validated | 0.0s (tokenizer_display.py:306)
+13:55:55.473 INFO     Prefetching 1 tokenizer into HF cache... (tokenizer_validator.py:129)
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/auto/configuration_auto.py", line 1514, in from_pretrained
+    config_class = CONFIG_MAPPING[config_dict["model_type"]]
+                   ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/auto/configuration_auto.py", line 1214, in __getitem__
+    raise KeyError(key)
+KeyError: 'deepseek_v4'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/auto/tokenization_auto.py", line 684, in from_pretrained
+    config = AutoConfig.from_pretrained(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/auto/configuration_auto.py", line 1516, in from_pretrained
+    raise ValueError(
+ValueError: The checkpoint you are trying to load has model type `deepseek_v4` but Transformers does not recognize this architecture. This could be because of an issue with the checkpoint, or because your version of Transformers is out of date.
+
+You can update Transformers with the command `pip install --upgrade transformers`. If this does not work, and the checkpoint is very new, then there may not be a release version that supports this model yet. In this case, you can get the most up-to-date code by installing Transformers from source with the command `pip install git+https://github.com/huggingface/transformers.git`
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/aiperf/common/tokenizer.py", line 536, in from_pretrained
+    return cls._load_from_hub(
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/aiperf/common/tokenizer.py", line 602, in _load_from_hub
+    AutoTokenizer.from_pretrained(
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/auto/tokenization_auto.py", line 688, in from_pretrained
+    config = PreTrainedConfig.from_pretrained(pretrained_model_name_or_path, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/configuration_utils.py", line 650, in from_pretrained
+    return cls.from_dict(config_dict, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/configuration_utils.py", line 827, in from_dict
+    config = cls(**config_dict)
+             ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/huggingface_hub/dataclasses.py", line 275, in init_with_validate
+    initial_init(self, *args, **kwargs)  # type: ignore [call-arg]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/huggingface_hub/dataclasses.py", line 190, in __init__
+    self.__post_init__(**additional_kwargs)
+  File "/usr/local/lib/python3.12/dist-packages/transformers/configuration_utils.py", line 273, in __post_init__
+    kwargs = self.convert_rope_params_to_dict(**kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_rope_utils.py", line 724, in convert_rope_params_to_dict
+    self.standardize_rope_params()
+  File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_rope_utils.py", line 758, in standardize_rope_params
+    self.rope_parameters.setdefault("original_max_position_embeddings", self.max_position_embeddings)
+                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/configuration_utils.py", line 422, in __getattribute__
+    return super().__getattribute__(key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'PreTrainedConfig' object has no attribute 'max_position_embeddings'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/concurrent/futures/process.py", line 263, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/aiperf/common/tokenizer_validator.py", line 66, in _cache_tokenizer
+    Tokenizer.from_pretrained(
+  File "/usr/local/lib/python3.12/dist-packages/aiperf/common/tokenizer.py", line 549, in from_pretrained
+    raise TokenizerError(
+aiperf.common.exceptions.TokenizerError: Failed to load tokenizer '/weights/DeepSeek-V4-Flash-NVFP4': AttributeError: 'PreTrainedConfig' object has no attribute 'max_position_embeddings'
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/aiperf/common/tokenizer_validator.py", line 145, in _prefetch_tokenizers
+    _, elapsed = future.result()
+                 ^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+aiperf.common.exceptions.TokenizerError: Failed to load tokenizer '/weights/DeepSeek-V4-Flash-NVFP4': AttributeError: 'PreTrainedConfig' object has no attribute 'max_position_embeddings'
+
+╭──────────────────────────── Tokenizer Load Error ────────────────────────────╮
+│                                                                              │
+│  Failed to load tokenizer '/weights/DeepSeek-V4-Flash-NVFP4'                 │
+│                                                                              │
+│  AIPerf needs a tokenizer for accurate client-side token counting and        │
+│  synthetic prompt generation.                                                │
+│                                                                              │
+│  Possible Causes:                                                            │
+│    • Tokenizer configuration or validation error                             │
+│                                                                              │
+│  Investigation Steps:                                                        │
+│    1. Check error message for details                                        │
+│                                                                              │
+│  Suggested Fixes:                                                            │
+│    • Review the error cause for specific instructions                        │
+│    • Skip tokenizer (non-synthetic data only): --use-server-token-count      │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯

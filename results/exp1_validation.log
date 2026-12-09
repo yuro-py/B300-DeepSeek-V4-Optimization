@@ -1,0 +1,251 @@
+warning: `VIRTUAL_ENV=/home/alis/project/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+✓ Initialized. View run at https://modal.com/apps/softmaxxer101/main/ap-MsdZ3n2zGp6yR0pHCANBCq
+Building image im-MoUx4YQboBG1FfHOy4XGpj
+
+=> Step 0: FROM base
+
+=> Step 1: ENV CUDA_DEVICE_ORDER=PCI_BUS_ID
+
+=> Step 2: ENV PYTHONUNBUFFERED=1
+
+=> Step 3: ENV OMPI_MCA_pml=ob1
+
+=> Step 4: ENV OMPI_MCA_btl=self,tcp
+
+=> Step 5: ENV OMPI_MCA_oob_tcp_if_include=eth0
+
+=> Step 6: ENV OMPI_MCA_btl_tcp_if_include=eth0
+Saving image...
+Image saved, took 2.81s
+
+Built image im-MoUx4YQboBG1FfHOy4XGpj in 6.55s
+
+
+✓ Created objects.
+├── ✓ Uploaded /home/alis/project/B300-DeepSeek-V4-Optimization/scripts/02_run_experiments.py
+├── ✓ Uploaded /home/alis/project/B300-DeepSeek-V4-Optimization/scripts/modal_common.py
+├── ✓ Created Function b300_smoke.
+└── ✓ Created Function run_exp1_configuration.
+[VALIDATE] block128_topk512_default
+
+=============
+== PyTorch ==
+=============
+
+NVIDIA Release 26.09 (build 453215200)
+PyTorch Version 2.14.0a0+b2c75dd
+Container image Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+Copyright (c) 2014-2024 Facebook Inc.
+Copyright (c) 2011-2014 Idiap Research Institute (Ronan Collobert)
+Copyright (c) 2012-2014 Deepmind Technologies    (Koray Kavukcuoglu)
+Copyright (c) 2011-2012 NEC Laboratories America (Koray Kavukcuoglu)
+Copyright (c) 2011-2013 NYU                      (Clement Farabet)
+Copyright (c) 2006-2010 NEC Laboratories America (Ronan Collobert, Leon Bottou, Iain Melvin, Jason Weston)
+Copyright (c) 2006      Idiap Research Institute (Samy Bengio)
+Copyright (c) 2001-2004 Idiap Research Institute (Ronan Collobert, Samy Bengio, Johnny Mariethoz)
+Copyright (c) 2015      Google Inc.
+Copyright (c) 2015      Yangqing Jia
+Copyright (c) 2013-2016 The Caffe contributors
+All rights reserved.
+
+Various files include modifications (c) NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
+
+GOVERNING TERMS: The software and materials are governed by the NVIDIA Software License Agreement
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/)
+and the Product-Specific Terms for NVIDIA AI Products
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/product-specific-terms-for-ai-products/).
+
+[EXP1] block128_topk512_default
+[EXP1] GPU: NVIDIA B300 SXM6 AC
+[OK] TRT-LLM server ready
+
+COMMAND: aiperf profile --model /weights/DeepSeek-V4-Flash-NVFP4 --tokenizer /weights/DeepSeek-V4-Flash-NVFP4 --endpoint-type chat --endpoint /v1/chat/completions --url http://127.0.0.1:8000 --streaming --synthetic-input-tokens-mean 2048 --synthetic-input-tokens-stddev 0 --output-tokens-mean 1 --output-tokens-stddev 0 --concurrency 1 --request-count 12 --warmup-request-count 2 --random-seed 42 --artifact-dir /artifacts/exp1/block128_topk512_default/prefill_isl2048_c1 --export-level records --ui simple
+13:55:55.462 INFO     Starting AIPerf System (_single_run.py:82)
+13:55:55.469 INFO     [OK] Tokenizer /weights/DeepSeek-V4-Flash-NVFP4 detected (tokenizer_display.py:297)
+13:55:55.470 INFO     1 tokenizer validated | 0.0s (tokenizer_display.py:306)
+13:55:55.473 INFO     Prefetching 1 tokenizer into HF cache... (tokenizer_validator.py:129)
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/auto/configuration_auto.py", line 1514, in from_pretrained
+    config_class = CONFIG_MAPPING[config_dict["model_type"]]
+                   ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/auto/configuration_auto.py", line 1214, in __getitem__
+    raise KeyError(key)
+KeyError: 'deepseek_v4'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/auto/tokenization_auto.py", line 684, in from_pretrained
+    config = AutoConfig.from_pretrained(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/auto/configuration_auto.py", line 1516, in from_pretrained
+    raise ValueError(
+ValueError: The checkpoint you are trying to load has model type `deepseek_v4` but Transformers does not recognize this architecture. This could be because of an issue with the checkpoint, or because your version of Transformers is out of date.
+
+You can update Transformers with the command `pip install --upgrade transformers`. If this does not work, and the checkpoint is very new, then there may not be a release version that supports this model yet. In this case, you can get the most up-to-date code by installing Transformers from source with the command `pip install git+https://github.com/huggingface/transformers.git`
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/aiperf/common/tokenizer.py", line 536, in from_pretrained
+    return cls._load_from_hub(
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/aiperf/common/tokenizer.py", line 602, in _load_from_hub
+    AutoTokenizer.from_pretrained(
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/auto/tokenization_auto.py", line 688, in from_pretrained
+    config = PreTrainedConfig.from_pretrained(pretrained_model_name_or_path, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/configuration_utils.py", line 650, in from_pretrained
+    return cls.from_dict(config_dict, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/configuration_utils.py", line 827, in from_dict
+    config = cls(**config_dict)
+             ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/huggingface_hub/dataclasses.py", line 275, in init_with_validate
+    initial_init(self, *args, **kwargs)  # type: ignore [call-arg]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/huggingface_hub/dataclasses.py", line 190, in __init__
+    self.__post_init__(**additional_kwargs)
+  File "/usr/local/lib/python3.12/dist-packages/transformers/configuration_utils.py", line 273, in __post_init__
+    kwargs = self.convert_rope_params_to_dict(**kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_rope_utils.py", line 724, in convert_rope_params_to_dict
+    self.standardize_rope_params()
+  File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_rope_utils.py", line 758, in standardize_rope_params
+    self.rope_parameters.setdefault("original_max_position_embeddings", self.max_position_embeddings)
+                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/configuration_utils.py", line 422, in __getattribute__
+    return super().__getattribute__(key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'PreTrainedConfig' object has no attribute 'max_position_embeddings'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/concurrent/futures/process.py", line 263, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/aiperf/common/tokenizer_validator.py", line 66, in _cache_tokenizer
+    Tokenizer.from_pretrained(
+  File "/usr/local/lib/python3.12/dist-packages/aiperf/common/tokenizer.py", line 549, in from_pretrained
+    raise TokenizerError(
+aiperf.common.exceptions.TokenizerError: Failed to load tokenizer '/weights/DeepSeek-V4-Flash-NVFP4': AttributeError: 'PreTrainedConfig' object has no attribute 'max_position_embeddings'
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/aiperf/common/tokenizer_validator.py", line 145, in _prefetch_tokenizers
+    _, elapsed = future.result()
+                 ^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+aiperf.common.exceptions.TokenizerError: Failed to load tokenizer '/weights/DeepSeek-V4-Flash-NVFP4': AttributeError: 'PreTrainedConfig' object has no attribute 'max_position_embeddings'
+
+╭──────────────────────────── Tokenizer Load Error ────────────────────────────╮
+│                                                                              │
+│  Failed to load tokenizer '/weights/DeepSeek-V4-Flash-NVFP4'                 │
+│                                                                              │
+│  AIPerf needs a tokenizer for accurate client-side token counting and        │
+│  synthetic prompt generation.                                                │
+│                                                                              │
+│  Possible Causes:                                                            │
+│    • Tokenizer configuration or validation error                             │
+│                                                                              │
+│  Investigation Steps:                                                        │
+│    1. Check error message for details                                        │
+│                                                                              │
+│  Suggested Fixes:                                                            │
+│    • Review the error cause for specific instructions                        │
+│    • Skip tokenizer (non-synthetic data only): --use-server-token-count      │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+[OK] Committed block128_topk512_default
+Traceback (most recent call last):
+  File "/pkg/modal/_runtime/container_io_manager.py", line 1000, in handle_input_exception
+    yield
+  File "/pkg/modal/_container_entrypoint.py", line 189, in run_input_sync
+    values = io_context.call_function_sync()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/pkg/modal/_runtime/container_io_manager.py", line 275, in call_function_sync
+    expected_value_or_values = self.finalized_function.callable(*args, **kwargs)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/02_run_experiments.py", line 234, in run_exp1_configuration
+    aiprof(
+  File "/root/02_run_experiments.py", line 87, in aiprof
+    return run(cmd, log=f"{artifact_dir}/{label}.log", timeout=600)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/02_run_experiments.py", line 45, in run
+    raise RuntimeError(
+RuntimeError: Command failed (1): aiperf profile --model /weights/DeepSeek-V4-Flash-NVFP4 --tokenizer /weights/DeepSeek-V4-Flash-NVFP4 --endpoint-type chat --endpoint /v1/chat/completions --url http://127.0.0.1:8000 --streaming --synthetic-input-tokens-mean 2048 --synthetic-input-tokens-stddev 0 --output-tokens-mean 1 --output-tokens-stddev 0 --concurrency 1 --request-count 12 --warmup-request-count 2 --random-seed 42 --artifact-dir /artifacts/exp1/block128_topk512_default/prefill_isl2048_c1 --export-level records --ui simple
+Stopping app - uncaught exception raised locally: RuntimeError('Command failed (1): aiperf profile --model /weights/DeepSeek-V4-Flash-NVFP4 --tokenizer /weights/DeepSeek-V4-Flash-NVFP4 --endpoint-type chat --endpoint /v1/chat/completions --url http://127.0.0.1:8000 --streaming --synthetic-input-tokens-mean 2048 --synthetic-input-tokens-stddev 0 --output-tokens-mean 1 --output-tokens-stddev 0 --concurrency 1 --request-count 12 --warmup-request-count 2 --random-seed 42 --artifact-dir /artifacts/exp1/block128_topk512_default/prefill_isl2048_c1 --export-level records --ui simple').
+╭─────────────────────────────── Traceback (most recent call last) ────────────────────────────────╮
+│ /home/alis/project/B300-DeepSeek-V4-Optimization/scripts/02_run_experiments.py:308 in            │
+│ validate_first_attention_config                                                                  │
+│                                                                                                  │
+│   307 │   print("[VALIDATE] block128_topk512_default", flush=True)                               │
+│ ❱ 308 │   run_exp1_configuration.remote(128, 512, False)                                         │
+│   309 │   print("[VALIDATE] First attention configuration completed.", flush=True)               │
+│                                                                                                  │
+│ /home/alis/project/B300-DeepSeek-V4-Optimization/.venv/lib/python3.12/site-packages/modal/_objec │
+│ t.py:49 in wrapped                                                                               │
+│                                                                                                  │
+│    48 │   │   await self.hydrate()                                                               │
+│ ❱  49 │   │   return await method(self, *args, **kwargs)                                         │
+│    50                                                                                            │
+│                                                                                                  │
+│ /home/alis/project/B300-DeepSeek-V4-Optimization/.venv/lib/python3.12/site-packages/modal/_funct │
+│ ions.py:2106 in remote                                                                           │
+│                                                                                                  │
+│   2105 │   │                                                                                     │
+│ ❱ 2106 │   │   return await self._call_function(args, kwargs)                                    │
+│   2107                                                                                           │
+│                                                                                                  │
+│ /home/alis/project/B300-DeepSeek-V4-Optimization/.venv/lib/python3.12/site-packages/modal/_funct │
+│ ions.py:2041 in _call_function                                                                   │
+│                                                                                                  │
+│   2040 │   │                                                                                     │
+│ ❱ 2041 │   │   return await invocation.run_function()                                            │
+│   2042                                                                                           │
+│                                                                                                  │
+│ /home/alis/project/B300-DeepSeek-V4-Optimization/.venv/lib/python3.12/site-packages/modal/_funct │
+│ ions.py:456 in run_function                                                                      │
+│                                                                                                  │
+│    455 │   │   │   # No more retries left.                                                       │
+│ ❱  456 │   │   │   return await _process_result(                                                 │
+│    457 │   │   │   │   await_response.output.result, await_response.output.data_format, self.cl  │
+│                                                                                                  │
+│ /home/alis/project/B300-DeepSeek-V4-Optimization/.venv/lib/python3.12/site-packages/modal/_utils │
+│ /function_utils.py:588 in _process_result                                                        │
+│                                                                                                  │
+│   587 │   │   │                                                                                  │
+│ ❱ 588 │   │   │   raise exc_with_hints(exc)                                                      │
+│   589                                                                                            │
+│                                                                                                  │
+│               ...Remote call to Modal Function (ta-01M9AYADVAA8F0P9CX9KG02DKR)...                │
+│                                                                                                  │
+│ /root/02_run_experiments.py:234 in run_exp1_configuration                                        │
+│                                                                                                  │
+│ ❱ 234 aiprof(                                                                                    │
+│                                                                                                  │
+│                                                                                                  │
+│ /root/02_run_experiments.py:87 in aiprof                                                         │
+│                                                                                                  │
+│ ❱ 87 return run(cmd, log=f"{artifact_dir}/{label}.log", timeout=600)                             │
+│                                                                                                  │
+│                                                                                                  │
+│ /root/02_run_experiments.py:45 in run                                                            │
+│                                                                                                  │
+│ ❱ 45 raise RuntimeError(                                                                         │
+│                                                                                                  │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+RuntimeError: Command failed (1): aiperf profile --model /weights/DeepSeek-V4-Flash-NVFP4 --tokenizer /weights/DeepSeek-V4-Flash-NVFP4 --endpoint-type chat --endpoint 
+/v1/chat/completions --url http://127.0.0.1:8000 --streaming --synthetic-input-tokens-mean 2048 --synthetic-input-tokens-stddev 0 --output-tokens-mean 1 
+--output-tokens-stddev 0 --concurrency 1 --request-count 12 --warmup-request-count 2 --random-seed 42 --artifact-dir 
+/artifacts/exp1/block128_topk512_default/prefill_isl2048_c1 --export-level records --ui simple

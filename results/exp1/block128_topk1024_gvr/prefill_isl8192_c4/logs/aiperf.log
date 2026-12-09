@@ -1,0 +1,98 @@
+2026-12-08 15:58:05.963 - aiperf.cli_runner._single_run - INFO - Starting AIPerf System
+2026-12-08 15:58:05.967 - aiperf.config.resolution.resolvers - INFO - [OK] Tokenizer /tmp/deepseek_v4_tokenizer detected
+2026-12-08 15:58:05.968 - aiperf.config.resolution.resolvers - INFO - 1 tokenizer validated | 0.0s
+2026-12-08 15:58:05.969 - aiperf.config.resolution.resolvers - INFO - Prefetching 1 tokenizer into HF cache...
+2026-12-08 15:58:11.324 - aiperf.config.resolution.resolvers - INFO -   Cached /tmp/deepseek_v4_tokenizer (5.34s)
+2026-12-08 15:58:11.368 - aiperf.config.resolution.resolvers - INFO - 1 tokenizer cached • 5.4s
+2026-12-08 15:58:11.512 - aiperf - WARNING - Using --osl without ignore_eos or min_tokens in --extra-inputs. Output sequence length cannot be guaranteed unless the server honors these parameters. Consider: --extra-inputs ignore_eos:true (generate until max_tokens) or --extra-inputs min_tokens:<value> (set minimum output length).
+2026-12-08 15:58:11.688 - system_controller - INFO - Server metrics disabled via --no-server-metrics
+2026-12-08 15:58:11.717 - _ServiceRegistry - INFO - Registered: Worker_Manager ('worker_manager') [0/0]
+2026-12-08 15:58:11.718 - system_controller - INFO - Registered Worker Manager (id: 'worker_manager')
+2026-12-08 15:58:11.723 - _ServiceRegistry - INFO - Registered: Dataset_Manager ('dataset_manager') [0/0]
+2026-12-08 15:58:11.723 - system_controller - INFO - Registered Dataset Manager (id: 'dataset_manager')
+2026-12-08 15:58:11.729 - _ServiceRegistry - INFO - Registered: Gpu_Telemetry_Manager ('gpu_telemetry_manager') [0/0]
+2026-12-08 15:58:11.729 - system_controller - INFO - Registered Gpu Telemetry Manager (id: 'gpu_telemetry_manager')
+2026-12-08 15:58:11.731 - GPUTelemetryJSONLWriter_a73e36d4 - INFO - GPU telemetry export enabled: /__modal/volumes/vo-1YdvIkOalBbJf3CnPpOR7b/exp1/block128_topk1024_gvr/prefill_isl8192_c4/gpu_telemetry_export.jsonl
+2026-12-08 15:58:11.740 - OTelMetricsResultsProcessor_7c3efcd9 - INFO - Telemetry streaming is disabled (set --otel-url and/or --mlflow-tracking-uri to enable)
+2026-12-08 15:58:11.741 - RecordExportJSONLWriter_8b66104c - INFO - Record metrics export enabled: /__modal/volumes/vo-1YdvIkOalBbJf3CnPpOR7b/exp1/block128_topk1024_gvr/prefill_isl8192_c4/profile_export.jsonl
+2026-12-08 15:58:11.753 - _ServiceRegistry - INFO - Registered: Records_Manager ('records_manager') [0/0]
+2026-12-08 15:58:11.753 - system_controller - INFO - Registered Records Manager (id: 'records_manager')
+2026-12-08 15:58:11.754 - system_controller - INFO - Registered Records Manager (id: 'records_manager')
+2026-12-08 15:58:11.813 - system_controller - INFO - Registered Worker Manager (id: 'worker_manager')
+2026-12-08 15:58:11.885 - system_controller - INFO - Registered Dataset Manager (id: 'dataset_manager')
+2026-12-08 15:58:11.889 - system_controller - INFO - Registered Gpu Telemetry Manager (id: 'gpu_telemetry_manager')
+2026-12-08 15:58:11.953 - _ServiceRegistry - INFO - Registered: Record_Processor ('record_processor_9cd1a3b4') [0/0]
+2026-12-08 15:58:11.953 - system_controller - INFO - Registered Record Processor (id: 'record_processor_9cd1a3b4')
+2026-12-08 15:58:12.042 - _ServiceRegistry - INFO - Registered: Timing_Manager ('timing_manager') [0/0]
+2026-12-08 15:58:12.043 - system_controller - INFO - Registered Timing Manager (id: 'timing_manager')
+2026-12-08 15:58:12.051 - system_controller - INFO - Registered Record Processor (id: 'record_processor_9cd1a3b4')
+2026-12-08 15:58:12.119 - _ServiceRegistry - INFO - Registered: Worker ('worker_a02f5c43') [0/0]
+2026-12-08 15:58:12.120 - system_controller - INFO - Registered Worker (id: 'worker_a02f5c43')
+2026-12-08 15:58:12.142 - system_controller - INFO - Registered Timing Manager (id: 'timing_manager')
+2026-12-08 15:58:12.161 - _ServiceRegistry - INFO - Registered: Worker ('worker_d1b5a101') [0/0]
+2026-12-08 15:58:12.161 - system_controller - INFO - Registered Worker (id: 'worker_d1b5a101')
+2026-12-08 15:58:12.197 - system_controller - INFO - System state: initializing -> configuring
+2026-12-08 15:58:12.198 - system_controller - INFO - AIPerf System is CONFIGURING
+2026-12-08 15:58:12.199 - system_controller - INFO - Configuring all services to start profiling
+2026-12-08 15:58:12.201 - timing_manager - INFO - Waiting for dataset to be configured before configuring timing
+2026-12-08 15:58:12.201 - InferenceResultParser_9fc1ae3b - INFO - Configuring tokenizers for inference result parser (resolve_alias: True)
+2026-12-08 15:58:12.202 - dataset_manager - INFO - Configuring tokenizer(s) for dataset manager
+2026-12-08 15:58:12.219 - system_controller - INFO - Registered Worker (id: 'worker_a02f5c43')
+2026-12-08 15:58:12.227 - _ServiceRegistry - INFO - Registered: Worker ('worker_1b2e59b7') [0/0]
+2026-12-08 15:58:12.228 - system_controller - INFO - Registered Worker (id: 'worker_1b2e59b7')
+2026-12-08 15:58:12.247 - gpu_telemetry_manager - WARNING - GPU Telemetry: http://localhost:9400/metrics is not reachable
+2026-12-08 15:58:12.250 - gpu_telemetry_manager - WARNING - GPU Telemetry: http://localhost:9401/metrics is not reachable
+2026-12-08 15:58:12.252 - system_controller - INFO - DCGM telemetry skipped: no telemetry sources reachable
+2026-12-08 15:58:12.252 - _ServiceRegistry - INFO - Registered: Worker ('worker_5189521a') [0/0]
+2026-12-08 15:58:12.252 - system_controller - INFO - Registered Worker (id: 'worker_5189521a')
+2026-12-08 15:58:12.261 - system_controller - INFO - Registered Worker (id: 'worker_d1b5a101')
+2026-12-08 15:58:12.320 - system_controller - INFO - Registered Worker (id: 'worker_1b2e59b7')
+2026-12-08 15:58:12.352 - system_controller - INFO - Registered Worker (id: 'worker_5189521a')
+2026-12-08 15:58:21.565 - InferenceResultParser_9fc1ae3b - INFO - Initialized tokenizers: {'DeepSeek-V4-Flash-NVFP4': {'class': 'TokenizersBackend', 'name_or_path': '/tmp/deepseek_v4_tokenizer'}} in 9.36 seconds
+2026-12-08 15:58:21.589 - dataset_manager - INFO - Tokenizer(s) configured in 9.39 seconds
+2026-12-08 15:58:21.590 - dataset_manager - INFO - Configuring dataset for dataset_manager
+2026-12-08 15:58:21.998 - MemoryMapDatasetBackingStore_70fa191c - INFO - Memory-mapped backing store initialized (streaming to /tmp/aiperf_mmap_82f64e773669/dataset.dat)
+2026-12-08 15:58:22.005 - MemoryMapDatasetBackingStore_70fa191c - INFO - Data file finalized: 8 conversations, 0.27 MB
+2026-12-08 15:58:22.006 - MemoryMapDatasetBackingStore_70fa191c - INFO - Index file created: /tmp/aiperf_mmap_82f64e773669/index.dat
+2026-12-08 15:58:22.006 - dataset_manager - INFO - Backing store finalized: client_type=DatasetClientStoreType.MEMORY_MAP format=MemoryMapFormat.CONVERSATION data_file_path=PosixPath('/tmp/aiperf_mmap_82f64e773669/dataset.dat') index_file_path=PosixPath('/tmp/aiperf_mmap_82f64e773669/index.dat') conversation_count=8 total_size_bytes=287789 compressed=False compressed_data_file_path=None compressed_index_file_path=None compressed_size_bytes=0
+2026-12-08 15:58:22.007 - dataset_manager - INFO - sampling strategy: sequential, unique conversations: 8, unique turn count: 8
+2026-12-08 15:58:22.007 - dataset_manager - INFO - Generating inputs.json file at /__modal/volumes/vo-1YdvIkOalBbJf3CnPpOR7b/exp1/block128_topk1024_gvr/prefill_isl8192_c4/inputs.json
+2026-12-08 15:58:22.011 - PhaseOrchestrator_52bc203c - INFO - Initialized 2 phase(s): ['Warmup', 'Profiling']
+2026-12-08 15:58:22.013 - dataset_manager - INFO - inputs.json file generated in 0.01 seconds
+2026-12-08 15:58:22.711 - dataset_manager - INFO - Dataset client initialized and freed 8 conversations from memory
+2026-12-08 15:58:22.711 - dataset_manager - INFO - Dataset configured in 1.12 seconds
+2026-12-08 15:58:22.712 - system_controller - INFO - All services configured in 10.51 seconds
+2026-12-08 15:58:22.713 - system_controller - INFO - System state: configuring -> ready
+2026-12-08 15:58:22.713 - system_controller - INFO - AIPerf System is CONFIGURED
+2026-12-08 15:58:22.716 - system_controller - INFO - All services started profiling successfully
+2026-12-08 15:58:22.717 - system_controller - INFO - System state: ready -> profiling
+2026-12-08 15:58:22.717 - system_controller - INFO - AIPerf System is PROFILING
+2026-12-08 15:58:22.717 - system_controller - INFO - Waiting for result domains: profile
+2026-12-08 15:58:22.718 - RateTiming - INFO - Creating interval generator: pattern=concurrency_burst, rate=None, smoothness=None
+2026-12-08 15:58:22.719 - PhaseRunner - NOTICE - Phase warmup (warmup) started | phase_index=0 | target: 2 requests
+2026-12-08 15:58:22.720 - RateTiming - INFO - Rate loop pacing via timerfd (kernel hrtimer)
+2026-12-08 15:58:22.721 - PhaseRunner - NOTICE - Phase warmup (warmup) sending complete | sent=2, completed=0, in_flight=2 | sessions: sent=2, completed=0
+2026-12-08 15:58:22.721 - records_manager - INFO - Credit phase start: warmup
+2026-12-08 15:58:22.762 - PhaseRunner - NOTICE - Phase warmup (warmup) complete | completed=2, cancelled=0, errors=0 | sessions: completed=2, cancelled=0 | elapsed=0.04s
+2026-12-08 15:58:22.763 - RateTiming - INFO - Creating interval generator: pattern=concurrency_burst, rate=None, smoothness=None
+2026-12-08 15:58:22.763 - PhaseRunner - NOTICE - Phase profiling (profiling) started | phase_index=1 | profiling_index=0 | target: 8 requests
+2026-12-08 15:58:22.764 - RateTiming - INFO - Rate loop pacing via timerfd (kernel hrtimer)
+2026-12-08 15:58:22.765 - records_manager - INFO - Credit phase start: profiling
+2026-12-08 15:58:22.811 - PhaseRunner - NOTICE - Phase profiling (profiling) sending complete | sent=8, completed=4, in_flight=4 | sessions: sent=8, completed=4
+2026-12-08 15:58:22.812 - records_manager - INFO - Sent 8 requests. Waiting for all to complete...
+2026-12-08 15:58:23.131 - PhaseRunner - NOTICE - Phase profiling (profiling) complete | completed=8, cancelled=0, errors=0 | sessions: completed=8, cancelled=0 | elapsed=0.37s
+2026-12-08 15:58:23.132 - PhaseOrchestrator_52bc203c - NOTICE - All credits completed
+2026-12-08 15:58:23.133 - records_manager - INFO - Received CREDIT_PHASE_COMPLETE message, Phase complete: PhaseRecordsStats(phase=CreditPhase.PROFILING, phase_index=1, profiling_index=0, phase_name='profiling', phase_kind='profiling', start_ns=1796745502763418511, sent_end_ns=1796745502811051255, requests_end_ns=1796745503131507299, baseline_start_ns=1796745502763410091, baseline_end_ns=1796745503131522658, total_expected_requests=8, expected_duration_sec=None, expected_num_sessions=None, expected_grace_period_sec=None, final_requests_sent=None, final_requests_completed=8, final_requests_cancelled=0, final_request_errors=0, final_sent_sessions=None, final_completed_sessions=None, final_cancelled_sessions=None, timeout_triggered=False, grace_period_timeout_triggered=False, was_cancelled=False, sessions_ended_on_truncation=0, turns_skipped_on_truncation=0, records_end_ns=None, success_records=5, error_records=0)
+2026-12-08 15:58:23.133 - system_controller - INFO - Received credits complete from 'timing_manager'
+2026-12-08 15:58:23.134 - records_manager - NOTICE - All requests have completed, please wait for the results to be processed (currently 5 of 8 records processed)...
+2026-12-08 15:58:23.134 - system_controller - INFO - System state: profiling -> processing
+2026-12-08 15:58:23.134 - records_manager - INFO - All credits complete, please wait for the results to be processed...
+2026-12-08 15:58:23.150 - records_manager - INFO - Processed 8 valid requests and 0 errors (8 total).
+2026-12-08 15:58:23.151 - records_manager - INFO - Received all records, processing now...
+2026-12-08 15:58:23.153 - records_manager - INFO - Processing records results...
+2026-12-08 15:58:23.172 - records_manager - INFO - _finalize_and_process_results completed
+2026-12-08 15:58:23.173 - system_controller - INFO - System state: processing -> stopping
+2026-12-08 15:58:23.174 - system_controller - INFO - All results received, initiating shutdown
+2026-12-08 15:58:23.175 - system_controller - INFO - System state: stopping -> shutdown
+2026-12-08 15:58:23.780 - ExporterManager - INFO - Exporting all records
+2026-12-08 15:58:23.831 - ExporterManager - INFO - Exporting console data

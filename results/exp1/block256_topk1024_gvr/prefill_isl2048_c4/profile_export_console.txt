@@ -1,0 +1,76 @@
+
+
+                                            NVIDIA AIPerf | LLM Metrics: Effective                                             
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃                                    Metric ┃       avg ┃   min ┃        max ┃        p99 ┃       p90 ┃       p50 ┃       std ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━┩
+│          Effective Concurrency (requests) │      3.94 │  0.00 │       4.00 │       4.00 │      4.00 │      4.00 │      0.42 │
+│  Effective Decode Throughput (tokens/sec) │      0.00 │  0.00 │       0.00 │       0.00 │      0.00 │      0.00 │      0.00 │
+│ Effective Prefill Throughput (tokens/sec) │ 49,280.85 │  0.00 │ 306,067.45 │ 306,067.45 │ 77,559.00 │ 27,335.47 │ 71,137.84 │
+│   Effective Decode Concurrency (requests) │      0.00 │  0.00 │       0.00 │       0.00 │      0.00 │      0.00 │      0.00 │
+│  Effective Prefill Concurrency (requests) │      3.94 │  0.00 │       4.00 │       4.00 │      4.00 │      4.00 │      0.42 │
+│   Effective Total Throughput (tokens/sec) │ 49,280.85 │  0.00 │ 306,067.45 │ 306,067.45 │ 77,559.00 │ 27,335.47 │ 71,137.84 │
+│      Effective Decode Throughput Per User │      0.00 │  0.00 │       0.00 │       0.00 │      0.00 │      0.00 │      0.00 │
+│                         (tokens/sec/user) │           │       │            │            │           │           │           │
+│     Effective Prefill Throughput Per User │ 12,533.64 │  0.00 │  86,465.76 │  76,516.86 │ 19,389.75 │  6,833.87 │ 18,196.47 │
+│                         (tokens/sec/user) │           │       │            │            │           │           │           │
+│                 Tokens In Flight (tokens) │  8,070.52 │  0.00 │   8,192.00 │   8,192.00 │  8,192.00 │  8,192.00 │    861.33 │
+│         Effective Latency (CO-aware) (ms) │    164.61 │ 21.63 │     306.91 │     306.53 │    303.09 │    164.70 │    135.92 │
+└───────────────────────────────────────────┴───────────┴───────┴────────────┴────────────┴───────────┴───────────┴───────────┘
+                                              NVIDIA AIPerf | LLM Metrics: Active                                              
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃                                 Metric ┃       avg ┃      min ┃        max ┃        p99 ┃       p90 ┃       p50 ┃       std ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━┩
+│  Active Decode Throughput (tokens/sec) │      0.00 │     0.00 │       0.00 │       0.00 │      0.00 │      0.00 │      0.00 │
+│ Active Prefill Throughput (tokens/sec) │ 49,737.83 │ 6,807.37 │ 306,067.45 │ 306,067.45 │ 77,559.00 │ 27,335.47 │ 71,307.71 │
+│      Active Decode Throughput Per User │      0.00 │     0.00 │       0.00 │       0.00 │      0.00 │      0.00 │      0.00 │
+│                      (tokens/sec/user) │           │          │            │            │           │           │           │
+│     Active Prefill Throughput Per User │ 12,649.86 │ 6,771.44 │  86,465.76 │  76,516.86 │ 19,389.75 │  6,833.87 │ 18,240.38 │
+│                      (tokens/sec/user) │           │          │            │            │           │           │           │
+│   Active Total Throughput (tokens/sec) │ 49,737.83 │ 6,807.37 │ 306,067.45 │ 306,067.45 │ 77,559.00 │ 27,335.47 │ 71,307.71 │
+└────────────────────────────────────────┴───────────┴──────────┴────────────┴────────────┴───────────┴───────────┴───────────┘
+                                          NVIDIA AIPerf | LLM Metrics: Usage                                           
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━┓
+┃                                  Metric ┃       avg ┃      min ┃      max ┃      p99 ┃      p90 ┃      p50 ┃    std ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━┩
+│            Usage Prompt Tokens (tokens) │  2,052.00 │ 2,052.00 │ 2,052.00 │ 2,052.00 │ 2,052.00 │ 2,052.00 │   0.00 │
+│ Usage Prompt Cache Read Tokens (tokens) │  1,538.75 │     2.00 │ 2,051.00 │ 2,051.00 │ 2,051.00 │ 2,051.00 │ 887.24 │
+│        Usage Completion Tokens (tokens) │      1.00 │     1.00 │     1.00 │     1.00 │     1.00 │     1.00 │   0.00 │
+│             Usage Total Tokens (tokens) │  2,053.00 │ 2,053.00 │ 2,053.00 │ 2,053.00 │ 2,053.00 │ 2,053.00 │   0.00 │
+│      Total Usage Prompt Tokens (tokens) │ 16,416.00 │      N/A │      N/A │      N/A │      N/A │      N/A │    N/A │
+│    Total Usage Prompt Cache Read Tokens │ 12,310.00 │      N/A │      N/A │      N/A │      N/A │      N/A │    N/A │
+│                                (tokens) │           │          │          │          │          │          │        │
+│       Overall Usage Prompt Cache Read % │     74.99 │      N/A │      N/A │      N/A │      N/A │      N/A │    N/A │
+│                                     (%) │           │          │          │          │          │          │        │
+│  Total Usage Completion Tokens (tokens) │      8.00 │      N/A │      N/A │      N/A │      N/A │      N/A │    N/A │
+│       Total Usage Total Tokens (tokens) │ 16,424.00 │      N/A │      N/A │      N/A │      N/A │      N/A │    N/A │
+└─────────────────────────────────────────┴───────────┴──────────┴──────────┴──────────┴──────────┴──────────┴────────┘
+                                                 NVIDIA AIPerf | LLM Metrics                                                 
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━┓
+┃                                        Metric ┃       avg ┃      min ┃      max ┃      p99 ┃      p90 ┃      p50 ┃    std ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━┩
+│                      Time to First Token (ms) │    163.77 │    20.85 │   306.33 │   305.95 │   302.49 │   163.73 │ 136.11 │
+│               Time to First Output Token (ms) │    163.77 │    20.85 │   306.33 │   305.95 │   302.49 │   163.73 │ 136.11 │
+│                          Request Latency (ms) │    163.77 │    20.85 │   306.33 │   305.95 │   302.49 │   163.73 │ 136.11 │
+│                          Decode Duration (ms) │      0.00 │     0.00 │     0.00 │     0.00 │     0.00 │     0.00 │   0.00 │
+│                     Full Decode Duration (ms) │      0.06 │     0.04 │     0.10 │     0.10 │     0.08 │     0.05 │   0.02 │
+│ E2E Output Token Throughput (tokens/sec/user) │     20.35 │     3.26 │    47.95 │    47.19 │    40.32 │    15.69 │  17.74 │
+│               Output Sequence Length (tokens) │      1.00 │     1.00 │     1.00 │     1.00 │     1.00 │     1.00 │   0.00 │
+│                Input Sequence Length (tokens) │  2,048.00 │ 2,048.00 │ 2,048.00 │ 2,048.00 │ 2,048.00 │ 2,048.00 │   0.00 │
+│          Output Token Throughput (tokens/sec) │     24.06 │      N/A │      N/A │      N/A │      N/A │      N/A │    N/A │
+│           Input Token Throughput (tokens/sec) │ 49,280.81 │      N/A │      N/A │      N/A │      N/A │      N/A │    N/A │
+│             Request Throughput (requests/sec) │     24.06 │      N/A │      N/A │      N/A │      N/A │      N/A │    N/A │
+│          Completed Requests (Success + Error) │      8.00 │      N/A │      N/A │      N/A │      N/A │      N/A │    N/A │
+│                                    (requests) │           │          │          │          │          │          │        │
+│                        Request Error Rate (%) │      0.00 │      N/A │      N/A │      N/A │      N/A │      N/A │    N/A │
+│                      Request Count (requests) │      8.00 │      N/A │      N/A │      N/A │      N/A │      N/A │    N/A │
+└───────────────────────────────────────────────┴───────────┴──────────┴──────────┴──────────┴──────────┴──────────┴────────┘
+
+
+╭──────────────────────────────────────────── GPU Telemetry Platform ─────────────────────────────────────────────╮
+│  Platform: unknown                                                                                              │
+│  Metric semantics are platform-specific; cross-platform comparisons require workload and collector validation.  │
+╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+
+No GPU telemetry data collected during the benchmarking run.

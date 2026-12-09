@@ -1,0 +1,184 @@
+[1796734308.424316] [modal:145  :0]       tcp_iface.c:997  UCX  ERROR scandir(/sys/class/net) failed: No such file or directory
+Skipping import of cpp extensions due to incompatible torch version 2.14.0a0+b2c75dd062.nv26.09 for torchao version 0.15.0             Please see https://github.com/pytorch/ao/issues/2919 for more info
+[TensorRT-LLM] TensorRT LLM version: 1.4.0rc6.dev202612020016
+/usr/local/lib/python3.12/dist-packages/tensorrt_llm/serve/openai_protocol.py:307: UserWarning: Field name "schema" in "ResponseFormat" shadows an attribute in parent "OpenAIBaseModel"
+  class ResponseFormat(OpenAIBaseModel):
+[12/08/2026-12:52:07] [TRT-LLM] [W] [commands] num_serve_frontends > 1: stateful Responses API storage (store/previous_response_id) is disabled; the per-frontend in-memory store cannot be shared across frontends. Pass --num_serve_frontends 1 to keep it.
+[12/08/2026-12:52:07] [TRT-LLM] [I] [llmapi] Using LLM with PyTorch backend
+`rope_parameters`'s factor field must be a float >= 1, got 16
+`rope_parameters`'s beta_fast field must be a float, got 32
+`rope_parameters`'s beta_slow field must be a float, got 1
+[12/08/2026-12:52:08] [TRT-LLM] [I] [llmapi] neither checkpoint_format nor checkpoint_loader were provided, checkpoint_format will be set to HF.
+[12/08/2026-12:52:08] [TRT-LLM] [I] [llmapi] Found /weights/DeepSeek-V4-Flash-NVFP4/hf_quant_config.json, pre-quantized checkpoint is used.
+[12/08/2026-12:52:08] [TRT-LLM] [I] [llmapi] Setting quant_algo=MIXED_PRECISION from HF quant config.
+[12/08/2026-12:52:08] [TRT-LLM] [I] [llmapi] Setting group_size=16 from HF quant config.
+[12/08/2026-12:52:08] [TRT-LLM] [I] [llmapi] Setting exclude_modules=['*.attn.*', '*.ffn.shared_experts.*', 'head', 'mtp.*'] from HF quant config.
+`rope_parameters`'s factor field must be a float >= 1, got 16
+`rope_parameters`'s beta_fast field must be a float, got 32
+`rope_parameters`'s beta_slow field must be a float, got 1
+`rope_parameters`'s factor field must be a float >= 1, got 16
+`rope_parameters`'s beta_fast field must be a float, got 32
+`rope_parameters`'s beta_slow field must be a float, got 1
+`torch_dtype` is deprecated! Use `dtype` instead!
+[12/08/2026-12:52:11] [TRT-LLM] [I] [_torch] No quant_cfg.json found for layer quant info, using hf_quant_config.json.
+[12/08/2026-12:52:11] [TRT-LLM] [I] [_torch] Detected DeepSeek-V4 routed MoE NVFP4 checkpoint layout; using NVFP4 for routed experts.
+[12/08/2026-12:52:12] [TRT-LLM] [W] [executor] Orchestrator is creating IPC executor
+[12/08/2026-12:52:12] [TRT-LLM] [I] [executor] [startup][pid=145] executor_proxy: start
+[12/08/2026-12:52:12] [TRT-LLM] [I] [_startup] [startup][pid=145] mpi_session_setup: start
+[12/08/2026-12:52:12] [TRT-LLM] [I] [_startup] [startup][pid=145] mpi_session_setup: done, total=0.000s, unattributed=0.000s | 
+[33;20mrank 0 using MpiPoolSession to spawn MPI processes
+[0m[12/08/2026-12:52:12] [TRT-LLM] [I] [executor] Generating a new HMAC key for server worker_init_status_queue
+[12/08/2026-12:52:12] [TRT-LLM] [I] [executor] [startup][pid=145] executor_proxy/pre_worker_setup: done in 0.004s (includes mpi_session_setup)
+[12/08/2026-12:52:12] [TRT-LLM] [I] [_startup] [startup][pid=145] worker_submit_to_ready: start
+[12/08/2026-12:52:12] [TRT-LLM] [I] [_startup] [startup][pid=145] worker_submit_to_ready/worker_submit: start
+[12/08/2026-12:52:12] [TRT-LLM] [I] [_startup] [startup][pid=145] worker_submit_to_ready/worker_submit: done in 0.001s
+[12/08/2026-12:52:12] [TRT-LLM] [I] [_startup] [startup][pid=145] worker_submit_to_ready/worker_initialization_wait: start
+[1796734333.501739] [modal:221  :0]       tcp_iface.c:997  UCX  ERROR scandir(/sys/class/net) failed: No such file or directory
+[1796734334.296091] [modal:145  :1]          select.c:722  UCX  ERROR   no active messages transport to <no debug data>: Unsupported operation
+[modal:00145] pml_ucx.c:437  Error: ucp_ep_create(proc=0) failed: Destination is unreachable
+Error in MPI_Isend(0, 0, 0x2aaaed3d2a40, 0, -34, 46932248508160) (-1)
+[1796734334.297348] [modal:145  :1]          select.c:722  UCX  ERROR   no active messages transport to <no debug data>: Unsupported operation
+[modal:00145] pml_ucx.c:437  Error: ucp_ep_create(proc=0) failed: Destination is unreachable
+Exception in thread Thread-1 (_manager_spawn):
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/mpi4py/futures/_lib.py", line 464, in barrier
+    request = comm.Ibarrier()
+              ^^^^^^^^^^^^^^^
+  File "mpi4py/MPI/Comm.pyx", line 921, in mpi4py.MPI.Comm.Ibarrier
+mpi4py.MPI.Exception: MPI_ERR_OTHER: known error not in list
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/threading.py", line 1073, in _bootstrap_inner
+    self.run()
+  File "/usr/lib/python3.12/threading.py", line 1010, in run
+    self._target(*self._args, **self._kwargs)
+  File "/usr/local/lib/python3.12/dist-packages/mpi4py/futures/_lib.py", line 328, in _manager_spawn
+    _manager_comm(pool, options, comm)
+  File "/usr/local/lib/python3.12/dist-packages/mpi4py/futures/_lib.py", line 268, in _manager_comm
+    serialized(client_sync)(comm, options, full)
+  File "/usr/local/lib/python3.12/dist-packages/mpi4py/futures/_lib.py", line 511, in client_sync
+    barrier(comm)
+  File "/usr/local/lib/python3.12/dist-packages/mpi4py/futures/_lib.py", line 474, in barrier
+    sendreqs.append(comm.Issend(buf, pid, tag))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "mpi4py/MPI/Comm.pyx", line 589, in mpi4py.MPI.Comm.Issend
+mpi4py.MPI.Exception: MPI_ERR_OTHER: known error not in list
+[1796734334.308925] [modal:221  :0]          select.c:722  UCX  ERROR   no active messages transport to <no debug data>: Unsupported operation
+[modal:00221] pml_ucx.c:437  Error: ucp_ep_create(proc=0) failed: Destination is unreachable
+Error in MPI_Isend(0, 0, 0x2b16ad58da40, 0, -34, 16723648) (-1)
+[1796734334.309218] [modal:221  :0]          select.c:722  UCX  ERROR   no active messages transport to <no debug data>: Unsupported operation
+[modal:00221] pml_ucx.c:437  Error: ucp_ep_create(proc=0) failed: Destination is unreachable
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/mpi4py/futures/_lib.py", line 464, in barrier
+    request = comm.Ibarrier()
+              ^^^^^^^^^^^^^^^
+  File "mpi4py/MPI/Comm.pyx", line 921, in mpi4py.MPI.Comm.Ibarrier
+mpi4py.MPI.Exception: MPI_ERR_OTHER: known error not in list
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<string>", line 90, in <module>
+  File "/usr/local/lib/python3.12/dist-packages/mpi4py/futures/server.py", line 10, in main
+    _lib.server_main()
+  File "/usr/local/lib/python3.12/dist-packages/mpi4py/futures/_lib.py", line 1103, in server_main
+    server_main_spawn()
+  File "/usr/local/lib/python3.12/dist-packages/mpi4py/futures/_lib.py", line 1076, in server_main_spawn
+    server_main_comm(comm)
+  File "/usr/local/lib/python3.12/dist-packages/mpi4py/futures/_lib.py", line 1063, in server_main_comm
+    options = server_sync(comm, full)
+              ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/mpi4py/futures/_lib.py", line 623, in server_sync
+    barrier(comm)
+  File "/usr/local/lib/python3.12/dist-packages/mpi4py/futures/_lib.py", line 474, in barrier
+    sendreqs.append(comm.Issend(buf, pid, tag))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "mpi4py/MPI/Comm.pyx", line 589, in mpi4py.MPI.Comm.Issend
+mpi4py.MPI.Exception: MPI_ERR_OTHER: known error not in list
+--------------------------------------------------------------------------
+MPI_ABORT was invoked on rank 0 in communicator MPI_COMM_WORLD
+  Proc: [[33341,1],0]
+  Errorcode: 1
+
+NOTE: invoking MPI_ABORT causes Open MPI to kill all MPI processes.
+You may or may not see output from other processes, depending on
+exactly when Open MPI kills them.
+--------------------------------------------------------------------------
+[12/08/2026-12:52:14] [TRT-LLM] [E] [executor] Executor worker died during initialization: MPI pool manager thread died (worker spawn failed?)
+[12/08/2026-12:52:14] [TRT-LLM] [E] [_startup] LLM initialization failed [runtime_init]: RuntimeError: Executor worker died during initialization: MPI pool manager thread died (worker spawn failed?) Hint: A worker process exited without reporting an error; check its log above. If it was killed, check host memory (OOM killer, dmesg), the container memory limit and /dev/shm.
+[12/08/2026-12:52:14] [TRT-LLM] [I] [llmapi] MpiSession.shutdown_abort: waiting up to 60s for workers to exit
+[12/08/2026-12:52:14] [TRT-LLM] [I] [llmapi] MpiPoolSession.shutdown: joining 1 worker(s) (wait=True)
+[12/08/2026-12:52:14] [TRT-LLM] [I] [llmapi] MpiPoolSession.shutdown: done
+[12/08/2026-12:52:14] [TRT-LLM] [I] [llmapi] MpiSession.shutdown_abort: workers exited cleanly
+[12/08/2026-12:52:14] [TRT-LLM] [E] [executor] Fatal engine error recorded: RuntimeError('MPI pool manager thread died (worker spawn failed?)')
+[12/08/2026-12:52:14] [TRT-LLM] [I] [_startup] [startup][pid=145] worker_submit_to_ready/worker_initialization_wait: failed in 2.017s
+[12/08/2026-12:52:14] [TRT-LLM] [I] [_startup] [startup][pid=145] worker_submit_to_ready: failed, total=2.020s, unattributed=0.001s | worker_submit=0.001s, worker_initialization_wait=2.017s
+RuntimeError: MPI pool manager thread died (worker spawn failed?)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/trtllm-serve", line 6, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/click/core.py", line 1631, in __call__
+    return self.main(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/commands/_telemetry.py", line 326, in main
+    return run_with_terminal_reporting(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/commands/_telemetry.py", line 184, in run_with_terminal_reporting
+    result = operation()
+             ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/commands/_telemetry.py", line 327, in <lambda>
+    lambda: super(TelemetryGroup, self).main(*args, **kwargs),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/click/core.py", line 1552, in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/commands/_telemetry.py", line 289, in invoke
+    return super().invoke(ctx)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/click/core.py", line 2032, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/click/core.py", line 1415, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/click/core.py", line 910, in invoke
+    return callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/commands/serve.py", line 2067, in serve
+    _serve_llm()
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/commands/serve.py", line 2018, in _serve_llm
+    launch_server(
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/commands/serve.py", line 793, in launch_server
+    llm = PyTorchLLM(**llm_args)
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 2347, in __init__
+    super().__init__(model, tokenizer, tokenizer_mode, skip_tokenizer_init,
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 1964, in __init__
+    super().__init__(model,
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 535, in __init__
+    self._build_model()
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/llmapi/llm.py", line 2297, in _build_model
+    self._executor = self._executor_cls.create(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/executor/executor.py", line 718, in create
+    return GenerationExecutor._create_ipc_executor(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/executor/executor.py", line 564, in _create_ipc_executor
+    return GenerationExecutorProxy(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/executor/proxy.py", line 360, in __init__
+    self._start_executor_workers(worker_kwargs)
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/executor/proxy.py", line 1099, in _start_executor_workers
+    status = self._wait_for_executor_workers_ready()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/executor/proxy.py", line 1164, in _wait_for_executor_workers_ready
+    self._fail_initialization(RuntimeError(message), death)
+  File "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/executor/proxy.py", line 1013, in _fail_initialization
+    raise error from cause
+RuntimeError: Executor worker died during initialization: MPI pool manager thread died (worker spawn failed?)

@@ -1,0 +1,24 @@
+GEMM OK torch.Size([4096, 4096]) torch.float16
+Warning: '--gpu-metrics-device' is deprecated. Use '--gpu-metrics-devices' instead.
+GPU 0: General Metrics for NVIDIA GB11x
+Collecting data...
+Generating '/tmp/nsys-root/nsys-report-ccce.qdstrm'
+
+[1/1] [0%                          ] b300_smoke.nsys-rep
+[1/1] [0%                          ] b300_smoke.nsys-rep
+[1/1] [1%                          ] b300_smoke.nsys-rep
+[1/1] [2%                          ] b300_smoke.nsys-rep
+[1/1] [5%                          ] b300_smoke.nsys-rep
+[1/1] [8%                          ] b300_smoke.nsys-rep
+[1/1] [12%                         ] b300_smoke.nsys-rep
+[1/1] [14%                         ] b300_smoke.nsys-rep
+[1/1] [=17%                        ] b300_smoke.nsys-rep
+[1/1] [==20%                       ] b300_smoke.nsys-rep
+[1/1] [===============66%          ] b300_smoke.nsys-rep
+[1/1] [=======================93%  ] b300_smoke.nsys-rep
+[1/1] [=======================96%  ] b300_smoke.nsys-rep
+[1/1] [========================98% ] b300_smoke.nsys-rep
+[1/1] [========================100%] b300_smoke.nsys-rep
+[1/1] [========================100%] b300_smoke.nsys-rep
+Generated:
+	/artifacts/exp2/smoke/b300_smoke.nsys-rep

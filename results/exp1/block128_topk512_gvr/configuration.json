@@ -1,0 +1,30 @@
+{
+  "model": "nvidia/DeepSeek-V4-Flash-NVFP4",
+  "served_model": "DeepSeek-V4-Flash-NVFP4",
+  "gpu": "NVIDIA B300 SXM6 AC",
+  "max_seq_len": 33792,
+  "full_isl_sweep": false,
+  "kv_cache_config": {
+    "tokens_per_block": 128,
+    "free_gpu_memory_fraction": 0.7
+  },
+  "max_batch_size": 32,
+  "max_num_tokens": 33792,
+  "enable_chunked_prefill": false,
+  "cuda_graph_config": {
+    "batch_sizes": [
+      1,
+      4,
+      8,
+      16,
+      32
+    ],
+    "enable_padding": true
+  },
+  "sparse_attention_config": {
+    "algorithm": "deepseek_v4",
+    "index_topk": 512,
+    "enable_heuristic_topk": true,
+    "use_self_sampling_topk": true
+  }
+}

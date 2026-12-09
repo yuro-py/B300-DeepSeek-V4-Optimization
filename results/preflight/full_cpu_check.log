@@ -1,0 +1,102 @@
+✓ Initialized. View run at https://modal.com/apps/softmaxxer101/main/ap-i8zNnYwMTJ7g5rHKcmx5DY
+✓ Created objects.
+├── ✓ Uploaded /home/alis/project/B300-DeepSeek-V4-Optimization/scripts/run_lab.py
+├── ✓ Uploaded /home/alis/project/B300-DeepSeek-V4-Optimization/scripts/modal_common.py
+├── ✓ Created Function full_cpu_dependency_check.
+├── ✓ Created Function run_exp1.
+├── ✓ Created Function run_exp2_smoke.
+├── ✓ Created Function run_exp2_nsys.
+└── ✓ Created Function run_exp2_ncu.
+
+=============
+== PyTorch ==
+=============
+
+NVIDIA Release 26.09 (build 453215200)
+PyTorch Version 2.14.0a0+b2c75dd
+Container image Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+Copyright (c) 2014-2024 Facebook Inc.
+Copyright (c) 2011-2014 Idiap Research Institute (Ronan Collobert)
+Copyright (c) 2012-2014 Deepmind Technologies    (Koray Kavukcuoglu)
+Copyright (c) 2011-2012 NEC Laboratories America (Koray Kavukcuoglu)
+Copyright (c) 2011-2013 NYU                      (Clement Farabet)
+Copyright (c) 2006-2010 NEC Laboratories America (Ronan Collobert, Leon Bottou, Iain Melvin, Jason Weston)
+Copyright (c) 2006      Idiap Research Institute (Samy Bengio)
+Copyright (c) 2001-2004 Idiap Research Institute (Ronan Collobert, Samy Bengio, Johnny Mariethoz)
+Copyright (c) 2015      Google Inc.
+Copyright (c) 2015      Yangqing Jia
+Copyright (c) 2013-2016 The Caffe contributors
+All rights reserved.
+
+Various files include modifications (c) NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
+
+GOVERNING TERMS: The software and materials are governed by the NVIDIA Software License Agreement
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/)
+and the Product-Specific Terms for NVIDIA AI Products
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/product-specific-terms-for-ai-products/).
+
+WARNING: The NVIDIA Driver was not detected.  GPU functionality will not be available.
+   Use the NVIDIA Container Toolkit to start this container with GPU support; see
+   https://docs.nvidia.com/datacenter/cloud-native/ .
+
+=== [1/6] CHECKING WEIGHTS & CHECKPOINT FILES ON VOLUME ===
+[OK] model_type=deepseek_v4, layers=44, shards=46 (156.72 GiB)
+
+=== [2/6] CHECKING CORE PYTHON PACKAGES ===
+[OK] torch: 2.14.0a0+b2c75dd062.nv26.09
+[OK] transformers: 5.5.4
+[OK] pydantic: 2.13.5
+[OK] yaml: 6.0.1
+[OK] requests: 2.34.2
+[OK] pandas: 2.3.3
+[OK] mpi4py: 3.1.5
+[OK] aiperf: 0.14.0
+
+=== [3/6] CHECKING CLEAN DEEPSEEK-V4 TOKENIZER WITH AIPERF ===
+[OK] AIPerf Tokenizer loaded cleanly (tokens=9, decoded='Blackwell SM103 sparse attention benchmark verification.')
+
+=== [4/6] CHECKING PROFILER & MPI BINARIES ===
+[OK] nsys --version: NVIDIA Nsight Systems version 2026.5.1.161-265138896106v0
+[OK] nsys launch: usage: nsys launch [<args>] [application] [<application args>]
+[OK] nsys start: usage: nsys start [<args>]
+[OK] nsys stop: usage: nsys stop [<args>]
+[OK] ncu --version: NVIDIA (R) Nsight Compute Command Line Profiler
+[OK] ncu --help: usage: ncu [options] [program] [program-arguments]
+[OK] mpirun --version: mpirun (Open MPI) 5.0.10rc2
+[OK] aiperf profile: Usage: aiperf profile [OPTIONS]
+
+=== [5/6] CHECKING TENSORRT-LLM IMPORT & ALL CONFIG SCHEMAS (VIA CUDA STUB) ===
+[OK] Linked CUDA stub /usr/local/cuda-13.4/targets/x86_64-linux/lib/stubs/libcuda.so -> /tmp/cuda_stub/libcuda.so.1
+/usr/local/lib/python3.12/dist-packages/torch/cuda/__init__.py:1232: UserWarning: CUDA initialization: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 34: CUDA driver is a stub library (Triggered internally at /opt/pytorch/pytorch/c10/cuda/CUDAFunctions.cpp:119.)
+  r = torch._C._cuda_getDeviceCount() if nvml_count < 0 else nvml_count
+Skipping import of cpp extensions due to incompatible torch version 2.14.0a0+b2c75dd062.nv26.09 for torchao version 0.15.0             Please see https://github.com/pytorch/ao/issues/2919 for more info
+[TensorRT-LLM] TensorRT LLM version: 1.4.0rc6.dev202612020016
+[OK] tensorrt_llm imported on CPU: 1.4.0rc6.dev202612020016
+`rope_parameters`'s factor field must be a float >= 1, got 16
+`rope_parameters`'s beta_fast field must be a float, got 32
+`rope_parameters`'s beta_slow field must be a float, got 1
+[OK] Exp1 Config 1/5 validated by TorchLlmArgs: block=128, topk=512, gvr=False
+`rope_parameters`'s factor field must be a float >= 1, got 16
+`rope_parameters`'s beta_fast field must be a float, got 32
+`rope_parameters`'s beta_slow field must be a float, got 1
+[OK] Exp1 Config 2/5 validated by TorchLlmArgs: block=128, topk=512, gvr=True
+`rope_parameters`'s factor field must be a float >= 1, got 16
+`rope_parameters`'s beta_fast field must be a float, got 32
+`rope_parameters`'s beta_slow field must be a float, got 1
+[OK] Exp1 Config 3/5 validated by TorchLlmArgs: block=128, topk=1024, gvr=True
+`rope_parameters`'s factor field must be a float >= 1, got 16
+`rope_parameters`'s beta_fast field must be a float, got 32
+`rope_parameters`'s beta_slow field must be a float, got 1
+[OK] Exp1 Config 4/5 validated by TorchLlmArgs: block=128, topk=2048, gvr=True
+`rope_parameters`'s factor field must be a float >= 1, got 16
+`rope_parameters`'s beta_fast field must be a float, got 32
+`rope_parameters`'s beta_slow field must be a float, got 1
+[OK] Exp1 Config 5/5 validated by TorchLlmArgs: block=256, topk=1024, gvr=True
+[OK] Exp2 offline TorchLlmArgs schema validated.
+
+=== [6/6] CHECKING TRTLLM-SERVE CLI HELP (VIA CUDA STUB) ===
+[OK] trtllm-serve CLI flags verified.
+
+[PASS] ALL CPU DEPENDENCY & SCHEMA CHECKS PASSED (0 GPU HOURS USED).
+Stopping app - local entrypoint completed.
+✓ App completed. View run at https://modal.com/apps/softmaxxer101/main/ap-i8zNnYwMTJ7g5rHKcmx5DY

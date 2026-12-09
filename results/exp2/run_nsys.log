@@ -1,0 +1,69 @@
+✓ Initialized. View run at https://modal.com/apps/softmaxxer101/main/ap-zHlCyMp3xYhcVnanWf4rCz
+✓ Created objects.
+├── ✓ Uploaded /home/alis/project/B300-DeepSeek-V4-Optimization/scripts/run_lab.py
+├── ✓ Uploaded /home/alis/project/B300-DeepSeek-V4-Optimization/scripts/modal_common.py
+├── ✓ Created Function verify_exp2_cpu.
+├── ✓ Created Function run_exp2_smoke.
+├── ✓ Created Function run_exp1.
+├── ✓ Created Function run_exp2_nsys.
+└── ✓ Created Function run_exp2_ncu.
+
+=============
+== PyTorch ==
+=============
+
+NVIDIA Release 26.09 (build 453215200)
+PyTorch Version 2.14.0a0+b2c75dd
+Container image Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+Copyright (c) 2014-2024 Facebook Inc.
+Copyright (c) 2011-2014 Idiap Research Institute (Ronan Collobert)
+Copyright (c) 2012-2014 Deepmind Technologies    (Koray Kavukcuoglu)
+Copyright (c) 2011-2012 NEC Laboratories America (Koray Kavukcuoglu)
+Copyright (c) 2011-2013 NYU                      (Clement Farabet)
+Copyright (c) 2006-2010 NEC Laboratories America (Ronan Collobert, Leon Bottou, Iain Melvin, Jason Weston)
+Copyright (c) 2006      Idiap Research Institute (Samy Bengio)
+Copyright (c) 2001-2004 Idiap Research Institute (Ronan Collobert, Samy Bengio, Johnny Mariethoz)
+Copyright (c) 2015      Google Inc.
+Copyright (c) 2015      Yangqing Jia
+Copyright (c) 2013-2016 The Caffe contributors
+All rights reserved.
+
+Various files include modifications (c) NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
+
+GOVERNING TERMS: The software and materials are governed by the NVIDIA Software License Agreement
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/)
+and the Product-Specific Terms for NVIDIA AI Products
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/product-specific-terms-for-ai-products/).
+
+[WAIT 30s/900s] Waiting for trtllm-serve... | 5dd062.nv26.09 for torchao version 0.15.0             Please see https://github.com/pytorch/ao/issues/2919 for more info
+[WAIT 60s/900s] Waiting for trtllm-serve... | ] [TRT-LLM] [I] [_torch] Start to load safetensor file /weights/DeepSeek-V4-Flash-NVFP4/model-00029-of-00046.safetensors
+[WAIT 90s/900s] Waiting for trtllm-serve... | Mapping safetensors weights in parallel: 100%|██████████| 46/46 [00:37<00:00,  1.22it/s]
+[WAIT 120s/900s] Waiting for trtllm-serve... | Mapping safetensors weights in parallel: 100%|██████████| 46/46 [00:37<00:00,  1.22it/s]
+[WAIT 150s/900s] Waiting for trtllm-serve... | e=torch.int32 shape=(149, 2); max_context_len=2048 num_epi_subtiles=1 epi_dtype=torch.float32 output_dtype=torch.float32
+[WAIT 180s/900s] Waiting for trtllm-serve... | [12/08/2026-16:37:24] [TRT-LLM] [I] [_torch] self-sampling GVR prefill top-K engaged (K=1024, cr=4, hint-free).
+[WAIT 210s/900s] Waiting for trtllm-serve... | ] [warmup][pid=300][rank=0][purpose=memory_profiling][pass=1] autotuner shape num_tokens=8192, num_gen_requests=0: start
+[WAIT 240s/900s] Waiting for trtllm-serve... | ] [warmup][pid=300][rank=0][purpose=memory_profiling][pass=1] autotuner shape num_tokens=8192, num_gen_requests=0: start
+[WAIT 270s/900s] Waiting for trtllm-serve... |  [TRT-LLM] [I] [_torch] [Autotuner] trtllm::fp8_swap_ab_gemm: ran 520 profiles on 24 threads to drive their JIT in 46.1s
+[WAIT 300s/900s] Waiting for trtllm-serve... |  [TRT-LLM] [I] [_torch] [Autotuner] trtllm::fp8_swap_ab_gemm: ran 520 profiles on 24 threads to drive their JIT in 27.4s
+[WAIT 330s/900s] Waiting for trtllm-serve... |  [TRT-LLM] [I] [_torch] [Autotuner] trtllm::fp8_swap_ab_gemm: ran 520 profiles on 24 threads to drive their JIT in 27.4s
+[WAIT 360s/900s] Waiting for trtllm-serve... |  [TRT-LLM] [I] [_torch] [Autotuner] trtllm::fp8_swap_ab_gemm: ran 520 profiles on 24 threads to drive their JIT in 27.4s
+[WAIT 390s/900s] Waiting for trtllm-serve... |  [TRT-LLM] [I] [_torch] [Autotuner] trtllm::fp8_swap_ab_gemm: ran 520 profiles on 24 threads to drive their JIT in 41.8s
+[WAIT 420s/900s] Waiting for trtllm-serve... |  [TRT-LLM] [I] [_torch] [Autotuner] trtllm::fp8_swap_ab_gemm: ran 520 profiles on 24 threads to drive their JIT in 42.0s
+[WAIT 450s/900s] Waiting for trtllm-serve... |  [TRT-LLM] [I] [_torch] [Autotuner] trtllm::fp8_swap_ab_gemm: ran 520 profiles on 24 threads to drive their JIT in 42.0s
+[WAIT 480s/900s] Waiting for trtllm-serve... | rch] [warmup][pid=300][rank=0][purpose=memory_profiling][pass=1] autotuner shape num_tokens=1, num_gen_requests=1: start
+[WAIT 510s/900s] Waiting for trtllm-serve... | 16:42:47] [TRT-LLM] [I] [_torch] [warmup][pid=300][rank=0][purpose=memory_profiling][pass=1] lowm_mma_row_buckets: start
+[OK] TRT-LLM server ready in 540s
+[EXP2-NSYS] Server ready (model=DeepSeek-V4-Flash-NVFP4). Running warmup...
+[EXP2-NSYS] Triggering POST /start_profile (activities=['CUDA_PROFILER'])...
+[EXP2-NSYS] /start_profile response: {"message":"Profiling started"}
+[EXP2-NSYS] Triggering POST /stop_profile...
+[EXP2-NSYS] /stop_profile response: 200 {"message":"Profiling stopped"}
+[EXP2-NSYS] Waiting for nsys to flush .nsys-rep...
+[EXP2-NSYS] Found report: /artifacts/exp2/nsys/exp2_deepseek_v4.nsys-rep (15.45 MB)
+[OK] Exported cuda_gpu_kern_sum.csv
+[OK] Exported cuda_api_sum.csv
+[OK] Exported nvtx_sum.csv
+[OK] Saved nsys timeline & CSVs to /artifacts/exp2/nsys
+Stopping app - local entrypoint completed.
+Runner terminated.
+✓ App completed. View run at https://modal.com/apps/softmaxxer101/main/ap-zHlCyMp3xYhcVnanWf4rCz

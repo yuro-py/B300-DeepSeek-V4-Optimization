@@ -1,0 +1,78 @@
+[
+  {
+    "prompt": "Prove that sqrt(2) is irrational in 4 concise bullet points.",
+    "response": {
+      "id": "chatcmpl-aea7174de45b4c01bac8ba919c16cd29",
+      "object": "chat.completion",
+      "created": 1796743607,
+      "model": "DeepSeek-V4-Flash-NVFP4",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "- Assume \\(\\sqrt{2}\\) is rational, so \\(\\sqrt{2} = \\frac{a}{b}\\) with \\(a, b\\) coprime integers, \\(b \\neq 0\\).\n- Squaring gives \\(2 = \\frac{a^2}{b^2}\\), so \\(a^2 = 2b^2\\), meaning \\(a^2\\) is even, hence \\(a\\) is even.\n- Write \\(a = 2k\\); then \\(4k^2 = 2b^2 \\Rightarrow b^2 = 2k^2\\), so \\(b^2\\) is even, hence",
+            "reasoning_content": "",
+            "reasoning": null,
+            "tool_calls": []
+          },
+          "logprobs": null,
+          "finish_reason": "length",
+          "stop_reason": null,
+          "mm_embedding_handle": null,
+          "token_ids": null,
+          "disaggregated_params": null,
+          "avg_decoded_tokens_per_iter": 1.0
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 20,
+        "total_tokens": 148,
+        "completion_tokens": 128,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "prompt_token_ids": null,
+      "prompt_token_ids_b64": null
+    }
+  },
+  {
+    "prompt": "Explain why paged KV caching reduces memory fragmentation compared to contiguous allocation in 3 sentences.",
+    "response": {
+      "id": "chatcmpl-a2ffa534045144a0b02ef5f51422f90e",
+      "object": "chat.completion",
+      "created": 1796743608,
+      "model": "DeepSeek-V4-Flash-NVFP4",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "Paged KV caching allocates memory in fixed-size blocks (pages), which can be individually mapped and reused, preventing the creation of large, irregular gaps that occur when variable-length sequences are freed from a contiguous buffer. This granular allocation allows the system to efficiently fill small holes left by evicted pages, rather than struggling to find a single contiguous block large enough for a new sequence. Consequently, paged caching maintains higher memory utilization and reduces external fragmentation, as any free page can serve any new request regardless of its position in the address space.",
+            "reasoning_content": "",
+            "reasoning": null,
+            "tool_calls": []
+          },
+          "logprobs": null,
+          "finish_reason": "stop",
+          "stop_reason": null,
+          "mm_embedding_handle": null,
+          "token_ids": null,
+          "disaggregated_params": null,
+          "avg_decoded_tokens_per_iter": 1.0
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 22,
+        "total_tokens": 131,
+        "completion_tokens": 109,
+        "prompt_tokens_details": {
+          "cached_tokens": 2
+        }
+      },
+      "prompt_token_ids": null,
+      "prompt_token_ids_b64": null
+    }
+  }
+]

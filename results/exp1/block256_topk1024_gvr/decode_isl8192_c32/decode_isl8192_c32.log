@@ -1,0 +1,289 @@
+16:20:18.632 INFO     Starting AIPerf System (_single_run.py:82)
+16:20:18.639 INFO     [OK] Tokenizer /tmp/deepseek_v4_tokenizer detected (tokenizer_display.py:297)
+16:20:18.639 INFO     1 tokenizer validated | 0.0s (tokenizer_display.py:306)
+16:20:18.643 INFO     Prefetching 1 tokenizer into HF cache... (tokenizer_validator.py:129)
+16:20:26.341 INFO       Cached /tmp/deepseek_v4_tokenizer (7.68s) (tokenizer_validator.py:146)
+16:20:26.382 INFO     1 tokenizer cached • 7.7s (tokenizer_validator.py:166)
+16:20:26.739 INFO     Server metrics disabled via --no-server-metrics (system_controller.py:576)
+16:20:26.757 INFO     Registered: Worker_Manager ('worker_manager') [0/0] (service_registry.py:196)
+16:20:26.757 INFO     Registered Worker Manager (id: 'worker_manager') (system_controller_dispatch.py:145)
+16:20:26.766 INFO     Registered: Dataset_Manager ('dataset_manager') [0/0] (service_registry.py:196)
+16:20:26.767 INFO     Registered Dataset Manager (id: 'dataset_manager') (system_controller_dispatch.py:145)
+16:20:26.774 INFO     GPU telemetry export enabled: /__modal/volumes/vo-1YdvIkOalBbJf3CnPpOR7b/exp1/block256_topk1024_gvr/decode_isl8192_c32/gpu_telemetry_export.jsonl (jsonl_writer.py:56)
+16:20:26.777 INFO     Registered: Gpu_Telemetry_Manager ('gpu_telemetry_manager') [0/0] (service_registry.py:196)
+16:20:26.777 INFO     Registered Gpu Telemetry Manager (id: 'gpu_telemetry_manager') (system_controller_dispatch.py:145)
+16:20:26.778 INFO     Registered Gpu Telemetry Manager (id: 'gpu_telemetry_manager') (system_controller_dispatch.py:145)
+16:20:26.785 INFO     Telemetry streaming is disabled (set --otel-url and/or --mlflow-tracking-uri to enable) (otel_metrics_results_processor.py:127)
+16:20:26.787 INFO     Record metrics export enabled: /__modal/volumes/vo-1YdvIkOalBbJf3CnPpOR7b/exp1/block256_topk1024_gvr/decode_isl8192_c32/profile_export.jsonl (record_export_jsonl_writer.py:70)
+16:20:26.799 INFO     Registered: Records_Manager ('records_manager') [0/0] (service_registry.py:196)
+16:20:26.799 INFO     Registered Records Manager (id: 'records_manager') (system_controller_dispatch.py:145)
+16:20:26.799 INFO     Registered Records Manager (id: 'records_manager') (system_controller_dispatch.py:145)
+16:20:26.853 INFO     Registered Worker Manager (id: 'worker_manager') (system_controller_dispatch.py:145)
+16:20:27.183 INFO     Registered Dataset Manager (id: 'dataset_manager') (system_controller_dispatch.py:145)
+16:20:27.188 INFO     Registered: Timing_Manager ('timing_manager') [0/0] (service_registry.py:196)
+16:20:27.188 INFO     Registered Timing Manager (id: 'timing_manager') (system_controller_dispatch.py:145)
+16:20:27.190 INFO     Registered: Worker ('worker_ee52828a') [0/0] (service_registry.py:196)
+16:20:27.190 INFO     Registered Worker (id: 'worker_ee52828a') (system_controller_dispatch.py:145)
+16:20:27.191 INFO     Registered Timing Manager (id: 'timing_manager') (system_controller_dispatch.py:145)
+16:20:27.192 INFO     Registered: Worker ('worker_42be9999') [0/0] (service_registry.py:196)
+16:20:27.192 INFO     Registered Worker (id: 'worker_42be9999') (system_controller_dispatch.py:145)
+16:20:27.193 INFO     Registered: Worker ('worker_47a657d1') [0/0] (service_registry.py:196)
+16:20:27.193 INFO     Registered Worker (id: 'worker_47a657d1') (system_controller_dispatch.py:145)
+16:20:27.194 INFO     Registered: Worker ('worker_9e9a3e09') [0/0] (service_registry.py:196)
+16:20:27.194 INFO     Registered Worker (id: 'worker_9e9a3e09') (system_controller_dispatch.py:145)
+16:20:27.194 INFO     Registered: Worker ('worker_6f3ed4ba') [0/0] (service_registry.py:196)
+16:20:27.195 INFO     Registered Worker (id: 'worker_6f3ed4ba') (system_controller_dispatch.py:145)
+16:20:27.198 INFO     Registered: Worker ('worker_973581e2') [0/0] (service_registry.py:196)
+16:20:27.198 INFO     Registered Worker (id: 'worker_973581e2') (system_controller_dispatch.py:145)
+16:20:27.199 INFO     Registered: Record_Processor ('record_processor_e9e3882d') [0/0] (service_registry.py:196)
+16:20:27.199 INFO     Registered Record Processor (id: 'record_processor_e9e3882d') (system_controller_dispatch.py:145)
+16:20:27.200 INFO     Registered Worker (id: 'worker_42be9999') (system_controller_dispatch.py:145)
+16:20:27.202 INFO     Registered: Worker ('worker_60112035') [0/0] (service_registry.py:196)
+16:20:27.202 INFO     Registered Worker (id: 'worker_60112035') (system_controller_dispatch.py:145)
+16:20:27.203 INFO     Registered: Record_Processor ('record_processor_5b37deca') [0/0] (service_registry.py:196)
+16:20:27.204 INFO     Registered Record Processor (id: 'record_processor_5b37deca') (system_controller_dispatch.py:145)
+16:20:27.205 INFO     Registered: Worker ('worker_80648b08') [0/0] (service_registry.py:196)
+16:20:27.206 INFO     Registered Worker (id: 'worker_80648b08') (system_controller_dispatch.py:145)
+16:20:27.218 INFO     Registered Worker (id: 'worker_47a657d1') (system_controller_dispatch.py:145)
+16:20:27.219 INFO     Registered: Record_Processor ('record_processor_96cc1d1a') [0/0] (service_registry.py:196)
+16:20:27.219 INFO     Registered Record Processor (id: 'record_processor_96cc1d1a') (system_controller_dispatch.py:145)
+16:20:27.222 INFO     Registered: Worker ('worker_f8e0475e') [0/0] (service_registry.py:196)
+16:20:27.222 INFO     Registered Worker (id: 'worker_f8e0475e') (system_controller_dispatch.py:145)
+16:20:27.230 INFO     Registered: Record_Processor ('record_processor_369515da') [0/0] (service_registry.py:196)
+16:20:27.230 INFO     Registered Record Processor (id: 'record_processor_369515da') (system_controller_dispatch.py:145)
+16:20:27.231 INFO     Registered Record Processor (id: 'record_processor_369515da') (system_controller_dispatch.py:145)
+16:20:27.232 INFO     Registered: Worker ('worker_510f0445') [0/0] (service_registry.py:196)
+16:20:27.233 INFO     Registered Worker (id: 'worker_510f0445') (system_controller_dispatch.py:145)
+16:20:27.233 INFO     Registered Worker (id: 'worker_9e9a3e09') (system_controller_dispatch.py:145)
+16:20:27.243 INFO     Registered: Worker ('worker_b7acf0b7') [0/0] (service_registry.py:196)
+16:20:27.243 INFO     Registered Worker (id: 'worker_b7acf0b7') (system_controller_dispatch.py:145)
+16:20:27.243 INFO     Registered Worker (id: 'worker_b7acf0b7') (system_controller_dispatch.py:145)
+16:20:27.249 INFO     System state: initializing -> configuring (system_controller.py:772)
+16:20:27.250 INFO     AIPerf System is CONFIGURING (system_controller.py:601)
+16:20:27.251 INFO     Configuring all services to start profiling (system_controller.py:785)
+16:20:27.253 INFO     Waiting for dataset to be configured before configuring timing (manager.py:182)
+16:20:27.253 INFO     Configuring tokenizers for inference result parser (resolve_alias: True) (inference_result_parser.py:120)
+16:20:27.253 INFO     Configuring tokenizers for inference result parser (resolve_alias: True) (inference_result_parser.py:120)
+16:20:27.253 INFO     Configuring tokenizers for inference result parser (resolve_alias: True) (inference_result_parser.py:120)
+16:20:27.253 INFO     Configuring tokenizers for inference result parser (resolve_alias: True) (inference_result_parser.py:120)
+16:20:27.254 INFO     Configuring tokenizer(s) for dataset manager (dataset_manager.py:272)
+16:20:27.257 INFO     Registered: Worker ('worker_b6840218') [0/0] (service_registry.py:196)
+16:20:27.258 INFO     Registered Worker (id: 'worker_b6840218') (system_controller_dispatch.py:145)
+16:20:27.266 INFO     Registered Worker (id: 'worker_6f3ed4ba') (system_controller_dispatch.py:145)
+16:20:27.271 INFO     Registered: Worker ('worker_8d16e1c0') [0/0] (service_registry.py:196)
+16:20:27.272 INFO     Registered Worker (id: 'worker_8d16e1c0') (system_controller_dispatch.py:145)
+16:20:27.274 INFO     Registered Worker (id: 'worker_973581e2') (system_controller_dispatch.py:145)
+16:20:27.286 INFO     Registered Record Processor (id: 'record_processor_e9e3882d') (system_controller_dispatch.py:145)
+16:20:27.287 INFO     Registered Worker (id: 'worker_60112035') (system_controller_dispatch.py:145)
+16:20:27.290 INFO     Registered: Worker ('worker_91fe82b8') [0/0] (service_registry.py:196)
+16:20:27.291 INFO     Registered Worker (id: 'worker_91fe82b8') (system_controller_dispatch.py:145)
+16:20:27.301 WARNING  GPU Telemetry: http://localhost:9400/metrics is not reachable (manager.py:275)
+16:20:27.302 INFO     Registered Record Processor (id: 'record_processor_5b37deca') (system_controller_dispatch.py:145)
+16:20:27.303 WARNING  GPU Telemetry: http://localhost:9401/metrics is not reachable (manager.py:275)
+16:20:27.304 INFO     Registered Worker (id: 'worker_80648b08') (system_controller_dispatch.py:145)
+16:20:27.305 INFO     DCGM telemetry skipped: no telemetry sources reachable (system_controller.py:1247)
+16:20:27.307 INFO     Registered: Worker ('worker_5e3806b5') [0/0] (service_registry.py:196)
+16:20:27.308 INFO     Registered Worker (id: 'worker_5e3806b5') (system_controller_dispatch.py:145)
+16:20:27.318 INFO     Registered: Worker ('worker_ff94755f') [0/0] (service_registry.py:196)
+16:20:27.318 INFO     Registered Worker (id: 'worker_ff94755f') (system_controller_dispatch.py:145)
+16:20:27.320 INFO     Registered Record Processor (id: 'record_processor_96cc1d1a') (system_controller_dispatch.py:145)
+16:20:27.321 INFO     Registered Worker (id: 'worker_f8e0475e') (system_controller_dispatch.py:145)
+16:20:27.331 INFO     Registered Worker (id: 'worker_510f0445') (system_controller_dispatch.py:145)
+16:20:27.334 INFO     Registered: Worker ('worker_b967f6e7') [0/0] (service_registry.py:196)
+16:20:27.335 INFO     Registered Worker (id: 'worker_b967f6e7') (system_controller_dispatch.py:145)
+16:20:27.357 INFO     Registered Worker (id: 'worker_b6840218') (system_controller_dispatch.py:145)
+16:20:27.371 INFO     Registered Worker (id: 'worker_8d16e1c0') (system_controller_dispatch.py:145)
+16:20:27.388 INFO     Registered Worker (id: 'worker_91fe82b8') (system_controller_dispatch.py:145)
+16:20:27.405 INFO     Registered Worker (id: 'worker_5e3806b5') (system_controller_dispatch.py:145)
+16:20:27.416 INFO     Registered Worker (id: 'worker_ff94755f') (system_controller_dispatch.py:145)
+16:20:27.433 INFO     Registered Worker (id: 'worker_b967f6e7') (system_controller_dispatch.py:145)
+16:20:40.113 INFO     Initialized tokenizers: {'DeepSeek-V4-Flash-NVFP4': {'class': 'TokenizersBackend', 'name_or_path': '/tmp/deepseek_v4_tokenizer'}} in 12.86 seconds (inference_result_parser.py:146)
+16:20:40.116 INFO     Initialized tokenizers: {'DeepSeek-V4-Flash-NVFP4': {'class': 'TokenizersBackend', 'name_or_path': '/tmp/deepseek_v4_tokenizer'}} in 12.86 seconds (inference_result_parser.py:146)
+16:20:40.130 INFO     Initialized tokenizers: {'DeepSeek-V4-Flash-NVFP4': {'class': 'TokenizersBackend', 'name_or_path': '/tmp/deepseek_v4_tokenizer'}} in 12.88 seconds (inference_result_parser.py:146)
+16:20:40.140 INFO     Tokenizer(s) configured in 12.89 seconds (dataset_manager.py:276)
+16:20:40.140 INFO     Configuring dataset for dataset_manager (dataset_manager.py:282)
+16:20:40.159 INFO     Initialized tokenizers: {'DeepSeek-V4-Flash-NVFP4': {'class': 'TokenizersBackend', 'name_or_path': '/tmp/deepseek_v4_tokenizer'}} in 12.90 seconds (inference_result_parser.py:146)
+16:20:41.008 INFO     Memory-mapped backing store initialized (streaming to /tmp/aiperf_mmap_617d324ef7e9/dataset.dat) (memory_map_utils.py:166)
+16:20:41.015 INFO     Data file finalized: 32 conversations, 1.11 MB (memory_map_utils.py:337)
+16:20:41.016 INFO     Index file created: /tmp/aiperf_mmap_617d324ef7e9/index.dat (memory_map_utils.py:344)
+16:20:41.017 INFO     Backing store finalized: client_type=DatasetClientStoreType.MEMORY_MAP format=MemoryMapFormat.CONVERSATION data_file_path=PosixPath('/tmp/aiperf_mmap_617d324ef7e9/dataset.dat') index_file_path=PosixPath('/tmp/aiperf_mmap_617d324ef7e9/index.dat') conversation_count=32 total_size_bytes=1168221 compressed=False compressed_data_file_path=None compressed_index_file_path=None compressed_size_bytes=0 (dataset_manager.py:1079)
+16:20:41.018 INFO     sampling strategy: sequential, unique conversations: 32, unique turn count: 32 (dataset_manager.py:1097)
+16:20:41.019 INFO     Generating inputs.json file at /__modal/volumes/vo-1YdvIkOalBbJf3CnPpOR7b/exp1/block256_topk1024_gvr/decode_isl8192_c32/inputs.json (dataset_manager.py:528)
+16:20:41.022 INFO     Initialized 2 phase(s): ['Warmup', 'Profiling'] (phase_orchestrator.py:358)
+16:20:41.028 INFO     inputs.json file generated in 0.01 seconds (dataset_manager.py:551)
+16:20:41.296 INFO     Dataset client initialized and freed 32 conversations from memory (dataset_manager.py:365)
+16:20:41.297 INFO     Dataset configured in 1.16 seconds (dataset_manager.py:295)
+16:20:41.298 INFO     All services configured in 14.05 seconds (system_controller.py:794)
+16:20:41.298 INFO     System state: configuring -> ready (system_controller.py:772)
+16:20:41.299 INFO     AIPerf System is CONFIGURED (system_controller.py:605)
+16:20:41.303 INFO     All services started profiling successfully (system_controller.py:814)
+16:20:41.303 INFO     System state: ready -> profiling (system_controller.py:772)
+16:20:41.304 INFO     AIPerf System is PROFILING (system_controller.py:615)
+16:20:41.304 INFO     Waiting for result domains: profile (system_controller.py:1913)
+16:20:41.305 INFO     Creating interval generator: pattern=concurrency_burst, rate=None, smoothness=None (request_rate.py:117)
+16:20:41.305 NOTICE   Phase warmup (warmup) started | phase_index=0 | target: 4 requests (runner.py:772)
+16:20:41.307 INFO     Rate loop pacing via timerfd (kernel hrtimer) (request_rate.py:147)
+16:20:41.307 INFO     Credit phase start: warmup (records_manager.py:1635)
+16:20:41.308 NOTICE   Phase warmup (warmup) sending complete | sent=4, completed=0, in_flight=4 | sessions: sent=4, completed=0 (runner.py:1231)
+Warmup: 0/4 |[33m          [0m|   0% [00:00<?]16:20:43.220 NOTICE   Phase warmup (warmup) complete | completed=4, cancelled=0, errors=0 | sessions: completed=4, cancelled=0 | elapsed=1.91s (runner.py:1357)
+16:20:43.222 INFO     Creating interval generator: pattern=concurrency_burst, rate=None, smoothness=None (request_rate.py:117)
+Warmup: 4/4 |[33m██████████[0m| 100% [00:01<00:00]16:20:43.222 NOTICE   Phase profiling (profiling) started | phase_index=1 | profiling_index=0 | target: 32 requests (runner.py:772)
+Warmup: 4/4 |[33m██████████[0m| 100% [00:01<00:00]Processing Records: 0/4 |[34m          [0m|   0% [00:00<?]16:20:43.223 INFO     Rate loop pacing via timerfd (kernel hrtimer) (request_rate.py:147)
+16:20:43.223 INFO     Credit phase start: profiling (records_manager.py:1635)
+Profiling: 0/32 |[32m          [0m|   0% [00:00<?]Profiling: 0/32 |[32m          [0m|   0% [00:00<?]16:20:43.226 NOTICE   Phase profiling (profiling) sending complete | sent=32, completed=0, in_flight=32 | sessions: sent=32, completed=0 (runner.py:1231)
+                                           16:20:43.226 INFO     Sent 32 requests. Waiting for all to complete... (records_manager.py:1667)
+Processing Records: 0/4 |[34m          [0m|   0% [00:00<?]Profiling: 0/32 |[32m          [0m|   0% [00:00<?]16:20:49.178 NOTICE   Phase profiling (profiling) complete | completed=32, cancelled=0, errors=0 | sessions: completed=32, cancelled=0 | elapsed=5.96s (runner.py:1357)
+16:20:49.179 NOTICE   All credits completed (phase_orchestrator.py:375)
+16:20:49.180 INFO     Received CREDIT_PHASE_COMPLETE message, Phase complete: PhaseRecordsStats(phase=CreditPhase.PROFILING, phase_index=1, profiling_index=0, phase_name='profiling', phase_kind='profiling', start_ns=1796746843222532342, sent_end_ns=1796746843226039445, requests_end_ns=1796746849178672600, baseline_start_ns=1796746843222520669, baseline_end_ns=1796746849178688202, total_expected_requests=32, expected_duration_sec=None, expected_num_sessions=None, expected_grace_period_sec=None, final_requests_sent=None, final_requests_completed=32, final_requests_cancelled=0, final_request_errors=0, final_sent_sessions=None, final_completed_sessions=None, final_cancelled_sessions=None, timeout_triggered=False, grace_period_timeout_triggered=False, was_cancelled=False, sessions_ended_on_truncation=0, turns_skipped_on_truncation=0, records_end_ns=None, success_records=1, error_records=0) (records_manager.py:1696)
+16:20:49.181 NOTICE   All requests have completed, please wait for the results to be processed (currently 1 of 32 records processed)... (records_manager.py:1707)
+16:20:49.181 INFO     All credits complete, please wait for the results to be processed... (records_manager.py:1752)
+16:20:49.181 INFO     Received credits complete from 'timing_manager' (system_controller.py:901)
+Profiling: 32/32 |[32m██████████[0m| 100% [00:03<00:00]Profiling: 32/32 |[32m██████████[0m| 100% [00:03<00:00]16:20:49.183 INFO     System state: profiling -> processing (system_controller.py:772)
+Processing Records: 0/32 |[34m          [0m|   0% [00:00<?]16:20:49.203 WARNING  OSL mismatch: got 223 tokens (requested 256, diff -12.9%) (osl_mismatch_metrics.py:193)
+16:20:49.211 WARNING  OSL mismatch: got 224 tokens (requested 256, diff -12.5%) (osl_mismatch_metrics.py:193)
+16:20:49.222 INFO     Processed 32 valid requests and 0 errors (32 total). (records_manager.py:1431)
+16:20:49.223 INFO     Received all records, processing now... (records_manager.py:1437)
+Processing Records: 32/32 |[34m██████████[0m| 100% [00:00<00:00]16:20:49.226 INFO     Processing records results... (records_manager.py:2746)
+16:20:49.278 INFO     _finalize_and_process_results completed (records_manager.py:1586)
+16:20:49.280 INFO     System state: processing -> stopping (system_controller.py:772)
+16:20:49.280 INFO     All results received, initiating shutdown (system_controller.py:1908)
+16:20:49.281 INFO     System state: stopping -> shutdown (system_controller.py:772)
+16:20:49.895 INFO     Exporting all records (exporter_manager.py:97)
+16:20:49.978 INFO     Exporting console data (exporter_manager.py:527)
+
+
+                                               NVIDIA AIPerf | LLM Metrics: Effective                                                
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃                                    Metric ┃        avg ┃      min ┃        max ┃        p99 ┃        p90 ┃        p50 ┃       std ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│          Effective Concurrency (requests) │      31.88 │     0.00 │      32.00 │      32.00 │      32.00 │      32.00 │      1.58 │
+│  Effective Decode Throughput (tokens/sec) │   1,352.72 │     0.00 │   3,410.83 │   2,741.17 │   2,270.49 │   2,080.58 │  1,061.52 │
+│ Effective Prefill Throughput (tokens/sec) │  44,012.40 │     0.00 │ 153,569.61 │ 153,569.61 │ 139,090.36 │       0.00 │ 60,314.16 │
+│   Effective Decode Concurrency (requests) │      21.74 │     0.00 │      32.00 │      32.00 │      32.00 │      32.00 │     13.49 │
+│  Effective Prefill Concurrency (requests) │      10.14 │     0.00 │      32.00 │      32.00 │      31.00 │       0.00 │     13.47 │
+│   Effective Total Throughput (tokens/sec) │  45,365.12 │     0.00 │ 153,569.61 │ 153,569.61 │ 139,138.12 │   2,013.40 │ 59,464.64 │
+│      Effective Decode Throughput Per User │      42.84 │     0.00 │     106.59 │      87.00 │      71.10 │      65.17 │     32.80 │
+│                         (tokens/sec/user) │            │          │            │            │            │            │           │
+│     Effective Prefill Throughput Per User │   1,613.61 │     0.00 │   5,822.80 │   4,799.05 │   4,486.79 │       0.00 │  2,080.42 │
+│                         (tokens/sec/user) │            │          │            │            │            │            │           │
+│                 Tokens In Flight (tokens) │ 263,755.76 │     0.00 │ 270,150.31 │ 270,038.67 │ 268,942.43 │ 263,796.01 │ 13,253.99 │
+│         Effective Latency (CO-aware) (ms) │   5,937.12 │ 5,905.37 │   5,951.69 │   5,951.61 │   5,947.65 │   5,936.27 │     11.67 │
+└───────────────────────────────────────────┴────────────┴──────────┴────────────┴────────────┴────────────┴────────────┴───────────┘
+                                               NVIDIA AIPerf | LLM Metrics: Active                                                
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃                                 Metric ┃        avg ┃      min ┃        max ┃        p99 ┃        p90 ┃        p50 ┃       std ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│  Active Decode Throughput (tokens/sec) │   1,496.19 │     1.48 │   3,410.83 │   2,741.17 │   2,280.80 │   2,106.26 │  1,015.71 │
+│ Active Prefill Throughput (tokens/sec) │ 115,922.22 │ 3,622.66 │ 153,569.61 │ 153,569.61 │ 153,569.61 │ 139,090.36 │ 35,291.39 │
+│      Active Decode Throughput Per User │      47.38 │     1.46 │     106.59 │      88.55 │      71.54 │      65.97 │     31.22 │
+│                      (tokens/sec/user) │            │          │            │            │            │            │           │
+│     Active Prefill Throughput Per User │   4,250.01 │ 3,622.66 │   5,822.80 │   4,799.05 │   4,799.05 │   4,486.79 │    441.50 │
+│                      (tokens/sec/user) │            │          │            │            │            │            │           │
+│   Active Total Throughput (tokens/sec) │  45,402.89 │    69.08 │ 153,569.61 │ 153,569.61 │ 139,138.12 │   2,013.40 │ 59,474.97 │
+└────────────────────────────────────────┴────────────┴──────────┴────────────┴────────────┴────────────┴────────────┴───────────┘
+                                            NVIDIA AIPerf | LLM Metrics: Usage                                            
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┓
+┃                                  Metric ┃        avg ┃      min ┃      max ┃      p99 ┃      p90 ┃      p50 ┃      std ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━┩
+│            Usage Prompt Tokens (tokens) │   8,196.00 │ 8,196.00 │ 8,196.00 │ 8,196.00 │ 8,196.00 │ 8,196.00 │     0.00 │
+│ Usage Prompt Cache Read Tokens (tokens) │   5,122.50 │ 2,050.00 │ 8,195.00 │ 8,195.00 │ 8,195.00 │ 5,122.50 │ 3,072.50 │
+│        Usage Completion Tokens (tokens) │     256.00 │   256.00 │   256.00 │   256.00 │   256.00 │   256.00 │     0.00 │
+│             Usage Total Tokens (tokens) │   8,452.00 │ 8,452.00 │ 8,452.00 │ 8,452.00 │ 8,452.00 │ 8,452.00 │     0.00 │
+│      Total Usage Prompt Tokens (tokens) │ 262,272.00 │      N/A │      N/A │      N/A │      N/A │      N/A │      N/A │
+│    Total Usage Prompt Cache Read Tokens │ 163,920.00 │      N/A │      N/A │      N/A │      N/A │      N/A │      N/A │
+│                                (tokens) │            │          │          │          │          │          │          │
+│       Overall Usage Prompt Cache Read % │      62.50 │      N/A │      N/A │      N/A │      N/A │      N/A │      N/A │
+│                                     (%) │            │          │          │          │          │          │          │
+│  Total Usage Completion Tokens (tokens) │   8,192.00 │      N/A │      N/A │      N/A │      N/A │      N/A │      N/A │
+│       Total Usage Total Tokens (tokens) │ 270,464.00 │      N/A │      N/A │      N/A │      N/A │      N/A │      N/A │
+└─────────────────────────────────────────┴────────────┴──────────┴──────────┴──────────┴──────────┴──────────┴──────────┘
+                                                 NVIDIA AIPerf | LLM Metrics                                                  
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━┓
+┃                                         Metric ┃       avg ┃      min ┃      max ┃      p99 ┃      p90 ┃      p50 ┃    std ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━┩
+│                       Time to First Token (ms) │  1,887.40 │   565.78 │ 2,261.32 │ 2,261.29 │ 2,260.45 │ 1,923.72 │ 459.73 │
+│                      Time to Second Token (ms) │    268.65 │     7.27 │   683.76 │   683.62 │   683.22 │   333.52 │ 274.85 │
+│                Time to First Output Token (ms) │  1,887.40 │   565.78 │ 2,261.32 │ 2,261.29 │ 2,260.45 │ 1,923.72 │ 459.73 │
+│                           Request Latency (ms) │  5,934.08 │ 5,904.35 │ 5,949.97 │ 5,949.75 │ 5,945.53 │ 5,934.30 │  11.92 │
+│                           Decode Duration (ms) │  4,046.67 │ 3,683.89 │ 5,338.58 │ 5,134.54 │ 4,679.92 │ 4,010.09 │ 448.28 │
+│                      Full Decode Duration (ms) │  4,046.72 │ 3,683.93 │ 5,338.61 │ 5,134.58 │ 4,679.95 │ 4,010.14 │ 448.28 │
+│                       Inter Token Latency (ms) │     16.09 │    14.45 │    20.94 │    20.42 │    18.75 │    15.73 │   1.87 │
+│              Full-Response Inter Token Latency │     16.09 │    14.45 │    20.94 │    20.42 │    18.75 │    15.73 │   1.87 │
+│                                           (ms) │           │          │          │          │          │          │        │
+│               Output Token Throughput Per User │     62.92 │    47.77 │    69.22 │    69.22 │    69.22 │    63.59 │   6.69 │
+│                              (tokens/sec/user) │           │          │          │          │          │          │        │
+│  E2E Output Token Throughput (tokens/sec/user) │     42.60 │    37.59 │    43.36 │    43.33 │    43.24 │    43.07 │   1.37 │
+│ Full-Response Output Token Throughput Per User │     62.92 │    47.77 │    69.22 │    69.22 │    69.21 │    63.59 │   6.69 │
+│                              (tokens/sec/user) │           │          │          │          │          │          │        │
+│                Output Sequence Length (tokens) │    252.78 │   223.00 │   256.00 │   256.00 │   256.00 │   256.00 │   8.14 │
+│                 Input Sequence Length (tokens) │  8,192.00 │ 8,192.00 │ 8,192.00 │ 8,192.00 │ 8,192.00 │ 8,192.00 │   0.00 │
+│           Output Token Throughput (tokens/sec) │  1,358.09 │      N/A │      N/A │      N/A │      N/A │      N/A │    N/A │
+│            Input Token Throughput (tokens/sec) │ 44,012.40 │      N/A │      N/A │      N/A │      N/A │      N/A │    N/A │
+│              Request Throughput (requests/sec) │      5.37 │      N/A │      N/A │      N/A │      N/A │      N/A │    N/A │
+│           Completed Requests (Success + Error) │     32.00 │      N/A │      N/A │      N/A │      N/A │      N/A │    N/A │
+│                                     (requests) │           │          │          │          │          │          │        │
+│                         Request Error Rate (%) │      0.00 │      N/A │      N/A │      N/A │      N/A │      N/A │    N/A │
+│                       Request Count (requests) │     32.00 │      N/A │      N/A │      N/A │      N/A │      N/A │    N/A │
+└────────────────────────────────────────────────┴───────────┴──────────┴──────────┴──────────┴──────────┴──────────┴────────┘
+
+
+╭──────────────────────────────────────────── GPU Telemetry Platform ─────────────────────────────────────────────╮
+│  Platform: unknown                                                                                              │
+│  Metric semantics are platform-specific; cross-platform comparisons require workload and collector validation.  │
+╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+
+No GPU telemetry data collected during the benchmarking run.
+
+╭──────────────────────────────────── Token Count Discrepancy Warning ─────────────────────────────────────╮
+│  2 of 32 requests (6.2%) show a difference exceeding 10% between:                                        │
+│    - API-reported usage tokens (from 'usage' field)                                                      │
+│    - Client-computed token counts (from tokenization)                                                    │
+│                                                                                                          │
+│  Possible Causes:                                                                                        │
+│    - Different tokenization methods (API vs client)                                                      │
+│    - API special tokens or preprocessing                                                                 │
+│                                                                                                          │
+│  Investigation Steps:                                                                                    │
+│    1. Review profile_export.jsonl for per-request usage_*_diff_pct values                                │
+│    2. Verify client tokenizer matches the model's tokenizer                                              │
+│    3. Use server token counts: --use-server-token-count (disables client tokenization and diff metrics)  │
+│    4. Adjust threshold: AIPERF_METRICS_USAGE_PCT_DIFF_THRESHOLD=10                                       │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+╭───────────────────────────── Output Sequence Length Mismatch Warning ─────────────────────────────╮
+│  2 of 32 requests (6.2%) have output length differing from requested by more than the threshold.  │
+│  Threshold (tokens): min(requested x 5%, 50)                                                      │
+│  Average mismatch: -1.3%                                                                          │
+│                                                                                                   │
+│  Why: Server hit EOS token before reaching requested output length.                               │
+│                                                                                                   │
+│  Fix Options:                                                                                     │
+│    - --extra-inputs ignore_eos:true - Generate until max_tokens (vLLM, TensorRT-LLM)              │
+│    - --extra-inputs min_tokens:<N> - Set minimum output length (vLLM, TensorRT-LLM, SGLang)       │
+│    - --use-server-token-count - Use server-reported token counts if tokenizer mismatch suspected  │
+│                                                                                                   │
+│  Diagnostics:                                                                                     │
+│    - Review profile_export.jsonl -> osl_mismatch_diff_pct for per-request values                  │
+│    - Adjust: AIPERF_METRICS_OSL_MISMATCH_PCT_THRESHOLD=5                                          │
+│    - Adjust: AIPERF_METRICS_OSL_MISMATCH_MAX_TOKEN_THRESHOLD=50                                   │
+╰───────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+CLI Command: aiperf profile --model 'DeepSeek-V4-Flash-NVFP4' --tokenizer 
+'/tmp/deepseek_v4_tokenizer' --endpoint-type 'chat' --endpoint '/v1/chat/completions' --url 
+'http://127.0.0.1:8000' --streaming --no-server-metrics --synthetic-input-tokens-mean 8192 
+--synthetic-input-tokens-stddev 0 --output-tokens-mean 256 --output-tokens-stddev 0 --concurrency 32
+--request-count 32 --warmup-request-count 4 --random-seed 42 --artifact-dir 
+'/artifacts/exp1/block256_topk1024_gvr/decode_isl8192_c32' --export-level 'records' --ui 'simple' 
+--extra-inputs 'ignore_eos:true'
+Benchmark Duration: 5.95 sec
+CSV Export: 
+/__modal/volumes/vo-1YdvIkOalBbJf3CnPpOR7b/exp1/block256_topk1024_gvr/decode_isl8192_c32/profile_exp
+ort_aiperf.csv
+JSON Export: 
+/__modal/volumes/vo-1YdvIkOalBbJf3CnPpOR7b/exp1/block256_topk1024_gvr/decode_isl8192_c32/profile_exp
+ort_aiperf.json
+Log File: 
+/__modal/volumes/vo-1YdvIkOalBbJf3CnPpOR7b/exp1/block256_topk1024_gvr/decode_isl8192_c32/logs/aiperf
+.log
+

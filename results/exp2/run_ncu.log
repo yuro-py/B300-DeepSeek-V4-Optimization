@@ -1,0 +1,179 @@
+✓ Initialized. View run at https://modal.com/apps/softmaxxer101/main/ap-zkTL02jixBbOpQz3rDFwxh
+✓ Created objects.
+├── ✓ Uploaded /home/alis/project/B300-DeepSeek-V4-Optimization/scripts/run_lab.py
+├── ✓ Uploaded /home/alis/project/B300-DeepSeek-V4-Optimization/scripts/modal_common.py
+├── ✓ Created Function run_exp2_ncu.
+├── ✓ Created Function run_exp1.
+├── ✓ Created Function run_exp2_nsys.
+├── ✓ Created Function verify_exp2_cpu.
+└── ✓ Created Function run_exp2_smoke.
+
+=============
+== PyTorch ==
+=============
+
+NVIDIA Release 26.09 (build 453215200)
+PyTorch Version 2.14.0a0+b2c75dd
+Container image Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+Copyright (c) 2014-2024 Facebook Inc.
+Copyright (c) 2011-2014 Idiap Research Institute (Ronan Collobert)
+Copyright (c) 2012-2014 Deepmind Technologies    (Koray Kavukcuoglu)
+Copyright (c) 2011-2012 NEC Laboratories America (Koray Kavukcuoglu)
+Copyright (c) 2011-2013 NYU                      (Clement Farabet)
+Copyright (c) 2006-2010 NEC Laboratories America (Ronan Collobert, Leon Bottou, Iain Melvin, Jason Weston)
+Copyright (c) 2006      Idiap Research Institute (Samy Bengio)
+Copyright (c) 2001-2004 Idiap Research Institute (Ronan Collobert, Samy Bengio, Johnny Mariethoz)
+Copyright (c) 2015      Google Inc.
+Copyright (c) 2015      Yangqing Jia
+Copyright (c) 2013-2016 The Caffe contributors
+All rights reserved.
+
+Various files include modifications (c) NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
+
+GOVERNING TERMS: The software and materials are governed by the NVIDIA Software License Agreement
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/)
+and the Product-Specific Terms for NVIDIA AI Products
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/product-specific-terms-for-ai-products/).
+
+[EXP2-NCU:PREFILL] Running: ncu --clock-control none --target-processes all --profile-from-start off --replay-mode kernel --set roofline --kernel-name-base demangled --kernel-name regex:bmm_E2m1|bmm_Bfloat16|fmhaSm100fKernel|Sm100BlockwiseGemm|deepseekV4QNorm|inverseRopeFp8Quant --launch-skip 20 --launch-count 12 --force-overwrite -o /artifacts/exp2/ncu/exp2_roofline_prefill python3 /tmp/exp2_ncu_driver.py 1
+==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.
+==PROF== Connected to process 166 (/usr/bin/python3.12)
+Skipping import of cpp extensions due to incompatible torch version 2.14.0a0+b2c75dd062.nv26.09 for torchao version 0.15.0             Please see https://github.com/pytorch/ao/issues/2919 for more info
+[TensorRT-LLM] TensorRT LLM version: 1.4.0rc6.dev202612020016
+[12/08/2026-16:51:23] [TRT-LLM] [I] [llmapi] Using LLM with PyTorch backend
+[12/08/2026-16:51:23] [TRT-LLM] [W] [llmapi] Using default gpus_per_node: 1
+`rope_parameters`'s factor field must be a float >= 1, got 16
+`rope_parameters`'s beta_fast field must be a float, got 32
+`rope_parameters`'s beta_slow field must be a float, got 1
+[12/08/2026-16:51:24] [TRT-LLM] [I] [llmapi] neither checkpoint_format nor checkpoint_loader were provided, checkpoint_format will be set to HF.
+`rope_parameters`'s factor field must be a float >= 1, got 16
+`rope_parameters`'s beta_fast field must be a float, got 32
+`rope_parameters`'s beta_slow field must be a float, got 1
+==PROF== Connected to process 197 (/usr/bin/nvidia-smi)
+==PROF== Disconnected from process 197
+double free or corruption (out)
+/usr/local/lib/python3.12/dist-packages/tensorrt_llm/_torch/modules/fla/utils.py:252: UserWarning: Triton is not supported on current platform, roll back to CPU.
+  warnings.warn(
+`rope_parameters`'s factor field must be a float >= 1, got 16
+`rope_parameters`'s beta_fast field must be a float, got 32
+`rope_parameters`'s beta_slow field must be a float, got 1
+`torch_dtype` is deprecated! Use `dtype` instead!
+[33;20mrank 0 using MpiPoolSession to spawn MPI processes
+==PROF== Connected to process 239 (/usr/bin/python3.12)
+[0mSkipping import of cpp extensions due to incompatible torch version 2.14.0a0+b2c75dd062.nv26.09 for torchao version 0.15.0             Please see https://github.com/pytorch/ao/issues/2919 for more info
+[TensorRT-LLM] TensorRT LLM version: 1.4.0rc6.dev202612020016
+[TRT-LLM] [I] [runtime][RANK 0] Refreshed the MPI local session
+==PROF== Connected to process 274 (/usr/bin/nvidia-smi)
+==PROF== Disconnected from process 274
+`rope_parameters`'s factor field must be a float >= 1, got 16
+`rope_parameters`'s beta_fast field must be a float, got 32
+`rope_parameters`'s beta_slow field must be a float, got 1
+`torch_dtype` is deprecated! Use `dtype` instead!
+`rope_parameters`'s factor field must be a float >= 1, got 16
+`rope_parameters`'s beta_fast field must be a float, got 32
+`rope_parameters`'s beta_slow field must be a float, got 1
+`rope_parameters`'s factor field must be a float >= 1, got 16
+`rope_parameters`'s beta_fast field must be a float, got 32
+`rope_parameters`'s beta_slow field must be a float, got 1
+Mapping safetensors weights in parallel:   0%|          | 0/46 [00:00<?, ?it/s]Mapping safetensors weights in parallel:   2%|▏         | 1/46 [00:13<09:45, 13.00s/it]Mapping safetensors weights in parallel:   4%|▍         | 2/46 [00:53<21:19, 29.07s/it]Mapping safetensors weights in parallel:   7%|▋         | 3/46 [00:53<11:21, 15.85s/it]Mapping safetensors weights in parallel:  13%|█▎        | 6/46 [00:53<03:35,  5.39s/it]Mapping safetensors weights in parallel:  17%|█▋        | 8/46 [00:53<02:07,  3.34s/it]Mapping safetensors weights in parallel:  24%|██▍       | 11/46 [00:54<01:05,  1.88s/it]Mapping safetensors weights in parallel:  33%|███▎      | 15/46 [00:54<00:31,  1.02s/it]Mapping safetensors weights in parallel:  43%|████▎     | 20/46 [00:54<00:14,  1.75it/s]Mapping safetensors weights in parallel:  54%|█████▍    | 25/46 [00:54<00:07,  2.78it/s]Mapping safetensors weights in parallel:  67%|██████▋   | 31/46 [00:55<00:04,  3.49it/s]Mapping safetensors weights in parallel:  74%|███████▍  | 34/46 [00:56<00:03,  3.63it/s]Mapping safetensors weights in parallel:  83%|████████▎ | 38/46 [00:56<00:01,  4.93it/s]Mapping safetensors weights in parallel: 100%|██████████| 46/46 [00:56<00:00,  1.23s/it]
+Loading weights:   0%|          | 0/1647 [00:00<?, ?it/s]Loading weights:   0%|          | 3/1647 [00:00<01:55, 14.21it/s]Loading weights:   1%|          | 16/1647 [00:00<00:27, 60.18it/s]Loading weights:   2%|▏         | 25/1647 [00:03<04:15,  6.34it/s]Loading weights:   2%|▏         | 30/1647 [00:03<03:17,  8.19it/s]Loading weights:   2%|▏         | 39/1647 [00:03<02:04, 12.97it/s]Loading weights:   3%|▎         | 50/1647 [00:06<03:47,  7.02it/s]Loading weights:   3%|▎         | 57/1647 [00:06<02:51,  9.28it/s]Loading weights:   4%|▍         | 68/1647 [00:06<01:51, 14.22it/s]Loading weights:   5%|▍         | 78/1647 [00:06<01:19, 19.69it/s]Loading weights:   5%|▌         | 88/1647 [00:06<00:59, 26.18it/s]Loading weights:   6%|▌         | 96/1647 [00:08<02:53,  8.93it/s]Loading weights:   6%|▋         | 103/1647 [00:09<02:15, 11.36it/s]Loading weights:   7%|▋         | 113/1647 [00:09<01:34, 16.21it/s]Loading weights:   8%|▊         | 124/1647 [00:09<01:06, 22.74it/s]Loading weights:   8%|▊         | 132/1647 [00:11<02:56,  8.58it/s]Loading weights:   9%|▉         | 145/1647 [00:11<01:53, 13.22it/s]Loading weights:   9%|▉         | 155/1647 [00:12<01:24, 17.71it/s]Loading weights:  10%|█         | 165/1647 [00:12<01:03, 23.29it/s]Loading weights:  11%|█         | 174/1647 [00:14<02:37,  9.34it/s]Loading weights:  11%|█         | 180/1647 [00:14<02:09, 11.30it/s]Loading weights:  12%|█▏        | 191/1647 [00:14<01:29, 16.36it/s]Loading weights:  12%|█▏        | 204/1647 [00:17<02:39,  9.02it/s]Loading weights:  13%|█▎        | 209/1647 [00:17<02:38,  9.06it/s]Loading weights:  13%|█▎        | 222/1647 [00:18<01:41, 14.06it/s]Loading weights:  14%|█▍        | 232/1647 [00:18<01:15, 18.83it/s]Loading weights:  15%|█▍        | 242/1647 [00:18<00:56, 24.71it/s]Loading weights:  15%|█▌        | 250/1647 [00:20<02:34,  9.06it/s]Loading weights:  16%|█▌        | 257/1647 [00:20<02:01, 11.45it/s]Loading weights:  16%|█▋        | 268/1647 [00:21<01:23, 16.53it/s]Loading weights:  17%|█▋        | 281/1647 [00:23<02:30,  9.07it/s]Loading weights:  17%|█▋        | 288/1647 [00:23<02:00, 11.23it/s]Loading weights:  18%|█▊        | 301/1647 [00:23<01:19, 16.84it/s]Loading weights:  19%|█▉        | 311/1647 [00:23<01:00, 22.11it/s]Loading weights:  19%|█▉        | 320/1647 [00:24<00:48, 27.51it/s]Loading weights:  20%|█▉        | 328/1647 [00:26<02:20,  9.38it/s]Loading weights:  20%|██        | 334/1647 [00:26<01:54, 11.44it/s]Loading weights:  21%|██        | 345/1647 [00:26<01:17, 16.71it/s]Loading weights:  22%|██▏       | 358/1647 [00:29<02:23,  8.99it/s]Loading weights:  22%|██▏       | 365/1647 [00:29<01:54, 11.15it/s]Loading weights:  23%|██▎       | 378/1647 [00:29<01:15, 16.84it/s]Loading weights:  24%|██▎       | 388/1647 [00:29<00:56, 22.20it/s]Loading weights:  24%|██▍       | 397/1647 [00:29<00:45, 27.75it/s]Loading weights:  25%|██▍       | 406/1647 [00:32<02:08,  9.62it/s]Loading weights:  25%|██▌       | 419/1647 [00:32<01:24, 14.49it/s]Loading weights:  26%|██▌       | 428/1647 [00:32<01:05, 18.59it/s]Loading weights:  26%|██▋       | 436/1647 [00:34<02:23,  8.43it/s]Loading weights:  27%|██▋       | 443/1647 [00:35<01:53, 10.64it/s]Loading weights:  28%|██▊       | 457/1647 [00:35<01:10, 16.93it/s]Loading weights:  28%|██▊       | 468/1647 [00:35<00:51, 22.74it/s]Loading weights:  29%|██▉       | 481/1647 [00:37<01:54, 10.22it/s]Loading weights:  30%|██▉       | 487/1647 [00:38<01:50, 10.53it/s]Loading weights:  30%|███       | 498/1647 [00:38<01:17, 14.89it/s]Loading weights:  31%|███       | 509/1647 [00:38<00:55, 20.50it/s]Loading weights:  31%|███▏      | 517/1647 [00:41<02:10,  8.64it/s]Loading weights:  32%|███▏      | 530/1647 [00:41<01:25, 13.09it/s]Loading weights:  33%|███▎      | 542/1647 [00:41<01:00, 18.29it/s]Loading weights:  33%|███▎      | 551/1647 [00:41<00:47, 23.00it/s]Loading weights:  34%|███▍      | 560/1647 [00:43<01:56,  9.31it/s]Loading weights:  35%|███▍      | 573/1647 [00:44<01:17, 13.86it/s]Loading weights:  35%|███▌      | 584/1647 [00:44<00:56, 18.82it/s]Loading weights:  36%|███▌      | 593/1647 [00:46<01:58,  8.88it/s]Loading weights:  37%|███▋      | 607/1647 [00:46<01:16, 13.52it/s]Loading weights:  38%|███▊      | 619/1647 [00:46<00:55, 18.56it/s]Loading weights:  38%|███▊      | 632/1647 [00:47<00:39, 25.42it/s]Loading weights:  39%|███▉      | 642/1647 [00:49<01:36, 10.39it/s]Loading weights:  40%|███▉      | 653/1647 [00:49<01:10, 14.11it/s]Loading weights:  40%|████      | 666/1647 [00:52<01:49,  8.99it/s]Loading weights:  41%|████      | 674/1647 [00:52<01:26, 11.23it/s]Loading weights:  42%|████▏     | 688/1647 [00:52<00:57, 16.77it/s]Loading weights:  42%|████▏     | 699/1647 [00:52<00:42, 22.08it/s]Loading weights:  43%|████▎     | 712/1647 [00:55<01:27, 10.63it/s]Loading weights:  44%|████▎     | 720/1647 [00:55<01:10, 13.17it/s]Loading weights:  44%|████▍     | 732/1647 [00:55<00:49, 18.50it/s]Loading weights:  45%|████▌     | 743/1647 [00:57<01:35,  9.51it/s]Loading weights:  46%|████▌     | 754/1647 [00:57<01:08, 13.06it/s]Loading weights:  46%|████▋     | 762/1647 [00:58<01:04, 13.74it/s]Loading weights:  47%|████▋     | 775/1647 [00:58<00:43, 19.94it/s]Loading weights:  48%|████▊     | 789/1647 [01:00<01:22, 10.35it/s]Loading weights:  49%|████▊     | 800/1647 [01:01<01:00, 13.92it/s]Loading weights:  49%|████▉     | 812/1647 [01:01<00:43, 19.04it/s]Loading weights:  50%|████▉     | 821/1647 [01:03<01:29,  9.25it/s]Loading weights:  50%|█████     | 831/1647 [01:03<01:05, 12.42it/s]Loading weights:  51%|█████     | 843/1647 [01:03<00:45, 17.50it/s]Loading weights:  52%|█████▏    | 858/1647 [01:03<00:30, 25.67it/s]Loading weights:  53%|█████▎    | 868/1647 [01:06<01:14, 10.52it/s]Loading weights:  54%|█████▎    | 883/1647 [01:06<00:48, 15.70it/s]Loading weights:  54%|█████▍    | 897/1647 [01:09<01:16,  9.83it/s]Loading weights:  55%|█████▌    | 909/1647 [01:09<00:55, 13.28it/s]Loading weights:  56%|█████▌    | 924/1647 [01:09<00:37, 19.03it/s]Loading weights:  57%|█████▋    | 936/1647 [01:09<00:28, 24.62it/s]Loading weights:  57%|█████▋    | 946/1647 [01:12<01:05, 10.78it/s]Loading weights:  58%|█████▊    | 960/1647 [01:12<00:44, 15.52it/s]Loading weights:  59%|█████▉    | 974/1647 [01:14<01:08,  9.84it/s]Loading weights:  60%|██████    | 989/1647 [01:14<00:46, 14.16it/s]Loading weights:  61%|██████    | 1006/1647 [01:14<00:30, 20.73it/s]Loading weights:  62%|██████▏   | 1020/1647 [01:17<00:54, 11.56it/s]Loading weights:  63%|██████▎   | 1035/1647 [01:17<00:38, 16.06it/s]Loading weights:  63%|██████▎   | 1045/1647 [01:17<00:34, 17.29it/s]Loading weights:  64%|██████▍   | 1053/1647 [01:20<01:05,  9.11it/s]Loading weights:  65%|██████▌   | 1074/1647 [01:20<00:36, 15.57it/s]Loading weights:  66%|██████▋   | 1094/1647 [01:20<00:23, 23.62it/s]Loading weights:  67%|██████▋   | 1107/1647 [01:23<00:43, 12.42it/s]Loading weights:  68%|██████▊   | 1125/1647 [01:23<00:28, 18.04it/s]Loading weights:  69%|██████▉   | 1137/1647 [01:25<00:47, 10.79it/s]Loading weights:  70%|███████   | 1158/1647 [01:25<00:29, 16.79it/s]Loading weights:  71%|███████▏  | 1174/1647 [01:28<00:41, 11.36it/s]Loading weights:  72%|███████▏  | 1189/1647 [01:28<00:29, 15.32it/s]
+[1ALoading weights:  73%|███████▎  | 1205/1647 [01:30<00:40, 10.81it/s]Loading weights:  74%|███████▍  | 1223/1647 [01:31<00:27, 15.55it/s]Loading weights:  76%|███████▌  | 1244/1647 [01:31<00:17, 22.93it/s]Loading weights:  76%|███████▋  | 1257/1647 [01:33<00:30, 12.78it/s]Loading weights:  78%|███████▊  | 1277/1647 [01:33<00:19, 18.80it/s]Loading weights:  78%|███████▊  | 1290/1647 [01:36<00:30, 11.54it/s]Loading weights:  80%|███████▉  | 1314/1647 [01:36<00:19, 16.66it/s]Loading weights:  81%|████████  | 1328/1647 [01:39<00:28, 11.23it/s]Loading weights:  82%|████████▏ | 1351/1647 [01:39<00:17, 17.17it/s]Loading weights:  83%|████████▎ | 1362/1647 [01:41<00:26, 10.94it/s]Loading weights:  84%|████████▍ | 1391/1647 [01:41<00:13, 18.61it/s]Loading weights:  85%|████████▌ | 1405/1647 [01:44<00:19, 12.20it/s]Loading weights:  87%|████████▋ | 1429/1647 [01:44<00:11, 18.50it/s]Loading weights:  88%|████████▊ | 1443/1647 [01:46<00:16, 12.12it/s]Loading weights:  90%|████████▉ | 1479/1647 [01:47<00:07, 21.72it/s]Loading weights:  91%|█████████ | 1497/1647 [01:49<00:10, 14.42it/s]Loading weights:  92%|█████████▏| 1513/1647 [01:52<00:11, 11.20it/s]Loading weights:  94%|█████████▍| 1556/1647 [01:52<00:04, 20.93it/s]Loading weights:  96%|█████████▌| 1575/1647 [01:54<00:04, 15.08it/s]Loading weights:  97%|█████████▋| 1590/1647 [01:56<00:04, 11.58it/s]Loading weights:  99%|█████████▉| 1636/1647 [01:59<00:00, 13.92it/s]Loading weights: 100%|█████████▉| 1646/1647 [01:59<00:00, 15.35it/s]Loading weights: 100%|██████████| 1647/1647 [01:59<00:00, 13.75it/s]
+[TRT-LLM] [I] [runtime][RANK 0] GPU 0 is on NUMA node 0
+==PROF== Connected to process 392 (/usr/bin/python3.12)
+/usr/local/lib/python3.12/dist-packages/tensorrt_llm/_torch/kernels/blackwell/top_k/gvr_topk_decode_self_sampling.py:11321: DSLWarning: 
+[93m[1mwarning[TYPE_FLOAT_LITERAL_OVERFLOW]:[0m The Python float 3.5e+38 is larger than the maximum finite Float32 value (3.40282e+38); it silently became inf. The magnitude of the original value is lost.
+     [94m-->[0m /usr/local/lib/python3.12/dist-packages/tensorrt_llm/_torch/kernels/blackwell/top_k/gvr_topk_decode_self_sampling.py:11321:57
+      |
+11319 |             if Tv < GMAX:
+11320 |                 w_ = GMAX - Tv
+11321 |                 if w_ > cutlass.Float32(1e-30) and w_ < cutlass.Float32(3.5e38):
+      |                                                         [91m^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [92msuggestion:[0m Use a wider float type that can hold 3.5e+38, e.g. `Float64(3.5e+38)`.
+
+  if w_ > cutlass.Float32(1e-30) and w_ < cutlass.Float32(3.5e38):
+
+[1AProcessed requests:   0%|          | 0/1 [00:00<?, ?it/s]
+[1AProcessed requests: 100%|██████████| 1/1 [00:01<00:00,  1.41s/it]Processed requests: 100%|██████████| 1/1 [00:01<00:00,  1.41s/it]
+
+==PROF== Profiling "void tensorrt_llm::_v1::kernels::<unnamed>::inverseRopeFp8QuantKernel<(int)4, (int)4, (bool)0, int>(const __nv_bfloat16 *, const T4 *, const float *, __nv_fp8_e4m3 *, float *, int, int, int, int, int, int, int, int, int)": 0%
+==WARNING== Backing up device memory in system memory. Kernel replay might be slow. Consider using "--replay-mode application" to avoid memory save-and-restore.
+[1AProcessed requests:   0%|          | 0/1 [00:00<?, ?it/s]....50%....100% - 1 pass
+
+==ERROR== LaunchFailed
+==ERROR== For more information, see /tmp/nsight-compute-5260-a323.log
+==PROF== Trying to shutdown target application
+==ERROR== The application returned an error code (9).
+==PROF== Report: /artifacts/exp2/ncu/exp2_roofline_prefill.ncu-repz
+Traceback (most recent call last):
+  File "/pkg/modal/_runtime/container_io_manager.py", line 1000, in handle_input_exception
+    yield
+  File "/pkg/modal/_container_entrypoint.py", line 189, in run_input_sync
+    values = io_context.call_function_sync()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/pkg/modal/_runtime/container_io_manager.py", line 275, in call_function_sync
+    expected_value_or_values = self.finalized_function.callable(*args, **kwargs)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/run_lab.py", line 659, in run_exp2_ncu
+    subprocess.run(cmd, env=srv_env, check=True)
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['ncu', '--clock-control', 'none', '--target-processes', 'all', '--profile-from-start', 'off', '--replay-mode', 'kernel', '--set', 'roofline', '--kernel-name-base', 'demangled', '--kernel-name', 'regex:bmm_E2m1|bmm_Bfloat16|fmhaSm100fKernel|Sm100BlockwiseGemm|deepseekV4QNorm|inverseRopeFp8Quant', '--launch-skip', '20', '--launch-count', '12', '--force-overwrite', '-o', '/artifacts/exp2/ncu/exp2_roofline_prefill', 'python3', '/tmp/exp2_ncu_driver.py', '1']' returned non-zero exit status 9.
+Stopping app - uncaught exception raised locally: CalledProcessError(9, ['ncu', '--clock-control', 'none', '--target-processes', 'all', '--profile-from-start', 'off', '--replay-mode', 'kernel', '--set', 'roofline', '--kernel-name-base', 'demangled', '--kernel-name', 'regex:bmm_E2m1|bmm_Bfloat16|fmhaSm100fKernel|Sm100BlockwiseGemm|deepseekV4QNorm|inverseRopeFp8Quant', '--launch-skip', '20', '--launch-count', '12', '--force-overwrite', '-o', '/artifacts/exp2/ncu/exp2_roofline_prefill', 'python3', '/tmp/exp2_ncu_driver.py', '1']).
+╭─────────────────────────────── Traceback (most recent call last) ────────────────────────────────╮
+│ /home/alis/project/B300-DeepSeek-V4-Optimization/scripts/run_lab.py:696 in main                  │
+│                                                                                                  │
+│   695 │   elif stage == "exp2_ncu":                                                              │
+│ ❱ 696 │   │   run_exp2_ncu.remote(kernel_regex, launch_count)                                    │
+│   697 │   else:                                                                                  │
+│                                                                                                  │
+│ /home/alis/project/B300-DeepSeek-V4-Optimization/.venv/lib/python3.12/site-packages/modal/_objec │
+│ t.py:49 in wrapped                                                                               │
+│                                                                                                  │
+│    48 │   │   await self.hydrate()                                                               │
+│ ❱  49 │   │   return await method(self, *args, **kwargs)                                         │
+│    50                                                                                            │
+│                                                                                                  │
+│ /home/alis/project/B300-DeepSeek-V4-Optimization/.venv/lib/python3.12/site-packages/modal/_funct │
+│ ions.py:2106 in remote                                                                           │
+│                                                                                                  │
+│   2105 │   │                                                                                     │
+│ ❱ 2106 │   │   return await self._call_function(args, kwargs)                                    │
+│   2107                                                                                           │
+│                                                                                                  │
+│ /home/alis/project/B300-DeepSeek-V4-Optimization/.venv/lib/python3.12/site-packages/modal/_funct │
+│ ions.py:2041 in _call_function                                                                   │
+│                                                                                                  │
+│   2040 │   │                                                                                     │
+│ ❱ 2041 │   │   return await invocation.run_function()                                            │
+│   2042                                                                                           │
+│                                                                                                  │
+│ /home/alis/project/B300-DeepSeek-V4-Optimization/.venv/lib/python3.12/site-packages/modal/_funct │
+│ ions.py:456 in run_function                                                                      │
+│                                                                                                  │
+│    455 │   │   │   # No more retries left.                                                       │
+│ ❱  456 │   │   │   return await _process_result(                                                 │
+│    457 │   │   │   │   await_response.output.result, await_response.output.data_format, self.cl  │
+│                                                                                                  │
+│ /home/alis/project/B300-DeepSeek-V4-Optimization/.venv/lib/python3.12/site-packages/modal/_utils │
+│ /function_utils.py:588 in _process_result                                                        │
+│                                                                                                  │
+│   587 │   │   │                                                                                  │
+│ ❱ 588 │   │   │   raise exc_with_hints(exc)                                                      │
+│   589                                                                                            │
+│                                                                                                  │
+│               ...Remote call to Modal Function (ta-01M9B91FPZ9NHB9R55VKDN8FAR)...                │
+│                                                                                                  │
+│ /root/run_lab.py:659 in run_exp2_ncu                                                             │
+│                                                                                                  │
+│ ❱ 659 subprocess.run(cmd, env=srv_env, check=True)                                               │
+│                                                                                                  │
+│                                                                                                  │
+│ /usr/lib/python3.12/subprocess.py:571 in run                                                     │
+│                                                                                                  │
+│ ❱ 571 raise CalledProcessError(retcode, process.args,                                            │
+│                                                                                                  │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+CalledProcessError: Command '['ncu', '--clock-control', 'none', '--target-processes', 'all', '--profile-from-start', 'off', '--replay-mode', 'kernel', '--set', 
+'roofline', '--kernel-name-base', 'demangled', '--kernel-name', 'regex:bmm_E2m1|bmm_Bfloat16|fmhaSm100fKernel|Sm100BlockwiseGemm|deepseekV4QNorm|inverseRopeFp8Quant', 
+'--launch-skip', '20', '--launch-count', '12', '--force-overwrite', '-o', '/artifacts/exp2/ncu/exp2_roofline_prefill', 'python3', '/tmp/exp2_ncu_driver.py', '1']' 
+returned non-zero exit status 9.

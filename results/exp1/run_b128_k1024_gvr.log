@@ -1,0 +1,75 @@
+✓ Initialized. View run at https://modal.com/apps/softmaxxer101/main/ap-zZG5SZacUISIQ4s6UKQgvz
+✓ Created objects.
+├── ✓ Uploaded /home/alis/project/B300-DeepSeek-V4-Optimization/scripts/run_lab.py
+├── ✓ Uploaded /home/alis/project/B300-DeepSeek-V4-Optimization/scripts/modal_common.py
+├── ✓ Created Function run_exp1.
+├── ✓ Created Function run_exp2_smoke.
+├── ✓ Created Function run_exp2_nsys.
+└── ✓ Created Function run_exp2_ncu.
+
+=============
+== PyTorch ==
+=============
+
+NVIDIA Release 26.09 (build 453215200)
+PyTorch Version 2.14.0a0+b2c75dd
+Container image Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+Copyright (c) 2014-2024 Facebook Inc.
+Copyright (c) 2011-2014 Idiap Research Institute (Ronan Collobert)
+Copyright (c) 2012-2014 Deepmind Technologies    (Koray Kavukcuoglu)
+Copyright (c) 2011-2012 NEC Laboratories America (Koray Kavukcuoglu)
+Copyright (c) 2011-2013 NYU                      (Clement Farabet)
+Copyright (c) 2006-2010 NEC Laboratories America (Ronan Collobert, Leon Bottou, Iain Melvin, Jason Weston)
+Copyright (c) 2006      Idiap Research Institute (Samy Bengio)
+Copyright (c) 2001-2004 Idiap Research Institute (Ronan Collobert, Samy Bengio, Johnny Mariethoz)
+Copyright (c) 2015      Google Inc.
+Copyright (c) 2015      Yangqing Jia
+Copyright (c) 2013-2016 The Caffe contributors
+All rights reserved.
+
+Various files include modifications (c) NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
+
+GOVERNING TERMS: The software and materials are governed by the NVIDIA Software License Agreement
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/)
+and the Product-Specific Terms for NVIDIA AI Products
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/product-specific-terms-for-ai-products/).
+
+[EXP1] Starting block128_topk1024_gvr | GPU=NVIDIA B300 SXM6 AC
+[EXP1] Tokenizer preflight OK: /tmp/deepseek_v4_tokenizer
+[WAIT 30s/900s] Waiting for trtllm-serve... | class ResponseFormat(OpenAIBaseModel):
+[WAIT 60s/900s] Waiting for trtllm-serve... | ] [TRT-LLM] [I] [_torch] Start to load safetensor file /weights/DeepSeek-V4-Flash-NVFP4/model-00029-of-00046.safetensors
+[WAIT 90s/900s] Waiting for trtllm-serve... | Mapping safetensors weights in parallel: 100%|██████████| 46/46 [00:21<00:00,  2.10it/s]
+[WAIT 120s/900s] Waiting for trtllm-serve... | rch] [warmup][pid=236][rank=0][purpose=memory_profiling][pass=1] attention shape num_tokens=1, num_gen_requests=0: start
+[WAIT 150s/900s] Waiting for trtllm-serve... |  [warmup][pid=236][rank=0][purpose=memory_profiling][pass=1] autotuner shape num_tokens=33792, num_gen_requests=0: start
+[WAIT 180s/900s] Waiting for trtllm-serve... |  [warmup][pid=236][rank=0][purpose=memory_profiling][pass=1] autotuner shape num_tokens=33792, num_gen_requests=0: start
+[WAIT 210s/900s] Waiting for trtllm-serve... |  [TRT-LLM] [I] [_torch] [Autotuner] trtllm::fp8_swap_ab_gemm: ran 521 profiles on 24 threads to drive their JIT in 11.6s
+[WAIT 240s/900s] Waiting for trtllm-serve... |  [TRT-LLM] [I] [_torch] [Autotuner] trtllm::fp8_swap_ab_gemm: ran 521 profiles on 24 threads to drive their JIT in 11.6s
+[WAIT 270s/900s] Waiting for trtllm-serve... |  [TRT-LLM] [I] [_torch] [Autotuner] trtllm::fp8_swap_ab_gemm: ran 521 profiles on 24 threads to drive their JIT in 18.4s
+[WAIT 300s/900s] Waiting for trtllm-serve... |  [TRT-LLM] [I] [_torch] [Autotuner] trtllm::fp8_swap_ab_gemm: ran 521 profiles on 24 threads to drive their JIT in 18.5s
+[WAIT 330s/900s] Waiting for trtllm-serve... | rch] [warmup][pid=236][rank=0][purpose=memory_profiling][pass=1] autotuner shape num_tokens=1, num_gen_requests=1: start
+[WAIT 360s/900s] Waiting for trtllm-serve... | ogits_metadata for 1 aligned batch buckets up to 32 (block_kv=64, num_sms=148, max_bs=32, beam_width=1, expand_factor=1)
+[WAIT 390s/900s] Waiting for trtllm-serve... | 5393.651224] [modal:35009:0]       tcp_iface.c:997  UCX  ERROR scandir(/sys/class/net) failed: No such file or directory
+[OK] TRT-LLM server ready in 415s
+[EXP1] TRT-LLM server ready for block128_topk1024_gvr (model=DeepSeek-V4-Flash-NVFP4)
+[EXP1] Correctness check saved.
+[EXP1] Running prefill_isl2048_c1 (ISL=2048, OSL=1, c=1)...
+[EXP1] Running prefill_isl2048_c4 (ISL=2048, OSL=1, c=4)...
+[EXP1] Running prefill_isl8192_c1 (ISL=8192, OSL=1, c=1)...
+[EXP1] Running prefill_isl8192_c4 (ISL=8192, OSL=1, c=4)...
+[EXP1] Running prefill_isl16384_c1 (ISL=16384, OSL=1, c=1)...
+[EXP1] Running prefill_isl16384_c4 (ISL=16384, OSL=1, c=4)...
+[EXP1] Running prefill_isl32768_c1 (ISL=32768, OSL=1, c=1)...
+[EXP1] Running prefill_isl32768_c4 (ISL=32768, OSL=1, c=4)...
+[EXP1] Running decode_isl2048_c1 (ISL=2048, OSL=256, c=1)...
+[EXP1] Running decode_isl2048_c8 (ISL=2048, OSL=256, c=8)...
+[EXP1] Running decode_isl2048_c32 (ISL=2048, OSL=256, c=32)...
+[EXP1] Running decode_isl8192_c1 (ISL=8192, OSL=256, c=1)...
+[EXP1] Running decode_isl8192_c8 (ISL=8192, OSL=256, c=8)...
+[EXP1] Running decode_isl8192_c32 (ISL=8192, OSL=256, c=32)...
+[EXP1] Running decode_isl32768_c1 (ISL=32768, OSL=256, c=1)...
+[EXP1] Running decode_isl32768_c8 (ISL=32768, OSL=256, c=8)...
+[EXP1] Running decode_isl32768_c32 (ISL=32768, OSL=256, c=32)...
+[OK] Completed Experiment 1: block128_topk1024_gvr
+Stopping app - local entrypoint completed.
+[modal-client] 2026-12-08T16:04:09+0000 Timed out waiting for final app logs.
+✓ App completed. View run at https://modal.com/apps/softmaxxer101/main/ap-zZG5SZacUISIQ4s6UKQgvz
