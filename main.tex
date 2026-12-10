@@ -1,0 +1,403 @@
+\documentclass[10pt,letterpaper]{article}
+
+% Page geometry matching Word document (8.5in x 11in; L/R: 0.5in, T/B: 0.7in)
+\usepackage[
+  letterpaper,
+  left=0.5in,
+  right=0.5in,
+  top=0.7in,
+  bottom=0.7in
+]{geometry}
+
+% Times New Roman typography matching Word Normal style
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+
+% Suppress automatic hyphenation matching Word (<w:suppressAutoHyphens w:val="true"/>)
+\usepackage[none]{hyphenat}
+\sloppy
+
+% Exact hex colors extracted from Word XML
+\usepackage{xcolor}
+\definecolor{nvidiagreen}{HTML}{76B900}
+\definecolor{titlenavy}{HTML}{16202F}
+\definecolor{metagray}{HTML}{7A8695}
+\definecolor{authorblue}{HTML}{2F5FB8}
+\definecolor{refblue}{HTML}{0000FF}
+
+% Graphics, alignment, lists, tables, and clean URL line-wrapping
+\usepackage{graphicx}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{xurl}
+\usepackage[colorlinks=true, urlcolor=refblue, linkcolor=refblue]{hyperref}
+
+% No running headers or footers (matching Word document)
+\pagestyle{empty}
+
+% Paragraph defaults matching Word Normal (no first-line indent, 0pt paragraph skip)
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% Helper macro for Roman numeral small-caps centered section headers (I., II., III., IV.)
+\newcommand{\blogsection}[2]{%
+  \vspace{10pt}%
+  \begin{center}%
+    {\fontsize{10}{12}\selectfont #1.\ \textsc{#2}}%
+  \end{center}%
+  \vspace{4pt}%
+}
+
+% Helper macro for Finding headings
+\newcommand{\findinghead}[2]{%
+  \vspace{6pt}%
+  {\fontsize{10}{12}\selectfont \textit{\underline{Finding #1}}#2\par}%
+  \vspace{4pt}%
+}
+
+\begin{document}
+
+% ==============================================================================
+% TITLE BANNER, AUTHORS, DATE (Continuous flow matching original Word document)
+% ==============================================================================
+{\color{nvidiagreen}\hrule height 3pt}
+\vspace{8pt}
+
+\begin{center}
+  {\fontsize{22}{26}\selectfont\bfseries\color{titlenavy}
+  Squeezing out performance from DeepSeek-V4-Flash-NVFP4 on a single NVIDIA B300\par}
+  \vspace{8pt}
+  {\fontsize{9}{11}\selectfont
+    {\color{metagray}Authors : }%
+    \href{https://github.com/yuro-py}{\color{authorblue}github.com/yuro-py}%
+    \hspace{1.2em}%
+    \href{https://github.com/softmaxxer101}{\color{authorblue}github.com/softmaxxer101}\par}
+  \vspace{6pt}
+  {\fontsize{9}{11}\selectfont\color{metagray}
+    Date : 8th December 2026\par}
+\end{center}
+
+\vspace{12pt}
+
+% ==============================================================================
+% ABSTRACT, TOOLS, AND SECTIONS I - IV
+% ==============================================================================
+\justifying
+{\fontsize{10}{12}\selectfont
+\textbf{\textit{Abstract \textendash}} We ran DeepSeek-V4-Flash-NVFP4 on a single blackwell B300 gpu for \textasciitilde3 hours at the cost of \textasciitilde\$30 to benchmark different attention optimizations, kernel and runtime profiling.\par}
+
+\vspace{8pt}
+
+{\fontsize{10}{12}\selectfont
+\textbf{\textit{Tools}} - TensorRT-LLM, NVIDIA dynamo-AIPerf, Nsight Systems(NSYS), Nsight Compute(NCU), PyTorch, Docker, Modal\par}
+
+% ------------------------------------------------------------------------------
+% SECTION I
+% ------------------------------------------------------------------------------
+\blogsection{I}{Why B300 and deepseek-v4-flash-nvfp4?}
+
+\justifying
+{\fontsize{10}{12}\selectfont
+We ran \textbf{DeepSeek-V4-Flash-NVFP4} on a single \textbf{NVIDIA B300} GPU to test attention configurations and find hardware bottlenecks without multi-GPU network delays. Why did we choose this setup?\par}
+
+\vspace{8pt}
+
+{\fontsize{10}{12}\selectfont
+1. Fits on a single GPU : ``nvidia/DeepSeek-V4-Flash-NVFP4'' comes at 168GB, with B300 having 288GB of HBM. This leave a lot of space for context x concurrency, activations and cuda graphs.\par
+2. Built for Attention Tuning : DeepSeek-V4-Flash relies of top-k selection and sparse selection. Running it on NVIDIA blackwell allows to measure the guess-verify-refine(GVR) top k selector against the default radix topk selector, with different kv block sizes too.\par
+3. Clear Bottleneck Tracking : NVFP4 GEMMs run so fast on blackwell that nsight systems and compute can easily verify a speed limitation is done by sparse attention, MoE math or cpu syncing delays.\par}
+
+% ------------------------------------------------------------------------------
+% SECTION II
+% ------------------------------------------------------------------------------
+\blogsection{II}{experiments}
+
+\justifying
+{\fontsize{10}{12}\selectfont
+This study focuses on two complementary experiments : attention-related configuration impact on inference performance, and gpu execution analysis to see potential bottlenecks.\par}
+
+\vspace{8pt}
+
+{\fontsize{10}{12}\selectfont
+Target experiments:-\par}
+
+\vspace{8pt}
+
+{\fontsize{10}{12}\selectfont
+\textbf{\textit{Experiment 1 : Attention Optimization}}\par}
+
+\vspace{4pt}
+
+\raggedright
+{\fontsize{10}{12}\selectfont
+a. Top-K Dispatcher Optimization: Compare Blackwell's Guess-Verify-Refine (GVR) Top-K dispatcher against the default insertion/radix dispatcher across index\_topk $\in \{512, 1024, 2048\}$.\par
+b. KV-Cache Block Geometry: Evaluate the two supported block sizes, tokens\_per\_block $\in \{128, 256\}$, to understand their impact on memory allocation and attention performance.\par
+c. Context-Length Scaling: Benchmark input sequence lengths of 2K, 8K, 16K, and 32K, keeping the maximum sequence length fixed at 32,768 tokens.\par
+d. Isolated Prefill Performance: Use AIPerf with a single output token and concurrency levels of 1 and 4 to isolate the context-processing path, including the fused Q-RMSNorm, RoPE, and FP8 quantization operations.\par
+e. Isolated Decode Performance: Benchmark 2K, 8K, and 32K input contexts with a fixed 256-token output at concurrency levels of 1, 8, and 32. This helps characterize inter-token latency (ITL) as the Indexer and HCA attention histories grow.\par}
+
+\vspace{8pt}
+
+{\fontsize{10}{12}\selectfont
+\textbf{\textit{Experiment 2 : GPU kernel and runtime profiling}}\par}
+
+\vspace{4pt}
+
+{\fontsize{10}{12}\selectfont
+a. B300 Profiling Baseline: Run a lightweight PyTorch GEMM on a standalone B300 instance to validate Nsight Systems tracing and Nsight Compute hardware-counter access before profiling the full model.\par
+b. Runtime Profiling with Nsight Systems: Capture warmed-up prefill and decode execution in TensorRT-LLM, excluding model loading. Analyze CUDA kernel execution timelines, CPU scheduling overhead, kernel-launch gaps, CUDA Graph activity, and GPU utilization.\par
+c. Targeted Kernel Profiling with Nsight Compute: Profile selected bottleneck kernels identified through the Nsight Systems traces. Focus on sparse attention, Indexer Top-K, quantized MoE GEMMs, and Q-RMSNorm/RoPE operations to investigate compute throughput and memory-bandwidth utilization.\par}
+
+% ------------------------------------------------------------------------------
+% SECTION III
+% ------------------------------------------------------------------------------
+\blogsection{III}{results}
+
+\justifying
+{\fontsize{10}{12}\selectfont
+\textbf{Experiment 1 :-}\par}
+
+% --- Experiment 1, Finding 1 ---
+\findinghead{1}{: Concurrency increases throughput, but hurts responsiveness}
+
+\begin{center}
+  \includegraphics[width=5.362in]{images/image1.png}
+\end{center}
+
+\vspace{4pt}
+
+\begin{center}
+  \includegraphics[width=5.599in]{images/image2.png}
+\end{center}
+
+\vspace{6pt}
+
+\justifying
+{\fontsize{10}{12}\selectfont
+Using block size 128, Top-K 1024, GVR enabled, and 8,192 input tokens:\par}
+
+\vspace{4pt}
+
+{\fontsize{10}{12}\selectfont
+\renewcommand{\arraystretch}{1.25}%
+\begin{tabular}{@{} >{\centering\arraybackslash}p{0.91in} >{\centering\arraybackslash}p{1.31in} >{\centering\arraybackslash}p{1.17in} >{\centering\arraybackslash}p{1.46in} @{}}
+  \textbf{Concurrency} & \textbf{Decode throughput} & \textbf{TTFT} & \textbf{Inter-token latency} \\
+  1 & 167 tok/s & 25.7 ms & 5.99 ms \\
+  8 & 803 tok/s & 543.7 ms & 9.17 ms \\
+  32 & 1,529 tok/s & 1,761.6 ms & 15.97 ms \\
+\end{tabular}\par}
+
+\vspace{6pt}
+
+\raggedright
+{\fontsize{10}{12}\selectfont
+Interpretation:\par}
+\begin{itemize}[leftmargin=0.49in, labelsep=0.12in, itemsep=1pt, topsep=2pt, parsep=0pt]
+  \item Aggregate decode throughput increased approximately 9.2$\times$.
+  \item TTFT increased approximately 68.5$\times$.
+  \item Individual users receive a lower token rate as concurrency increases.
+  \item High throughput does not necessarily mean a responsive inference service.
+\end{itemize}
+
+\newpage
+% --- Experiment 1, Finding 2 ---
+\findinghead{2}{: Long-context inference significantly increases latency}
+
+\begin{center}
+  \includegraphics[width=6.968in]{images/image3.png}
+\end{center}
+
+\vspace{4pt}
+
+\begin{center}
+  \includegraphics[width=7.165in]{images/image4.png}
+\end{center}
+
+\vspace{6pt}
+
+\justifying
+{\fontsize{10}{12}\selectfont
+For the same configuration, at concurrency 8:\par}
+
+\vspace{4pt}
+
+{\fontsize{10}{12}\selectfont
+\renewcommand{\arraystretch}{1.25}%
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.91in} >{\raggedright\arraybackslash}p{1.31in} >{\raggedright\arraybackslash}p{1.17in} @{}}
+  \multicolumn{1}{@{}c}{\textbf{Input length}} & \multicolumn{1}{c}{\textbf{Decode throughput}} & \multicolumn{1}{c@{}}{\textbf{TTFT}} \\
+  2K & 891 tok/s & 234 ms \\
+  8K & 803 tok/s & 544 ms \\
+  32K & 503 tok/s & 1,543 ms \\
+\end{tabular}\par}
+
+\vspace{6pt}
+
+\raggedright
+{\fontsize{10}{12}\selectfont
+Moving from 2K to 32K input:\par}
+\begin{itemize}[leftmargin=0.49in, labelsep=0.12in, itemsep=1pt, topsep=2pt, parsep=0pt]
+  \item Decode throughput decreased approximately 43.6\%.
+  \item TTFT increased approximately 6.6$\times$.
+  \item Inter-token latency increased from 8.78 ms to 12.21 ms.
+\end{itemize}
+\vspace{2pt}
+{\fontsize{10}{12}\selectfont
+Interpretation: Long-context requests impose a substantial performance cost. This is especially important when designing serving systems for workloads with different context lengths.\par}
+
+% --- Experiment 1, Finding 3 ---
+\newpage
+\findinghead{3}{: GVR does not improve every workload}
+
+\begin{center}
+  \includegraphics[width=6.922in]{images/image5.png}
+\end{center}
+
+\vspace{6pt}
+
+\justifying
+{\fontsize{10}{12}\selectfont
+Comparing GVR disabled against enabled, with block size 128 and Top-K 512:\par}
+
+\vspace{4pt}
+
+{\fontsize{10}{12}\selectfont
+\renewcommand{\arraystretch}{1.35}%
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{1.44in} >{\raggedright\arraybackslash}p{1.28in} @{}}
+  Workload & Throughput change \\
+  Prefill, concurrency 1 & -3.1\% \\
+  Prefill, concurrency 4 & -4.4\% \\
+  Decode, concurrency 1 & +10.9\% \\
+  Decode, concurrency 8 & +8.4\% \\
+  Decode, concurrency 32 & -0.4\% \\
+\end{tabular}\par}
+
+\vspace{6pt}
+
+\justifying
+{\fontsize{10}{12}\selectfont
+Interpretation: GVR appears beneficial for some decode workloads, particularly lower and moderate concurrency, but does not consistently improve performance.\par}
+
+% --- Experiment 1, Finding 4 ---
+\newpage
+\findinghead{4}{: Increasing Top-K changes prefill and decode differently}
+
+\begin{center}
+  \includegraphics[width=7.015in]{images/image6.png}
+\end{center}
+
+\vspace{6pt}
+
+\justifying
+{\fontsize{10}{12}\selectfont
+Comparing Top-K 512 against Top-K 1024, with GVR enabled:\par
+- Prefill throughput at 8K, concurrency 1: +21.5\%\par
+- Prefill throughput at 8K, concurrency 4: +19.0\%\par
+- Decode throughput at 8K, concurrency 8: -1.7\%\par
+- Decode throughput at 8K, concurrency 32: +11.6\%\par
+The higher Top-K setting improved several measured workloads but did not improve every decode configuration.\par}
+
+\newpage
+% --- Experiment 1, Finding 5 ---
+\findinghead{5}{: Larger KV-cache blocks are not automatically better}
+
+\begin{center}
+  \includegraphics[width=6.610in]{images/image7.png}
+\end{center}
+
+\vspace{6pt}
+
+\justifying
+{\fontsize{10}{12}\selectfont
+Comparing 128-token and 256-token blocks at Top-K 1024/GVR enabled:\par}
+\raggedright
+\begin{itemize}[leftmargin=0.49in, labelsep=0.12in, itemsep=1pt, topsep=2pt, parsep=0pt]
+  \item Prefill throughput at concurrency 1: -4.9\%
+  \item Prefill throughput at concurrency 4: -2.4\%
+  \item Decode throughput at concurrency 8: +3.8\%
+  \item Decode throughput at concurrency 32: -2.1\%
+\end{itemize}
+\vspace{2pt}
+{\fontsize{10}{12}\selectfont
+This suggests a trade-off between block size and execution workload. The data does not establish that 128 or 256 is universally optimal.\par}
+
+\newpage
+% --- Configuration comparison ---
+\justifying
+{\fontsize{10}{12}\selectfont
+Configuration comparison:-\par}
+
+\begin{center}
+  \includegraphics[width=6.058in]{images/image8.png}
+\end{center}
+
+\vspace{6pt}
+
+\justifying
+{\fontsize{10}{12}\selectfont
+Blackwell's GVR top-k selector with index 1024 with kv block size 256 delivers the best throughput. As established, kv block size 128 vs 256 does not guarantee any major difference between each, rather experiment 5 saw the difference based upon concurrency shift.\par}
+
+\newpage
+% --- Experiment 2 ---
+\justifying
+{\fontsize{10}{12}\selectfont
+\textbf{Experiment 2 :-}\par}
+
+% --- Experiment 2, Finding 1 ---
+\findinghead{1}{ : Nsight Systems: CUDA API time distribution}
+
+\begin{center}
+  \includegraphics[width=6.847in]{images/image9.png}
+\end{center}
+
+\vspace{6pt}
+
+\raggedright
+{\fontsize{10}{12}\selectfont
+The most interesting observation is that cudaEventSynchronize accounts for 58.9\% of recorded CUDA API time.\par
+This makes synchronization behavior an important area for further investigation.\par
+However, this is host-side CUDA API time, not GPU utilization. It would be incorrect to conclude that the GPU spends 58.9\% of its time idle.\par}
+
+\newpage
+% --- Experiment 2, Finding 2 ---
+\findinghead{2}{ : Top contributors to GPU kernel time}
+
+\begin{center}
+  \includegraphics[width=7.026in]{images/image10.png}
+\end{center}
+
+\vspace{6pt}
+
+\raggedright
+{\fontsize{10}{12}\selectfont
+Important interpretation:\par
+The inference workload is not dominated by attention alone.\par
+The profiling results show contributions from:\par}
+\begin{itemize}[leftmargin=0.49in, labelsep=0.12in, itemsep=1pt, topsep=2pt, parsep=0pt]
+  \item Quantized matrix multiplication.
+  \item Sparse attention.
+  \item Normalization.
+  \item Positional encoding and FP8 quantization.
+  \item Mixture-of-Experts finalization.
+\end{itemize}
+\vspace{2pt}
+{\fontsize{10}{12}\selectfont
+This is a useful observation for discussing why optimizing an inference engine requires looking at the entire execution pipeline.\par}
+
+% ------------------------------------------------------------------------------
+% SECTION IV
+% ------------------------------------------------------------------------------
+% \newpage
+\blogsection{IV}{References}
+
+\raggedright
+{\fontsize{10}{12}\selectfont
+[1] DeepSeek-AI, ``DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence,'' arXiv, 2026. [Online]. Available: \url{https://arxiv.org/pdf/2606.19348}\par}
+
+\vspace{6pt}
+
+{\fontsize{10}{12}\selectfont
+[2] NVIDIA, ``DeepSeek-V4 on NVIDIA Blackwell: Model-Specific and Agentic-Workload Optimizations in TensorRT-LLM,'' TensorRT-LLM GitHub Repository. [Online]. Available: \url{https://github.com/NVIDIA/TensorRT-LLM/blob/main/docs/source/blogs/tech_blog/blog26_DeepSeek_V4_on_NVIDIA_Blackwell_Model-Specific_and_Agentic_Workload_Optimizations_in_TensorRT-LLM.md}\par}
+
+\end{document}
