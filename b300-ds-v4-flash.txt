@@ -1,0 +1,92 @@
+NAME : Blackwell Inference Optimization Lab | DeepSeek-V4-Flash-NVFP4: Kernel, KV Cache & Decode Optimization
+Single B300 · TensorRT-LLM · NVIDIA Dynamo · AIPerf
+
+Research question : How much inference performance can be extracted from a single Blackwell GPU through precision-aware execution, attention optimization, memory management, batching and speculative decoding?
+
+Deliverable: A reproducible benchmark suite, optimization experiments, performance visualizations and a technical engineering report, cost, environment details.
+
+The important thing: don't just report that configuration B is faster than configuration A. Explain why it is faster using profiler evidence.
+
+Short : Single-GPU LLM Inference Optimization Benchmark Lab around DeepSeek-V4-Flash-NVFP4, using NVIDIA's TensorRT-LLM and Dynamo ecosystem.
+
+The objective : Take one frontier-class model, one B300 GPU, and systematically reproduce, measure, and compare several high-impact inference optimizations. Produce a rigorous performance report with reproducible experiments, profiler evidence, and an optimized inference configuration.
+
+-------------------------------------------------
+
+Preparation:-
+- Prepare the Modal image and environment.
+- Resolve Python/CUDA/TRT-LLM dependencies.
+- Download or stage model weights where possible.
+- Prepare benchmark scripts and workload datasets.
+- Prepare result logging.
+- Have a smoke-test script ready.
+
+-------------------------------------------------
+
+Experiment 1 — Attention optimization:-
+- DeepSeek hybrid sparse attention path.
+- Compare supported attention backends.
+- Profile prefill and decode independently.
+- Study the effects of sequence length and KV cache block size.
+
+a. Decode Top-K Dispatcher: Benchmark Blackwell's Guess-Verify-Refine (GVR) Top-K path against the default insertion/radix Top-K dispatcher across index_topk ∈ {512, 1024, 2048}.
+b. KV Block Geometry: Exact A/B sweep of tokens_per_block=128 vs. tokens_per_block=256 (the only two block sizes supported by DeepSeek-V4 hybrid sparse attention).
+c. Context-Length Scaling (Prefill vs. Decode Isolated): Sweep ISL ∈ {2K, 8K, 16K, 32K} while keeping --max_seq_len 32768 so KV allocation stays safely inside your ~121 GB HBM headroom.
+d. Pure Prefill (AIPerf): --output-tokens-mean 1 --output-tokens-stddev 0 at c = [1, 4]. This specifically isolates TRT-LLM's fused Q-RMSNorm + RoPE + FP8 quantization context-only path (which falls back to an unfused 3-kernel path during generation and mixed batches).
+e. Pure Decode (AIPerf): Fixed ISL (2K, 8K, 32K) + --output-tokens-mean 256 at c = [1, 8, 32] to isolate ITL scaling as the 4× Indexer and 128× HCA history grow.
+
+-------------------------------------------------
+
+Experiment 2 — Kernel and runtime profiling:-
+- Nsight Systems timelines.
+- Nsight Compute for selected bottleneck kernels.
+- GPU utilization, memory bandwidth and kernel launch overhead.
+- Identify whether the workload is compute-bound, memory-bound or scheduling-bound.
+
+a. Step A — 60-second B300 Smoke Test ($0.16): Spin up a bare 1× B300 function (no model download/load!) that runs a 5-line PyTorch GEMM under both
+nsys profile --trace=cuda,nvtx,osrt --gpu-metrics-device=all and
+ncu --metrics sm__throughput.avg.pct_of_peak_sustained_elapsed,dram__throughput.avg.pct_of_peak_sustained_elapsed --launch-count 1. 
+This verifies B300 PMU counter permissions with 100% certainty for 16 cents.
+b. Step B — nsys on Dynamo + TRT-LLM (1–2 minutes of GPU time): Use TRT-LLM's built-in /start_profile and /stop_profile HTTP hooks (or nsys --capture-range=cudaProfilerApi) to capture only 3–5 prefill steps and 10–20 decode steps after warmup, never model loading. Export the .nsys-rep to your Modal Volume and inspect locally in the free Nsight Systems GUI to measure kernel launch gaps, CPU scheduling overhead, and CUDA Graph replay density.
+c. Step C — Scoped ncu Offline Kernel Capture (5–8 minutes of GPU time): Instead of profiling the live Dynamo server, run a minimal offline TRT-LLM LLM() Python script (1 prefill step + 2 decode steps, CUDA graphs disabled for the ncu pass) and filter strictly to the top 3–4 bottleneck kernels identified in Step B's nsys summary (e.g., trtllm-gen sparse attention, Indexer Top-K, MXFP4 MoE GEMM, and Q-RMSNorm/RoPE fusion) using --replay-mode kernel --kernel-name regex:<top_kernel> --launch-skip 2 --launch-count 2 --set roofline. That yields exact Roofline coordinates (achieved TFLOP/s vs. achieved HBM3e TB/s, compute-bound vs. memory-bound vs. scheduling-bound) in minutes instead of hours.
+d. Built-In Fallback (if the $0.16 smoke test hits ERR_NVGPUCTRPERM): You still complete Experiment 2 cleanly by combining nsys --trace=cuda,nvtx,osrt (exact kernel durations, launch latency, GPU idle gaps) + TRT-LLM /start_profile Kineto traces + DCGM/NVML telemetry (confirmed working in Modal's gVisor stack) + analytical roofline modeling (computing achieved FLOP/s and memory bandwidth directly from nsys kernel timings and DeepSeek-V4 tensor shapes against B300 peak specs).
+
+-------------------------------------------------
+
+Tools and why:-
+- TensorRT-LLM : Primary model execution runtime
+- FlashInfer : Attention / sparse attention kernels where supported
+- TRT-LLM Gen : Optimized generation kernels
+- Dynamo : Runtime integration and optional aggregated serving(ONLY IF NECESSARY)
+- AIPerf : Workload generation and performance measurement
+- Nsight Systems : End-to-end GPU execution profiling
+- Nsight Compute : Kernel-level bottleneck analysis
+
+Metrics to collect
+- TTFT (Time To First Token)
+- TPOT (Time Per Output Token)
+- Inter-token latency
+- Total output tokens/sec
+- Per-request output tokens/sec
+- Prefill throughput
+- Peak GPU memory
+- GPU utilization and memory bandwidth
+- Output correctness / quality regression
+
+Post-project activity : For every optimization, record:
+- Baseline measurement.
+- Modified configuration.
+- Performance difference.
+- GPU profiling evidence.
+- Explanation of the observed difference.
+
+Preferred outcome: a technically rigorous project showing that you understand how a frontier MoE model actually executes on Blackwell, where its bottlenecks occur, and how different inference optimizations change its performance.
+
+---------------------------------------------------------------------------------------------------
+Hard Guardrails to Guarantee $0 Extra Spend:-
+- Never use Modal Sandboxes for the B300: Modal bills Sandboxes at non-preemptible 3x rates and leaves them running if detached. Use standard @app.function batch jobs only.
+- Set strict kill switches on every GPU function: Pass timeout=1800 (30-minute hard cutoff) and scaledown_window=5 (overrides the 60-second idle billing default) so a hung server cannot burn your credit.
+- Dry-run everything on CPU using Dynamo's mocker backend: Validate your entire Python wrapper, dynamo.frontend, aiperf profile flags, and aiperf plot artifact exports on CPU ($0.005/min) using Dynamo's built-in mocker backend before requesting a B300.
+- Run AIPerf inside the same B300 container (localhost:8000): Eliminates inter-container network traffic, removes client-side proxy overhead, and lets AIPerf capture local GPU telemetry in the same output artifact.
+- Gate every phase with modal billing summary: Check live workspace spend via the Modal CLI after each config finishes; if Config 1–3 runs slightly long, you can trim Config 4's sweep points cleanly and still finish under $25.
+class InnerDataClass:
